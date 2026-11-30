@@ -42,15 +42,16 @@ func templateFuncs() template.FuncMap {
 		// The reader's report names one of the site's published rules — the same
 		// list the checker used — so a report is a claim about a rule, not a
 		// second opinion about the topic.
-		"reviewRules":      func() []string { return ReviewRules },
-		"compactNum":       compactNum, // 1234 → "1,2 тыс." for tight meta rows
-		"shortAuthor":      shortAuthor,
-		"countryFlag":      countryFlag,
-		"countryMark":      countryMark,
-		"countryFlagEmoji": countryFlagEmoji,
-		"kilo":             kilo,
-		"activityDuration": activityDuration,
-		"markdown":         RenderMarkdown,
+		"reviewRules":           func() []string { return ReviewRules },
+		"showArticleEngagement": func() bool { return false },
+		"compactNum":            compactNum, // 1234 → "1,2 тыс." for tight meta rows
+		"shortAuthor":           shortAuthor,
+		"countryFlag":           countryFlag,
+		"countryMark":           countryMark,
+		"countryFlagEmoji":      countryFlagEmoji,
+		"kilo":                  kilo,
+		"activityDuration":      activityDuration,
+		"markdown":              RenderMarkdown,
 	}
 }
 

@@ -310,6 +310,7 @@ a.icon-btn, a.icon-btn:hover { text-decoration: none; color: var(--ink-soft); }
 /* main menu (categories) — white text on the red bar */
 .menu {
   display: flex;
+  justify-content: safe center;
   gap: 10px;
   overflow-x: auto;
   padding: 0;

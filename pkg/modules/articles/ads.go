@@ -64,12 +64,18 @@ func tartarSlide(lang string) Ad {
 func bookSlide(lang string) Ad {
 	ad := houseSlide(lang, "book", "/shop/go-book")
 	ad.Image = bookCoverURL
+	if lang == LangEN {
+		ad.URL = englishBookSample + "/index.html"
+		ad.Image = englishBookSample + "/cover.jpg"
+	}
 	return ad
 }
 
 // bookCoverURL is the cover the book slide shows. It is the product's own
 // cover file; the product row may point somewhere else once the owner replaces
 // it in the panel, and then this is the one line to follow.
+const englishBookSample = "/static/shop/go-book-sample/en-2026-11-25"
+
 const bookCoverURL = "/static/shop/go-book-sample/0.21.0-sample/read/cover/go-book-cover-v3.png"
 
 // houseSlide builds one house slide from its string key and where it leads.

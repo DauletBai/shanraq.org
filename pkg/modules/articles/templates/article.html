@@ -27,8 +27,10 @@
             <span>({{ t .Lang "article.karma" }}: <b>{{ .AuthorKarma }}</b>)</span>
             <span class="dot">·</span>
             <span class="metaic">{{ icon "calendar" }}{{ fmtDatePtr .Published }}</span>
+            {{ if showArticleEngagement }}
             <span class="dot">·</span>
             <span class="metaic" title="{{ t .Lang "meta.views" }}">{{ icon "eye" }}{{ .Views }}</span>
+            {{ end }}
             {{ if gt .ReadingMin 0 }}<span class="dot">·</span><span class="metaic">{{ icon "clock" }}{{ .ReadingMin }} {{ t .Lang "article.read_min" }}</span>{{ end }}
           </div>
 
@@ -47,6 +49,7 @@
           {{ if .Summary }}<p class="article__lead">{{ .Summary }}</p>{{ end }}
 
           <div style="margin:18px 0 6px">
+            {{ if showArticleEngagement }}
             {{ if .CanVote }}
             <span class="rating">
               <form method="post" action="/read/{{ .Slug }}/vote">
@@ -79,6 +82,7 @@
               <a class="rating__btn tipbtn" href="/studio/login" aria-label="{{ t .Lang "article.vote_login" }}">{{ icon "thumb_down" }}<span class="fhelp__tip" role="tooltip">{{ t .Lang "article.vote_login" }}</span></a>
               {{ end }}
             </span>
+            {{ end }}
             {{ end }}
             {{ if .Authed }}
             <form method="post" action="/favorites/article/{{ .ArticleID }}" class="favform">

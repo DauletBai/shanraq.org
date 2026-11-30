@@ -26,15 +26,17 @@
      it would push out. */}}
 {{ define "post_meta" }}
 <div class="post__meta">
+  {{ if showArticleEngagement }}
   <span class="score metaic {{ if gt .P.Score 0 }}pos{{ else if lt .P.Score 0 }}neg{{ end }}" title="{{ t .Lang "author.rating" }}">{{ icon "thumb_up" }}{{ .P.Score }}</span>
   <span class="dot">·</span>
   <span class="metaic" title="{{ t .Lang "meta.views" }}">{{ icon "eye" }}{{ compactNum .Lang .P.Views }}</span>
-  {{ if not .NoByline }}
   <span class="dot">·</span>
+  {{ end }}
+  {{ if not .NoByline }}
   <span class="post__by" title="{{ if .P.OrgName }}{{ .P.OrgName }} · {{ end }}{{ .P.AuthorName }}">{{ if .P.AuthorID }}<a class="byline-link" href="/author/{{ .P.AuthorID }}?lang={{ .Lang }}">{{ if .P.OrgName }}{{ .P.OrgName }}{{ else }}{{ shortAuthor .P.AuthorName }}{{ end }}</a>{{ else }}{{ if .P.OrgName }}{{ .P.OrgName }}{{ else }}{{ shortAuthor .P.AuthorName }}{{ end }}{{ end }}</span>
   {{ if .P.AIAuthor }}<span class="tag tag--ai">{{ t .Lang "article.ai_opinion" }}</span>{{ end }}
-  {{ end }}
   <span class="dot">·</span>
+  {{ end }}
   <span class="metaic">{{ icon "calendar" }}{{ fmtDatePtr .P.Published }}</span>
 </div>
 {{ end }}

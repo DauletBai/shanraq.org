@@ -121,12 +121,16 @@ func TestBookSlideIsTheSameEverywhere(t *testing.T) {
 	for _, lang := range []string{LangRU, LangKZ, LangEN} {
 		var fromHouse Ad
 		for _, a := range houseAds(lang) {
-			if a.URL == "/shop/go-book" {
+			if a.AnalyticsID == "house-book" {
 				fromHouse = a
 			}
 		}
-		if fromHouse.URL == "" {
-			t.Fatalf("%s: the house carousel lost the book", lang)
+		wantURL, wantCover := "/shop/go-book", bookCoverURL
+		if lang == LangEN {
+			wantURL, wantCover = englishBookSample+"/index.html", englishBookSample+"/cover.jpg"
+		}
+		if fromHouse.URL != wantURL || fromHouse.Image != wantCover {
+			t.Fatalf("%s: the house carousel has the wrong book destination or cover", lang)
 		}
 		r, _ := http.NewRequest(http.MethodGet, "/rates", nil)
 		own := ownAds(r, lang)

@@ -606,11 +606,11 @@ var messages = map[string]map[string]string{
 		"en": "This is an author's inquiry. Documents, interpretations and hypotheses carry different levels of evidence; read them accordingly.",
 	},
 
-	"house.book_title": {"kz": "Go бойынша жаңа кітап", "ru": "Новая книга по Go", "en": "A new book on Go"},
+	"house.book_title": {"kz": "Go бойынша жаңа кітап", "ru": "Новая книга по Go", "en": "Go: From the First Line to an Online Bookstore"},
 	"house.book_desc": {
 		"kz": "Бірінші жолдан интернет-дүкенге дейін. Үзіндісі тегін.",
 		"ru": "От первой строки до интернет-магазина. Фрагмент бесплатный.",
-		"en": "From the first line to an online shop. The excerpt is free.",
+		"en": "Read the preface and the first twelve chapters in English.",
 	},
 	"house.book_cta": {"kz": "Үзіндіні оқу", "ru": "Читать фрагмент", "en": "Read the excerpt"},
 
