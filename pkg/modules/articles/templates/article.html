@@ -2,10 +2,11 @@
 {{ template "site_head" . }}
 <body>
 {{ template "site_header" . }}
-<main class="container">
+{{ $hasAside := or .Ads .TOC .IsLesson (liveSocial .Info.Social) }}
+<main class="container reader{{ if not $hasAside }} reader--solo{{ end }}">
   {{ if .Notice }}{{ template "saved" .Notice }}{{ end }}
   {{ template "backlink" (dict "Href" (printf "/?lang=%s&cat=%s" .Lang .Category) "Label" (t .Lang (printf "cat.%s" .Category))) }}
-  <div class="layout{{ if and (not .TOC) (not .Ads) (not (liveSocial .Info.Social)) }} layout--solo{{ end }}">
+  <div class="layout">
     <div>
       <article class="article{{ range .SeriesPlaces }}{{ if eq .Series.Slug "mathematics" }} article--mathematics{{ end }}{{ end }}">
         <div class="article__head">
@@ -369,7 +370,7 @@
       </section>
     </div>
 
-    {{ if or .Ads .TOC .IsLesson (liveSocial .Info.Social) }}
+    {{ if $hasAside }}
     <aside class="article-aside">
       {{ template "sidebar_ad" . }}
 

@@ -2929,10 +2929,13 @@ table.spec.adm-users th:last-child, table.spec.adm-users td:last-child { padding
 .follow--accent .follow__note,
 .follow--accent .follow__note--bad { color: #fff; }
 .prose h2 { scroll-margin-top: 90px; }
-/* An article with no headings has no aside — let it use the full column width. */
-.layout--solo { grid-template-columns: minmax(0, 1fr); }
+.reader { max-width: calc(54rem + 27vw); }
+.reader .article { max-width: none; }
+.reader .prose { font-size: clamp(1.09rem, calc(.75rem + .5vw), 2.25rem); }
+.reader--solo { max-width: calc(38rem + 20vw); }
 @media (min-width: 900px) {
-  .layout--solo { grid-template-columns: minmax(0, 1fr); }
+  .reader > .layout { grid-template-columns: minmax(0, 5fr) minmax(16rem, 2fr); }
+  .reader--solo > .layout { grid-template-columns: minmax(0, 1fr); }
   /* pin the whole sidebar (ad + TOC) so it stays in view instead of scrolling
      away with the article body. */
   .article-aside { position: sticky; top: 92px; align-self: start; }
