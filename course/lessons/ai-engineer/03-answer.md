@@ -15,7 +15,7 @@ go test -v -run TestModelRoundTrip
 Установите [Ollama](https://ollama.com/download) и запустите приложение или команду `ollama serve` в отдельном терминале. Первая команда ниже загружает модель, затем обработка идёт локально.
 
 ```sh
-ollama pull qwen2.5:0.5b
+ollama pull qwen2.5:3b
 go run . -lang ru ask 'Чем завершилась девятая партия?'
 go run . -lang ru serve
 ```

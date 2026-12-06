@@ -15,7 +15,7 @@ A test HTTP server returns the first passage. The test checks the quote and the 
 Install [Ollama](https://ollama.com/download), then start the application or run `ollama serve` in another terminal. The first command downloads the model. Subsequent queries run locally.
 
 ```sh
-ollama pull qwen2.5:0.5b
+ollama pull qwen2.5:3b
 go run . -lang en ask 'How did game nine end?'
 go run . -lang en serve
 ```

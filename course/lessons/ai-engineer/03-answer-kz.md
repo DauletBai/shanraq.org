@@ -15,7 +15,7 @@ go test -v -run TestModelRoundTrip
 [Ollama](https://ollama.com/download) орнатып, қолданбаны немесе бөлек терминалда `ollama serve` командасын іске қосыңыз. Бірінші команда модельді жүктейді, кейін сұрақтар өз компьютеріңізде өңделеді.
 
 ```sh
-ollama pull qwen2.5:0.5b
+ollama pull qwen2.5:3b
 go run . -lang kz ask 'Тоғызыншы партия қалай аяқталды?'
 go run . -lang kz serve
 ```

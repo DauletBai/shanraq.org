@@ -48,11 +48,11 @@ jobs:
         timeout-minutes: 10
         run: |
           docker run --detach --name course-model \
-            --publish 127.0.0.1:11434:11434 ollama/ollama
+            --publish 127.0.0.1:11434:11434 ollama/ollama:0.40.21
           curl --fail --silent --show-error \
             --retry 15 --retry-all-errors --retry-delay 2 \
             http://127.0.0.1:11434/api/version
-          docker exec course-model ollama pull qwen2.5:0.5b
+          docker exec course-model ollama pull qwen2.5:3b
           go run . -lang en ask 'How did game nine end?' | tee "$RUNNER_TEMP/answer"
           grep -F 'Game nine ended in a draw' "$RUNNER_TEMP/answer"
           grep -F 'geneva-game-nine-queen-one-move-late' "$RUNNER_TEMP/answer"

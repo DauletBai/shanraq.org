@@ -75,12 +75,17 @@ func TestModelRoundTrip(t *testing.T) {
 		if err := json.NewDecoder(r.Body).Decode(&p); err != nil || p.Model != "demo" || p.Stream {
 			t.Error("request", p, err)
 		}
-		var data struct{ Sources []string }
+		var data struct {
+			Sources []struct {
+				Number int
+				Text   string
+			}
+		}
 		if err := json.Unmarshal([]byte(p.Prompt), &data); err != nil || len(data.Sources) == 0 {
 			t.Error("sources", err)
 			return
 		}
-		c, _ := json.Marshal(Choice{1, data.Sources[0]})
+		c, _ := json.Marshal(Choice{data.Sources[0].Number, data.Sources[0].Text})
 		json.NewEncoder(w).Encode(map[string]any{"done": true, "response": string(c)})
 	}))
 	defer server.Close()
