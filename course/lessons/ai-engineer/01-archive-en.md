@@ -1,11 +1,31 @@
 # From a Go blog to an evidence archive
 
-_Summary:_ **Build a source collection and discover which information disappears at the blog API boundary.**
+_Summary:_ **Start without installing a model. Use a chess report to discover what a token is, what the model sees and how to check an answer. Then open the Go archive.**
 
-## Can a headline settle a question?
-Two index cards read “Game six” and “Game nine.” A reader asks who played Black and how the game ended. Write down which fields are missing. You need a passage to justify the answer and an address where the reader can check it.
+## Start with one reader
 
-## Start with a snapshot
+“How did game nine end?” Imagine this question arriving at Shanraq. By the end of the first block you will have a page that answers with a short quotation and lets the reader open the article. Two reports feature the same players. Which passage should your program send to the model? That decision is part of an AI engineer’s job.
+
+You can do the first exercise on this page. For the programming part, you should be able to use a terminal, use Git, run a Go program, read a struct and check an error. If you are starting out, take our [Go course from first steps to a working blog](/course/go?lang=en). If you already use Go, try this readiness check: can you trace a browser request through a handler to a field in a JSON response? Review [HTTP requests and responses](/read/go-http-shyndyghynda?lang=en) or [JSON and your own API](/read/go-json-pen-oz-api?lang=en) if a step is unfamiliar. The first exercise requires no AI account, Docker installation or database.
+
+## How a model builds an answer
+
+A **large language model (LLM)** takes a sequence and predicts the next **token**, one step at a time. A token is a unit to which the model’s tokenizer assigns a numeric ID. It might represent a word, part of one, a space with some letters, or punctuation. Take the chess move `32.Qc4`. A player sees one move. A model may receive several tokens. The exact split depends on the tokenizer, so counting words alone will not tell you the token count.
+
+A **prompt** is the input we prepare for the task. Ours includes an instruction to select an exact quote, a question and a retrieved passage. These form part of the model’s **context**. Think of an editor’s desk: there may be a thousand articles in the cabinet, but only one lies open for inspection. Our program chooses which archive passages the model can see. Its **context window** limits how many tokens fit in one interaction, including space for the reply. That is why we will build a search step.
+
+## Your first experiment needs no code
+
+Here is the only passage on the desk: “Game nine ended in a draw. Instead of 32.e5, the stronger move was 32.Qc4.” Answer two questions using that passage. How did the game end? How many minutes did White have left?
+
+Check your answers. The first sentence settles the first question. For the second, the passage gives no clock reading. If a model supplied a plausible number of minutes, that invented detail would be a **hallucination**. Keeping a link and checking the quote give the reader a way to challenge the answer.
+
+You’ve just performed the whole task by hand: question → source selection → quotation → verification. In lesson one you will preserve the text and address. In lesson two you will automate selection, in lesson three you will connect a model, and in lesson four you will test both kinds of question. The words counted by the simple search in lesson two can differ from the tokens used by a language model.
+
+## Open the archive
+
+Each record keeps a title, text and source address. The title helps you find the game, the text supplies the quotation, and the address lets the reader check it.
+
 Install Git and Go 1.27.4 or later. If you already have the repository, open its `course/ai-engineer` directory. The program includes two teaching summaries in three languages. It checks quotations against these snapshots. The links lead to the full articles.
 
 ```sh
@@ -17,7 +37,10 @@ go run . -lang en list
 
 Expect two identifiers, `game-6` and `game-9`. Open `archive.json` and underline the English words that establish the result of game nine. Switch the language to `kz`. Notice which identifier stays the same and which fields change.
 
-## Connect your own blog
+## Optional lab for readers with a Go blog
+
+Once you can find both records and explain why the clock question has no answer, continue to [the search lesson](/read/ai-engineer-02-retrieval?lang=en). Return to this lab when you want to replace the sample with your own blog.
+
 Read `api.go` in step 34 of the Go course. The list includes a title, language and metadata. Inspect the individual article handler in `main.go` too. Even that response omits `body`. Apply the small extension to the detail response in your own checkout. From the repository root, run the following commands. The blog requires the Go version in its own `go.mod`.
 
 ```sh
@@ -41,3 +64,5 @@ go run . -data imported.json -lang en list
 [Audio (MP3)](/static/course/ai-engineer/1-en.mp3) · [Project code](https://github.com/DauletBai/shanraq.org/tree/main/course/ai-engineer)
 
 Transcript — A title helps you find an article. Its text provides evidence for an answer. Keep the source address with the passage.
+
+Optional video in Russian — [Daniil Belman on tokens and context, starting at 13:07](https://www.youtube.com/watch?v=qxjRBj0MZaQ&t=787s).
