@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "game-6",
+    "lang": "ru",
+    "title": "Шестая партия",
+    "body": "В шестой партии Синдаров победил чёрными после 25...Qxc4.",
+    "url": "https://shanraq.org/read/geneva-sindarov-gukesh-game-six-2026-11-30?lang=ru"
+  },
+  {
+    "slug": "game-6",
+    "lang": "kz",
+    "title": "Алтыншы партия",
+    "body": "Алтыншы партияда Синдаров қара тастармен 25...Qxc4 жүрісінен кейін жеңді.",
+    "url": "https://shanraq.org/read/geneva-sindarov-gukesh-game-six-2026-11-30?lang=kz"
+  },
+  {
+    "slug": "game-6",
+    "lang": "en",
+    "title": "Game six",
+    "body": "Sindarov won game six with Black after 25...Qxc4.",
+    "url": "https://shanraq.org/read/geneva-sindarov-gukesh-game-six-2026-11-30?lang=en"
+  },
+  {
+    "slug": "game-9",
+    "lang": "ru",
+    "title": "Девятая партия",
+    "body": "Девятая партия завершилась вничью. Вместо 32.e5 сильнее было 32.Qc4.",
+    "url": "https://shanraq.org/read/geneva-game-nine-queen-one-move-late-2026-12-05?lang=ru"
+  },
+  {
+    "slug": "game-9",
+    "lang": "kz",
+    "title": "Тоғызыншы партия",
+    "body": "Тоғызыншы партия тең аяқталды. 32.e5 орнына 32.Qc4 күштірек еді.",
+    "url": "https://shanraq.org/read/geneva-game-nine-queen-one-move-late-2026-12-05?lang=kz"
+  },
+  {
+    "slug": "game-9",
+    "lang": "en",
+    "title": "Game nine",
+    "body": "Game nine ended in a draw. Instead of 32.e5, the stronger move was 32.Qc4.",
+    "url": "https://shanraq.org/read/geneva-game-nine-queen-one-move-late-2026-12-05?lang=en"
+  }
+]

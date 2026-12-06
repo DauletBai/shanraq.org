@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{.Labels.Language}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{.Labels.Title}}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{{.Labels.Title}}</h1>
+
+      <form method="get">
+        <label for="question">{{.Labels.Question}}</label>
+        <input id="question" name="q" value="{{.Question}}" required>
+        <button type="submit">{{.Labels.Ask}}</button>
+      </form>
+
+      {{if .Answer.URL}}
+        <blockquote>{{.Answer.Quote}}</blockquote>
+        <a href="{{.Answer.URL}}">{{.Labels.Source}}</a>
+      {{end}}
+
+      {{if .Status}}
+        <p role="status">{{.Status}}</p>
+      {{end}}
+    </main>
+  </body>
+</html>

@@ -1,4 +1,52 @@
 {
+  "ai-engineer/01-archive": [
+    "ai-engineer-01-archive",
+    "ru"
+  ],
+  "ai-engineer/01-archive-en": [
+    "ai-engineer-01-archive",
+    "en"
+  ],
+  "ai-engineer/01-archive-kz": [
+    "ai-engineer-01-archive",
+    "kz"
+  ],
+  "ai-engineer/02-retrieval": [
+    "ai-engineer-02-retrieval",
+    "ru"
+  ],
+  "ai-engineer/02-retrieval-en": [
+    "ai-engineer-02-retrieval",
+    "en"
+  ],
+  "ai-engineer/02-retrieval-kz": [
+    "ai-engineer-02-retrieval",
+    "kz"
+  ],
+  "ai-engineer/03-answer": [
+    "ai-engineer-03-answer",
+    "ru"
+  ],
+  "ai-engineer/03-answer-en": [
+    "ai-engineer-03-answer",
+    "en"
+  ],
+  "ai-engineer/03-answer-kz": [
+    "ai-engineer-03-answer",
+    "kz"
+  ],
+  "ai-engineer/04-evaluation": [
+    "ai-engineer-04-evaluation",
+    "ru"
+  ],
+  "ai-engineer/04-evaluation-en": [
+    "ai-engineer-04-evaluation",
+    "en"
+  ],
+  "ai-engineer/04-evaluation-kz": [
+    "ai-engineer-04-evaluation",
+    "kz"
+  ],
   "go/brand": [
     "go-oz-logotip-pen-belgishe",
     "ru"

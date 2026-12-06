@@ -1,0 +1,14 @@
+--- a/course/go-blog/step-34/main.go
++++ b/course/go-blog/step-34/main.go
+@@ -653,7 +653,10 @@
+ 			apiError(w, r, http.StatusInternalServerError, "ішкі қате")
+ 			return
+ 		}
+-		writeJSON(w, r, http.StatusOK, newAPIArticle(a, tags))
++		writeJSON(w, r, http.StatusOK, struct {
++			apiArticle
++			Body string `json:"body"`
++		}{newAPIArticle(a, tags), a.Body})
+ 	})
+ 
+ 	mux.HandleFunc("GET /about", func(w http.ResponseWriter, r *http.Request) {

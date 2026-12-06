@@ -1,0 +1,56 @@
+name: AI Engineer course
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'course/ai-engineer/**'
+      - 'course/lessons/ai-engineer/**'
+      - 'web/static/course/ai-engineer/**'
+      - 'tools/course/prepare_ai_engineer.py'
+      - '.github/workflows/ai-engineer-course.yml'
+  pull_request:
+    paths:
+      - 'course/ai-engineer/**'
+      - 'course/lessons/ai-engineer/**'
+      - 'web/static/course/ai-engineer/**'
+      - 'tools/course/prepare_ai_engineer.py'
+      - '.github/workflows/ai-engineer-course.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: course/ai-engineer/go.mod
+          cache: false
+      - name: Verify the blog extension and prepare translations
+        run: |
+          git apply --check course/ai-engineer/step34-body.patch
+          python3 tools/course/prepare_ai_engineer.py > "$RUNNER_TEMP/course.sql"
+      - name: Test the archive as a student would use it
+        working-directory: course/ai-engineer
+        run: |
+          go version
+          go vet ./...
+          go test -race -v ./...
+          actual=$(go run . -lang en search 'game nine draw')
+          expected=$(printf '3 game-9\n1 game-6\n')
+          test "$actual" = "$expected"
+      - name: Check the installed model with a live question
+        working-directory: course/ai-engineer
+        timeout-minutes: 10
+        run: |
+          docker run --detach --name course-model \
+            --publish 127.0.0.1:11434:11434 ollama/ollama
+          curl --fail --retry 15 --retry-connrefused http://localhost:11434/api/version
+          docker exec course-model ollama pull qwen2.5:0.5b
+          go run . -lang en ask 'How did game nine end?' | tee "$RUNNER_TEMP/answer"
+          grep -F 'Game nine ended in a draw' "$RUNNER_TEMP/answer"
+          grep -F 'geneva-game-nine-queen-one-move-late' "$RUNNER_TEMP/answer"
