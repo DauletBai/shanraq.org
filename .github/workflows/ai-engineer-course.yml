@@ -49,7 +49,9 @@ jobs:
         run: |
           docker run --detach --name course-model \
             --publish 127.0.0.1:11434:11434 ollama/ollama
-          curl --fail --retry 15 --retry-connrefused http://localhost:11434/api/version
+          curl --fail --silent --show-error \
+            --retry 15 --retry-all-errors --retry-delay 2 \
+            http://127.0.0.1:11434/api/version
           docker exec course-model ollama pull qwen2.5:0.5b
           go run . -lang en ask 'How did game nine end?' | tee "$RUNNER_TEMP/answer"
           grep -F 'Game nine ended in a draw' "$RUNNER_TEMP/answer"
