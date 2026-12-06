@@ -2,6 +2,16 @@
 
 _Summary:_ **Start without installing a model. Use a chess report to discover what a token is, what the model sees and how to check an answer. Then open the Go archive.**
 
+## Why learn AI engineering as a developer?
+
+Imagine an interview question: “We have thousands of documents. How would you build a service that finds an answer for a colleague and shows where it came from?” You will solve a small version of that problem with the Shanraq archive. You can show a prospective employer a working service and explain which questions it can answer reliably.
+
+**Kazakhstan.** On 26 November 2026, KAI Academy found **23 vacancies** on hh.kz in a countrywide search for “AI engineer” in job titles. Tasks in the listings included searching company documents and evaluating answer quality. The figure is a snapshot of one title search on one date. [KAI Academy’s vacancy review and search method](https://kai.kz/blogs/kto-takoy-ai-engineer/)
+
+**United States.** LinkedIn’s September 2025 report found that AI engineering accounted for **nearly 7% of all technical postings** on its US platform. That share had risen **63% year over year**. The first figure gives the size of the segment, and the second measures how quickly its share changed. [LinkedIn Economic Graph, AI Labor Market Update, exhibit 5](https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/ai-labor-market-update-header-sept-2025.pdf)
+
+**Looking ahead.** In December 2026 the World Economic Forum published an outlook based on responses from more than 1,500 employers across 55 economies. Respondents expected AI and machine learning specialists to be among the fastest-growing roles over 2027–2032. One skill behind that outlook is already yours to test: can you trace a program’s answer back to a specific sentence in the source document? [World Economic Forum, The Future of Jobs Report 2027](https://www.weforum.org/publications/the-future-of-jobs-report-2027)
+
 ## Start with one reader
 
 “How did game nine end?” Imagine this question arriving at Shanraq. By the end of the first block you will have a page that answers with a short quotation and lets the reader open the article. Two reports feature the same players. Which passage should your program send to the model? That decision is part of an AI engineer’s job.
