@@ -74,5 +74,3 @@ go run . -data imported.json -lang kz list
 [Аудио (MP3)](/static/course/ai-engineer/1-kz.mp3) · [Жоба коды](https://github.com/DauletBai/shanraq.org/tree/main/course/ai-engineer)
 
 Аудио мәтіні — Тақырып мақаланы табуға көмектеседі. Жауапты мәтін арқылы ғана тексере аласыз. Үзіндімен бірге дереккөздің мекенжайын сақтаңыз.
-
-Орыс тіліндегі қосымша түсіндірме — [Даниил Белманның токендер мен контекст туралы бөлімі, 13:07](https://www.youtube.com/watch?v=qxjRBj0MZaQ&t=787s).

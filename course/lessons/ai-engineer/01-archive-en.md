@@ -74,5 +74,3 @@ go run . -data imported.json -lang en list
 [Audio (MP3)](/static/course/ai-engineer/1-en.mp3) · [Project code](https://github.com/DauletBai/shanraq.org/tree/main/course/ai-engineer)
 
 Transcript — A title helps you find an article. Its text provides evidence for an answer. Keep the source address with the passage.
-
-Optional video in Russian — [Daniil Belman on tokens and context, starting at 13:07](https://www.youtube.com/watch?v=qxjRBj0MZaQ&t=787s).

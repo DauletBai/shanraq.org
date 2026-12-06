@@ -74,5 +74,3 @@ go run . -data imported.json -lang ru list
 [Аудио (MP3)](/static/course/ai-engineer/1-ru.mp3) · [Код проекта](https://github.com/DauletBai/shanraq.org/tree/main/course/ai-engineer)
 
 Текст аудио — Заголовок помогает найти статью. Подтвердить ответ можно только по тексту. Сохраните адрес источника вместе с фрагментом.
-
-Дополнительное объяснение на русском — [Даниил Белман о токенах и контексте, с 13:07](https://www.youtube.com/watch?v=qxjRBj0MZaQ&t=787s).
