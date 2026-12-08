@@ -105,6 +105,16 @@ func search(docs []Document, lang, question string) []Hit {
 	return hits
 }
 
+// qualifying keeps the prefix of ranked hits that meets the inclusive threshold.
+func qualifying(hits []Hit, minimum int) []Hit {
+	for i, hit := range hits {
+		if hit.Score < minimum {
+			return hits[:i]
+		}
+	}
+	return hits
+}
+
 type Choice struct {
 	Source int    `json:"source"`
 	Quote  string `json:"quote"`

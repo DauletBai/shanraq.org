@@ -34,9 +34,9 @@ func evaluate(input io.Reader, output io.Writer, docs []Document, lang string, m
 		hits := search(docs, lang, question)
 		if len(hits) > 0 {
 			score = hits[0].Score
-			if score >= minimum {
-				got = hits[0].Slug
-			}
+		}
+		if accepted := qualifying(hits, minimum); len(accepted) > 0 {
+			got = accepted[0].Slug
 		}
 		if want == "-" {
 			absent++

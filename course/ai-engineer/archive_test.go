@@ -89,7 +89,7 @@ func TestModelRoundTrip(t *testing.T) {
 		json.NewEncoder(w).Encode(map[string]any{"done": true, "response": string(c)})
 	}))
 	defer server.Close()
-	s := Settings{"en", "demo", server.URL}
+	s := Settings{Lang: "en", Model: "demo", Endpoint: server.URL, Minimum: 1}
 	a, err := ask(context.Background(), server.Client(), docs, s, "game nine")
 	if err != nil || a.Quote != docs[5].Body || a.URL != docs[5].URL {
 		t.Fatal(a, err)

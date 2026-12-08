@@ -1,4 +1,4 @@
-"""Generate a fresh course install, or append lessons 5–6 with --next-block."""
+"""Install the course or append a verified block to an existing series."""
 
 import argparse
 
@@ -13,11 +13,13 @@ UNITS = (
     ("04-evaluation", "archive"),
     ("05-cases", "cases"),
     ("06-threshold", "threshold"),
+    ("07-gate", "gate"),
+    ("08-contract", "contract"),
 )
 SUMMARIES = {
-    "ru": "Создайте на Go помощника по архиву. Шесть практикумов об импорте, поиске, цитировании, оценке ответов и выборе порога выдачи.",
-    "kz": "Go тілінде мұрағат көмекшісін құрыңыз. Алты тәжірибелік сабақта дерек импорттап, іздеу, дәйексөз таңдау және жауапты бағалау және іздеу шегін таңдау тәсілдерін меңгересіз.",
-    "en": "Build an archive assistant in Go. Six labs cover importing evidence, ranking sources, checking quotes, evaluating answers and choosing a retrieval threshold.",
+    "ru": "Создайте на Go помощника по архиву. Практикумы по импорту, поиску, проверке цитат и оценке ответов.",
+    "kz": "Go тілінде мұрағат көмекшісін құрыңыз. Деректерді импорттау, іздеу, дәйексөзді тексеру және жауапты бағалау тәсілдерін тәжірибеде меңгеріңіз.",
+    "en": "Build an archive assistant in Go. Practise importing evidence, ranking sources, checking quotations and evaluating answers.",
 }
 ASSETS = "/static/course/ai-engineer"
 
@@ -26,18 +28,19 @@ def quote(value):
     return "'" + value.replace("'", "''") + "'"
 
 
-def prepare(next_block=False):
+def prepare(start=0, stop=None):
+    units = UNITS[start:stop]
     yield "BEGIN;"
     yield "SELECT pg_advisory_xact_lock(hashtext('shanraq-ai-engineer'));"
     series = "(SELECT id FROM article_series WHERE slug = 'ai-engineer')"
-    if next_block:
+    if start:
         yield f"""
             DO $guard$ BEGIN
-                IF (SELECT count(*) FROM article_series_items WHERE series_id = {series}) <> 4
-                THEN RAISE EXCEPTION 'Expected exactly four existing lessons'; END IF;
+                IF (SELECT count(*) FROM article_series_items WHERE series_id = {series}) <> {start}
+                THEN RAISE EXCEPTION 'Expected exactly {start} existing lessons'; END IF;
             END $guard$;
         """
-        for number, (stem, _) in enumerate(UNITS[:4], 1):
+        for number, (stem, _) in enumerate(UNITS[:start], 1):
             yield f"""
                 DO $guard$ BEGIN
                     IF NOT EXISTS (
@@ -59,8 +62,7 @@ def prepare(next_block=False):
             VALUES ({series}, '{lang}', 'AI Engineer', {quote(summary)})
             ON CONFLICT (series_id, lang) DO UPDATE SET summary = EXCLUDED.summary;
         """
-    start = 4 if next_block else 0
-    for number, (stem, image) in enumerate(UNITS[start:], start + 1):
+    for number, (stem, image) in enumerate(units, start + 1):
         slug = quote("ai-engineer-" + stem)
         article = f"(SELECT id FROM articles WHERE slug = {slug})"
         yield f"""
@@ -85,7 +87,7 @@ def prepare(next_block=False):
                     {quote(body)}, 'ai', 'ready'
                 );
             """
-    slugs = ", ".join(quote("ai-engineer-" + stem) for stem, _ in UNITS[start:])
+    slugs = ", ".join(quote("ai-engineer-" + stem) for stem, _ in units)
     yield f"""
         UPDATE articles SET status = 'published', published_at = now()
         WHERE slug IN ({slugs}) AND status = 'draft';
@@ -107,5 +109,14 @@ def prepare(next_block=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--next-block", action="store_true")
-    print("\n".join(prepare(parser.parse_args().next_block)))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--next-block", action="store_true", help="append lessons 5–6")
+    mode.add_argument("--after-six", action="store_true", help="append lessons 7–8")
+    args = parser.parse_args()
+    if args.after_six:
+        statements = prepare(6)
+    elif args.next_block:
+        statements = prepare(4, 6)
+    else:
+        statements = prepare()
+    print("\n".join(statements))

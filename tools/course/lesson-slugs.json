@@ -71,6 +71,30 @@
     "ai-engineer-06-threshold",
     "kz"
   ],
+  "ai-engineer/07-gate": [
+    "ai-engineer-07-gate",
+    "ru"
+  ],
+  "ai-engineer/07-gate-en": [
+    "ai-engineer-07-gate",
+    "en"
+  ],
+  "ai-engineer/07-gate-kz": [
+    "ai-engineer-07-gate",
+    "kz"
+  ],
+  "ai-engineer/08-contract": [
+    "ai-engineer-08-contract",
+    "ru"
+  ],
+  "ai-engineer/08-contract-en": [
+    "ai-engineer-08-contract",
+    "en"
+  ],
+  "ai-engineer/08-contract-kz": [
+    "ai-engineer-08-contract",
+    "kz"
+  ],
   "go/brand": [
     "go-oz-logotip-pen-belgishe",
     "ru"

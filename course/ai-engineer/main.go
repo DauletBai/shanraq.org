@@ -26,6 +26,7 @@ type Settings struct {
 	Lang     string
 	Model    string
 	Endpoint string
+	Minimum  int
 }
 
 type Labels struct {
@@ -70,7 +71,7 @@ and an exact quote, for example {"source":1,"quote":"exact substring"}.
 When evidence is insufficient or ambiguous, use {"source":0,"quote":""}.`
 
 func ask(ctx context.Context, client *http.Client, docs []Document, s Settings, q string) (Answer, error) {
-	hits := search(docs, s.Lang, q)
+	hits := qualifying(search(docs, s.Lang, q), s.Minimum)
 	if len(hits) == 0 {
 		return Answer{}, nil
 	}
@@ -148,8 +149,11 @@ func run() error {
 	base := flag.String("blog", "", "step-34 blog URL for import")
 	model := flag.String("model", "qwen2.5:3b", "installed Ollama model")
 	endpoint := flag.String("endpoint", "http://127.0.0.1:11434/api/generate", "Ollama generate endpoint")
-	minimum := flag.Int("min-score", 1, "minimum matching terms in the eval lab")
+	minimum := flag.Int("min-score", 1, "minimum matching terms for search, ask, serve and eval")
 	flag.Parse()
+	if *minimum < 1 {
+		return fmt.Errorf("minimum score must be positive")
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	client := &http.Client{Timeout: 45 * time.Second}
@@ -179,7 +183,7 @@ func run() error {
 	if !ok {
 		return fmt.Errorf("unknown language %q", *lang)
 	}
-	s := Settings{Lang: *lang, Model: *model, Endpoint: *endpoint}
+	s := Settings{Lang: *lang, Model: *model, Endpoint: *endpoint, Minimum: *minimum}
 	switch flag.Arg(0) {
 	case "eval":
 		if flag.NArg() != 2 {
@@ -203,7 +207,7 @@ func run() error {
 			return fmt.Errorf("supply a question")
 		}
 		if flag.Arg(0) == "search" {
-			for _, h := range search(docs, *lang, q) {
+			for _, h := range qualifying(search(docs, *lang, q), *minimum) {
 				fmt.Println(h.Score, h.Slug)
 			}
 			return nil
