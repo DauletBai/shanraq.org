@@ -25,6 +25,10 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+      - name: Verify the course source reader matches the teaching project
+        run: |
+          python3 tools/course/bundle_ai_source.py
+          git diff --exit-code -- pkg/modules/articles/ai_source.json
       - name: gofmt
         run: |
           unformatted=$(gofmt -l .)

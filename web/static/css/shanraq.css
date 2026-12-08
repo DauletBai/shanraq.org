@@ -264,6 +264,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .wordmark { display: inline-flex; align-items: center; justify-self: center; }
 .masthead-trace {
+  opacity: 0.5;
   position: absolute;
   inset: 0;
   margin: auto;
@@ -305,6 +306,31 @@ dialog.lesson-audio {
   background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 1rem;
+}
+.lesson-audio .btn {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+  transition: border-color 160ms, box-shadow 160ms, transform 160ms;
+}
+.lesson-audio .btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .lesson-audio .btn:hover {
+    border-color: var(--gold);
+    box-shadow: 0 3px 10px var(--focus);
+    transform: translateY(-1px);
+  }
+}
+.lesson-audio .btn:active {
+  border-color: var(--gold);
+  transform: translateY(1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-audio .btn { transition: none; }
+  .lesson-audio .btn:is(:hover, :active) { transform: none; }
 }
 .lesson-audio::backdrop { background: rgb(0 0 0 / 55%); }
 .wordmark:hover { text-decoration: none; }
@@ -4215,3 +4241,11 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 .tariff-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-block: 4px; }
 .tariff-row > span { flex: 1 1 16rem; min-width: 0; }
 .tariff-input { width: 7em; max-width: 100%; }
+
+/* Source files and lesson commands use the same editor palette. */
+.ai-code .chroma { color: var(--ch-fn); }
+.ai-code .chroma .nx, .ai-code .chroma .na { color: var(--ch-typ); }
+.ai-code .chroma .gi { color: var(--ch-str); }
+.ai-code .chroma .gd { color: var(--danger); }
+.ai-code .chroma .gu { color: var(--ch-key); }
+.source-files { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }

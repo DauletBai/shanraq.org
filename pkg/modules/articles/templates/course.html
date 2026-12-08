@@ -7,6 +7,7 @@
 
   <header class="crsmap__head">
     <h1 class="crs__h1">{{ .Series.TitleIn .Lang }}</h1>
+    {{ if eq .Series.Slug "ai-engineer" }}<p><a href="/course/ai-engineer/source?lang={{ .Lang }}">{{ t .Lang "course.source" }}</a></p>{{ end }}
     {{ with .Series.SummaryIn .Lang }}<p class="crs__lead">{{ . }}</p>{{ end }}
 
     {{ if .Items }}

@@ -2472,6 +2472,7 @@ var messages = map[string]map[string]string{
 	"course.pos_fmt":     {"kz": "%d-сабақ (барлығы %d)", "ru": "Урок %d из %d", "en": "Lesson %d of %d"},
 	"course.prev":        {"kz": "Алдыңғы сабақ", "ru": "Предыдущий урок", "en": "Previous lesson"},
 	"course.next":        {"kz": "Келесі сабақ", "ru": "Следующий урок", "en": "Next lesson"},
+	"course.source":      {"kz": "AI Engineer жобасының бастапқы коды", "ru": "Исходный код проекта AI Engineer", "en": "AI Engineer project source code"},
 	"course.audio":       {"kz": "Сабақ аудиосы", "ru": "Аудио урока", "en": "Lesson audio"},
 	"course.audio_close": {"kz": "Ойнатқышты жабу", "ru": "Закрыть плеер", "en": "Close player"},
 	"course.audio_back":  {"kz": "Сабаққа оралу", "ru": "Вернуться к уроку", "en": "Back to lesson"},

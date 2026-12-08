@@ -1,0 +1,21 @@
+{{ define "ai_source" }}
+{{ template "site_head" . }}
+<body>
+{{ template "site_header" . }}
+<main class="container crs">
+  {{ template "backlink" (dict "Href" (printf "/course/ai-engineer?lang=%s" .Lang) "Label" (t .Lang "course.map")) }}
+  <h1>{{ .Title }}</h1>
+  <nav class="source-files" aria-label="{{ .Title }}">
+    {{ range .Files }}
+    <a href="?file={{ . }}&amp;lang={{ $.Lang }}"{{ if eq . $.Name }} aria-current="page"{{ end }}>{{ . }}</a>
+    {{ end }}
+  </nav>
+  <section class="prose ai-code">
+    <h2>{{ .Name }}</h2>
+    {{ if .Rows }}
+    <pre class="chroma"><code>{{ range .Rows }}{{ range $i, $field := . }}{{ if $i }}{{ "\t" }}<span class="s">{{ $field }}</span>{{ else }}<span class="na">{{ $field }}</span>{{ end }}{{ end }}{{ "\n" }}{{ end }}</code></pre>
+    {{ else }}{{ .Code }}{{ end }}
+  </section>
+</main>
+{{ template "site_footer" . }}
+{{ end }}

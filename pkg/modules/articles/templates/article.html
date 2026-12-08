@@ -102,7 +102,11 @@
 
         {{ if .Translated }}<p class="notice">{{ t .Lang "article.translated" }}</p>{{ end }}
 
-        <div class="prose" data-read-progress="{{ .Slug }}">{{ .Body }}</div>
+        <div class="prose{{ range .SeriesPlaces }}{{ if eq .Series.Slug "ai-engineer" }} ai-code{{ end }}{{ end }}" data-read-progress="{{ .Slug }}">{{ .Body }}</div>
+
+        {{ range .SeriesPlaces }}{{ if eq .Series.Slug "ai-engineer" }}
+        <p><a href="/course/ai-engineer/source?lang={{ $.Lang }}">{{ t $.Lang "course.source" }}</a></p>
+        {{ end }}{{ end }}
 
         {{/* Proof-reading, offered where the reader has just finished the text and
              still has the sentence in front of them. A quiet line rather than a

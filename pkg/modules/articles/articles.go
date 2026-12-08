@@ -257,6 +257,7 @@ func (m *Module) browserRoutes(r chi.Router) {
 		r.Get("/predictions", m.handlePredictions)
 		r.Get("/courses", m.handleCourses)
 		r.Get("/course/{slug}", m.handleCourse)
+		r.Get("/course/ai-engineer/source", m.handleAISource)
 		r.Get("/analytics", m.handlePublicStats)
 		r.Get("/rates", m.handleRates)
 		r.Get("/calculator", m.handleCalculator)
