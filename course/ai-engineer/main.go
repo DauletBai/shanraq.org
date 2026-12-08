@@ -148,6 +148,7 @@ func run() error {
 	base := flag.String("blog", "", "step-34 blog URL for import")
 	model := flag.String("model", "qwen2.5:3b", "installed Ollama model")
 	endpoint := flag.String("endpoint", "http://127.0.0.1:11434/api/generate", "Ollama generate endpoint")
+	minimum := flag.Int("min-score", 1, "minimum matching terms in the eval lab")
 	flag.Parse()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
@@ -180,6 +181,16 @@ func run() error {
 	}
 	s := Settings{Lang: *lang, Model: *model, Endpoint: *endpoint}
 	switch flag.Arg(0) {
+	case "eval":
+		if flag.NArg() != 2 {
+			return fmt.Errorf("use eval FILE.tsv")
+		}
+		input, err := os.Open(flag.Arg(1))
+		if err != nil {
+			return err
+		}
+		defer input.Close()
+		return evaluate(input, os.Stdout, docs, *lang, *minimum)
 	case "list":
 		for _, d := range docs {
 			if d.Lang == *lang {
@@ -239,7 +250,7 @@ func run() error {
 		fmt.Fprintln(os.Stderr, "http://127.0.0.1:8091")
 		return http.ListenAndServe("127.0.0.1:8091", mux)
 	default:
-		return fmt.Errorf("commands: list, import, search, ask, serve")
+		return fmt.Errorf("commands: list, import, search, ask, serve, eval")
 	}
 	return nil
 }

@@ -34,6 +34,7 @@ jobs:
         run: |
           git apply --check course/ai-engineer/step34-body.patch
           python3 tools/course/prepare_ai_engineer.py > "$RUNNER_TEMP/course.sql"
+          python3 tools/course/prepare_ai_engineer.py --next-block > "$RUNNER_TEMP/next.sql"
       - name: Test the archive as a student would use it
         working-directory: course/ai-engineer
         run: |

@@ -47,6 +47,30 @@
     "ai-engineer-04-evaluation",
     "kz"
   ],
+  "ai-engineer/05-cases": [
+    "ai-engineer-05-cases",
+    "ru"
+  ],
+  "ai-engineer/05-cases-en": [
+    "ai-engineer-05-cases",
+    "en"
+  ],
+  "ai-engineer/05-cases-kz": [
+    "ai-engineer-05-cases",
+    "kz"
+  ],
+  "ai-engineer/06-threshold": [
+    "ai-engineer-06-threshold",
+    "ru"
+  ],
+  "ai-engineer/06-threshold-en": [
+    "ai-engineer-06-threshold",
+    "en"
+  ],
+  "ai-engineer/06-threshold-kz": [
+    "ai-engineer-06-threshold",
+    "kz"
+  ],
   "go/brand": [
     "go-oz-logotip-pen-belgishe",
     "ru"

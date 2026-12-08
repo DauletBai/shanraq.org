@@ -1,4 +1,6 @@
-"""Print the atomic first-block release to stdout for psql with ON_ERROR_STOP."""
+"""Generate a fresh course install, or append lessons 5–6 with --next-block."""
+
+import argparse
 
 from pathlib import Path
 
@@ -9,11 +11,13 @@ UNITS = (
     ("02-retrieval", "rank"),
     ("03-answer", "verify"),
     ("04-evaluation", "archive"),
+    ("05-cases", "cases"),
+    ("06-threshold", "threshold"),
 )
 SUMMARIES = {
-    "ru": "Создайте на Go помощника по архиву. Четыре практикума об импорте, поиске, цитировании и оценке ответов.",
-    "kz": "Go тілінде мұрағат көмекшісін құрыңыз. Төрт тәжірибелік сабақта дерек импорттап, іздеу, дәйексөз таңдау және жауапты бағалау тәсілдерін меңгересіз.",
-    "en": "Build an archive assistant in Go. Four labs cover importing evidence, ranking sources, quoting a passage and evaluating answers.",
+    "ru": "Создайте на Go помощника по архиву. Шесть практикумов об импорте, поиске, цитировании, оценке ответов и выборе порога выдачи.",
+    "kz": "Go тілінде мұрағат көмекшісін құрыңыз. Алты тәжірибелік сабақта дерек импорттап, іздеу, дәйексөз таңдау және жауапты бағалау және іздеу шегін таңдау тәсілдерін меңгересіз.",
+    "en": "Build an archive assistant in Go. Six labs cover importing evidence, ranking sources, checking quotes, evaluating answers and choosing a retrieval threshold.",
 }
 ASSETS = "/static/course/ai-engineer"
 
@@ -22,21 +26,41 @@ def quote(value):
     return "'" + value.replace("'", "''") + "'"
 
 
-def prepare():
+def prepare(next_block=False):
     yield "BEGIN;"
     yield "SELECT pg_advisory_xact_lock(hashtext('shanraq-ai-engineer'));"
-    # A collision aborts the transaction, including any partially inserted pages.
-    yield f"""
-        INSERT INTO article_series (slug, cover_url, status, code_lang)
-        VALUES ('ai-engineer', '{ASSETS}/archive.webp', 'draft', 'go');
-    """
     series = "(SELECT id FROM article_series WHERE slug = 'ai-engineer')"
+    if next_block:
+        yield f"""
+            DO $guard$ BEGIN
+                IF (SELECT count(*) FROM article_series_items WHERE series_id = {series}) <> 4
+                THEN RAISE EXCEPTION 'Expected exactly four existing lessons'; END IF;
+            END $guard$;
+        """
+        for number, (stem, _) in enumerate(UNITS[:4], 1):
+            yield f"""
+                DO $guard$ BEGIN
+                    IF NOT EXISTS (
+                        SELECT 1 FROM article_series_items i
+                        JOIN articles a ON a.id = i.article_id
+                        WHERE i.series_id = {series} AND i.position = {number * 10}
+                        AND a.slug = 'ai-engineer-{stem}' AND a.status = 'published'
+                    ) THEN RAISE EXCEPTION 'Previous lesson missing: {stem}'; END IF;
+                END $guard$;
+            """
+    else:
+        yield f"""
+            INSERT INTO article_series (slug, cover_url, status, code_lang)
+            VALUES ('ai-engineer', '{ASSETS}/archive.webp', 'draft', 'go');
+        """
     for lang, summary in SUMMARIES.items():
         yield f"""
             INSERT INTO article_series_i18n (series_id, lang, title, summary)
-            VALUES ({series}, '{lang}', 'AI Engineer', {quote(summary)});
+            VALUES ({series}, '{lang}', 'AI Engineer', {quote(summary)})
+            ON CONFLICT (series_id, lang) DO UPDATE SET summary = EXCLUDED.summary;
         """
-    for number, (stem, image) in enumerate(UNITS, 1):
+    start = 4 if next_block else 0
+    for number, (stem, image) in enumerate(UNITS[start:], start + 1):
         slug = quote("ai-engineer-" + stem)
         article = f"(SELECT id FROM articles WHERE slug = {slug})"
         yield f"""
@@ -61,11 +85,10 @@ def prepare():
                     {quote(body)}, 'ai', 'ready'
                 );
             """
+    slugs = ", ".join(quote("ai-engineer-" + stem) for stem, _ in UNITS[start:])
     yield f"""
         UPDATE articles SET status = 'published', published_at = now()
-        WHERE id IN (
-            SELECT article_id FROM article_series_items WHERE series_id = {series}
-        );
+        WHERE slug IN ({slugs}) AND status = 'draft';
         UPDATE article_series SET status = 'published' WHERE id = {series};
         SET CONSTRAINTS ALL IMMEDIATE;
         DO $check$
@@ -83,4 +106,6 @@ def prepare():
 
 
 if __name__ == "__main__":
-    print("\n".join(prepare()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--next-block", action="store_true")
+    print("\n".join(prepare(parser.parse_args().next_block)))
