@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 
@@ -12,6 +13,7 @@ import (
 
 	"go.uber.org/zap"
 
+	"shanraq.org/pkg/modules/articles/aisource"
 	"shanraq.org/pkg/modules/auth"
 	"shanraq.org/pkg/site"
 )
@@ -135,6 +137,27 @@ func (m *Module) handleCourse(w http.ResponseWriter, r *http.Request) {
 	}
 	m.applyCourseSEO(&page)
 	m.render(w, "course", page)
+}
+
+func (m *Module) handleAISource(w http.ResponseWriter, r *http.Request) {
+	lang := site.ResolveLang(w, r)
+	name := r.URL.Query().Get("file")
+	if name == "" {
+		name = "main.go"
+	}
+	file, ok := aisource.Open(name)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	base := m.base(r, site.T(lang, "course.source"), lang)
+	filter := "file=" + url.QueryEscape(name)
+	base.CanonURL = site.CanonURL(r.URL.Path, filter, lang)
+	base.LangLinks = site.LangLinks(r.URL.Path, filter)
+	m.render(w, "ai_source", struct {
+		Base
+		aisource.File
+	}{base, file})
 }
 
 // ---- admin ----

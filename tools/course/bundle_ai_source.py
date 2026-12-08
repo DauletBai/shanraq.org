@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "course" / "ai-engineer"
-BUNDLE = ROOT / "pkg" / "modules" / "articles" / "ai_source.json"
+BUNDLE = ROOT / "pkg" / "modules" / "articles" / "aisource" / "ai_source.json"
 
 
 def bundle():
