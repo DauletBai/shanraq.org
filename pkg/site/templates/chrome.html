@@ -96,7 +96,19 @@
   </div>
 </div>
 <div class="topstrip">
+  {{ $pulse := or (eq .Path "/") (eq .Path "/framework") }}
   <div class="container topstrip__inner">
+    {{ if $pulse }}
+    <svg class="masthead-trace" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="masthead-pulse-window">
+          <rect class="masthead-sweep" width="80" height="100"/>
+        </clipPath>
+      </defs>
+      <path clip-path="url(#masthead-pulse-window)" vector-effect="non-scaling-stroke"
+            d="M0 52h210l10 -7 10 7h20l11 -23 11 50 12 -38 10 11h415l10 -7 10 7h20l11 -23 11 50 12 -38 10 11H1000"/>
+    </svg>
+    {{ end }}
     <div class="topstrip__side">
       {{ if .ShowLangs }}
       <span class="langs">

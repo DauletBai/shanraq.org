@@ -411,6 +411,14 @@
     {{ end }}
   </div>
 </main>
+{{ range .SeriesPlaces }}{{ if eq .Series.Slug "ai-engineer" }}
+<dialog class="lesson-audio" aria-labelledby="lesson-audio-title">
+  <h2 id="lesson-audio-title">{{ t $.Lang "course.audio" }}</h2>
+  <audio class="lesson-audio-controls" controls preload="none"></audio>
+  <form method="dialog"><button class="btn" autofocus>{{ t $.Lang "course.audio_close" }}</button></form>
+</dialog>
+<script defer src="{{ asset "/static/js/lesson-audio.js" }}"></script>
+{{ end }}{{ end }}
 {{ if .TOC }}<script defer src="{{ asset "/static/js/article-toc.js" }}"></script>{{ end }}
 {{ if .SeriesPlaces }}
 <script nonce="{{ .Nonce }}">

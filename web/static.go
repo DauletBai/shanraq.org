@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"io/fs"
 	"net/http"
+	"regexp"
 	"strings"
 	"sync"
 )
@@ -28,9 +29,26 @@ func StaticFS() fs.FS {
 	return staticRoot
 }
 
+var lessonAudioPath = regexp.MustCompile(`^/?course/ai-engineer/([1-9][0-9]*)-(kz|ru|en)\.mp3$`)
+
 // StaticHandler provides an http.Handler that serves static assets.
 func StaticHandler() http.Handler {
-	return http.FileServer(http.FS(staticRoot))
+	files := http.FileServer(http.FS(staticRoot))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if parts := lessonAudioPath.FindStringSubmatch(r.URL.Path); parts != nil && r.URL.Query().Get("raw") != "1" {
+			w.Header().Add("Vary", "Sec-Fetch-Dest")
+			w.Header().Add("Vary", "Accept")
+			dest := r.Header.Get("Sec-Fetch-Dest")
+			document := dest == "document" || (dest == "" && strings.Contains(r.Header.Get("Accept"), "text/html"))
+			if document {
+				if _, err := fs.Stat(staticRoot, strings.TrimPrefix(r.URL.Path, "/")); err == nil {
+					http.Redirect(w, r, "/course/ai-engineer?audio="+parts[1]+"&lang="+parts[2], http.StatusFound)
+					return
+				}
+			}
+		}
+		files.ServeHTTP(w, r)
+	})
 }
 
 // assetVersions caches one content hash per static path. The tree is embedded

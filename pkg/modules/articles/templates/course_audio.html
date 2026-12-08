@@ -1,0 +1,12 @@
+{{ define "course_audio" }}
+{{ template "site_head" . }}
+<body>
+{{ template "site_header" . }}
+<main class="container crs">
+  {{ template "backlink" (dict "Href" (printf "/read/%s?lang=%s" .Lesson.Slug .Lang) "Label" (t .Lang "course.audio_back")) }}
+  <h1>{{ .Lesson.Title }}</h1>
+  <audio class="lesson-audio-controls" controls preload="metadata"
+         aria-label="{{ t .Lang "course.audio" }}" src="{{ .AudioURL }}"></audio>
+</main>
+{{ template "site_footer" . }}
+{{ end }}

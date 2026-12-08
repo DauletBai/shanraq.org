@@ -2,6 +2,7 @@ package articles
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
@@ -69,6 +70,26 @@ func (m *Module) handleCourse(w http.ResponseWriter, r *http.Request) {
 		}
 		m.rt.Logger.Error("series by slug", zap.String("slug", slug), zap.Error(err))
 		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+	if number := r.URL.Query().Get("audio"); slug == "ai-engineer" && number != "" {
+		n, err := strconv.Atoi(number)
+		if err == nil && n > 0 && strconv.Itoa(n) == number {
+			prefix := fmt.Sprintf("ai-engineer-%02d-", n)
+			for _, lesson := range s.Items {
+				if lesson.Published && strings.HasPrefix(lesson.Slug, prefix) {
+					base := m.base(r, lesson.Title, lang)
+					base.NoIndex = true
+					m.render(w, "course_audio", struct {
+						Base
+						Lesson   *SeriesItem
+						AudioURL string
+					}{base, lesson, fmt.Sprintf("/static/course/ai-engineer/%d-%s.mp3?raw=1", n, lang)})
+					return
+				}
+			}
+		}
+		http.NotFound(w, r)
 		return
 	}
 	page := CoursePage{

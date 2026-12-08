@@ -2469,10 +2469,13 @@ var messages = map[string]map[string]string{
 		"en": "Every lesson is open: reading needs no account.",
 	},
 	// "Урок 3 из 40" on a lesson page.
-	"course.pos_fmt": {"kz": "%d-сабақ (барлығы %d)", "ru": "Урок %d из %d", "en": "Lesson %d of %d"},
-	"course.prev":    {"kz": "Алдыңғы сабақ", "ru": "Предыдущий урок", "en": "Previous lesson"},
-	"course.next":    {"kz": "Келесі сабақ", "ru": "Следующий урок", "en": "Next lesson"},
-	"course.map":     {"kz": "Курс картасы", "ru": "Карта курса", "en": "Course map"},
+	"course.pos_fmt":     {"kz": "%d-сабақ (барлығы %d)", "ru": "Урок %d из %d", "en": "Lesson %d of %d"},
+	"course.prev":        {"kz": "Алдыңғы сабақ", "ru": "Предыдущий урок", "en": "Previous lesson"},
+	"course.next":        {"kz": "Келесі сабақ", "ru": "Следующий урок", "en": "Next lesson"},
+	"course.audio":       {"kz": "Сабақ аудиосы", "ru": "Аудио урока", "en": "Lesson audio"},
+	"course.audio_close": {"kz": "Ойнатқышты жабу", "ru": "Закрыть плеер", "en": "Close player"},
+	"course.audio_back":  {"kz": "Сабаққа оралу", "ru": "Вернуться к уроку", "en": "Back to lesson"},
+	"course.map":         {"kz": "Курс картасы", "ru": "Карта курса", "en": "Course map"},
 
 	// ---- checking a lesson exercise ----
 	"chk.title": {"kz": "Тапсырманы тексеру", "ru": "Проверить задание", "en": "Check your exercise"},
