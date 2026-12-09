@@ -76,7 +76,7 @@ func bookSlide(lang string) Ad {
 // it in the panel, and then this is the one line to follow.
 const englishBookSample = "/static/shop/go-book-sample/en-2026-11-25"
 
-const bookCoverURL = "/static/shop/go-book-sample/0.21.0-sample/read/cover/go-book-cover-v3.png"
+const bookCoverURL = "/static/shop/go-book-sample/0.21.0-sample/read/cover/go-book-dmk.jpg"
 
 // houseSlide builds one house slide from its string key and where it leads.
 func houseSlide(lang, key, cta string) Ad {
