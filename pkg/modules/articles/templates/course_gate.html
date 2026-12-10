@@ -10,7 +10,7 @@
   {{ if .Authed }}
   <p><a class="btn btn--primary" href="/studio/profile?lang={{ .Lang }}">{{ t .Lang "course.verify_link" }}</a></p>
   {{ else }}
-  <p>
+  <p class="course-auth-actions">
     <a class="btn btn--primary" href="/studio/register?lang={{ .Lang }}&amp;next={{ .Next }}">{{ t .Lang "header.register" }}</a>
     <a href="/studio/login?lang={{ .Lang }}&amp;next={{ .Next }}">{{ t .Lang "header.login" }}</a>
   </p>

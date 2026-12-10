@@ -38,6 +38,7 @@ jobs:
           python3 tools/course/prepare_ai_engineer.py --after-six > "$RUNNER_TEMP/contract.sql"
           python3 tools/course/prepare_ai_engineer.py --after-eight > "$RUNNER_TEMP/passages.sql"
           python3 tools/course/prepare_ai_engineer.py --after-ten > "$RUNNER_TEMP/vectors.sql"
+          python3 tools/course/prepare_ai_engineer.py --after-fifteen > "$RUNNER_TEMP/catalog.sql"
       - name: Test the archive as a student would use it
         working-directory: course/ai-engineer
         run: |
@@ -72,3 +73,40 @@ jobs:
           go run . -lang en ask 'How did game nine end?' | tee "$RUNNER_TEMP/answer"
           grep -F 'Game nine ended in a draw' "$RUNNER_TEMP/answer"
           grep -F 'geneva-game-nine-queen-one-move-late' "$RUNNER_TEMP/answer"
+
+  catalog:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: course/ai-engineer/lab/catalog
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: course/ai-engineer/go.mod
+          cache: false
+      - name: Read CSV with the Go lab and reject a repeated key
+        run: |
+          go run ../../cmd/ledger < bulletin.csv > "$RUNNER_TEMP/cards"
+          grep -Fx 'archive/desk  Ask at reception, near the entrance.' "$RUNNER_TEMP/cards"
+          if { cat bulletin.csv; tail -1 bulletin.csv; } | go run ../../cmd/ledger; then
+            exit 1
+          fi
+      - name: Reproduce the five lessons on PostgreSQL
+        run: |
+          docker compose up -d --wait
+          sql() {
+            docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U student -d archive "$@"
+          }
+          sql -f /lab/16-keys.sql
+          sql -f /lab/17-ledger.sql
+          sql -f /lab/17-ledger.sql
+          test "$(sql -Atc 'SELECT count(*) FROM passages')" = 3
+          sql -Atf /lab/18-storage.sql > "$RUNNER_TEMP/ranking"
+          grep -Fx 'archive|hours|The archive closes at noon.|0.0000' "$RUNNER_TEMP/ranking"
+          sql -f /lab/19-revision.sql
+          sql -f /lab/19-revision.sql
+          test "$(sql -Atc 'SELECT body FROM passages ORDER BY doc_id')" = "$(printf '%s\n' 'The archive closes at six.' 'The pool opens on Sunday.')"
+          sql -f /lab/20-neighbors.sql > "$RUNNER_TEMP/plans"
+          grep -F 'Index Scan using probe_hnsw' "$RUNNER_TEMP/plans"
+          grep -F 'recall_at_5' "$RUNNER_TEMP/plans"

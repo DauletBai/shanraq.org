@@ -46,7 +46,7 @@ func Open(name string) (File, bool) {
 
 	lexer := map[string]string{
 		".go": "go", ".mod": "go", ".json": "json", ".html": "go-html-template",
-		".patch": "diff",
+		".patch": "diff", ".sql": "sql", ".yaml": "yaml", ".csv": "csv",
 	}[path.Ext(name)]
 	page := File{Files: files, Name: name}
 	if path.Ext(name) == ".tsv" {

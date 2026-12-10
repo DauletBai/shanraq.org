@@ -1,0 +1,4 @@
+doc_id,part_id,body,embedding
+archive,hours,The archive closes at noon.,"[3,0]"
+archive,desk,"Ask at reception, near the entrance.","[1,1]"
+pool,hours,The pool opens on Sunday.,"[0,2]"

@@ -47,6 +47,66 @@
     "ai-engineer-14-fusion",
     "en"
   ],
+  "ai-engineer/16-keys": [
+    "ai-engineer-16-keys",
+    "ru"
+  ],
+  "ai-engineer/16-keys-kz": [
+    "ai-engineer-16-keys",
+    "kz"
+  ],
+  "ai-engineer/16-keys-en": [
+    "ai-engineer-16-keys",
+    "en"
+  ],
+  "ai-engineer/17-ledger": [
+    "ai-engineer-17-ledger",
+    "ru"
+  ],
+  "ai-engineer/17-ledger-kz": [
+    "ai-engineer-17-ledger",
+    "kz"
+  ],
+  "ai-engineer/17-ledger-en": [
+    "ai-engineer-17-ledger",
+    "en"
+  ],
+  "ai-engineer/18-storage": [
+    "ai-engineer-18-storage",
+    "ru"
+  ],
+  "ai-engineer/18-storage-kz": [
+    "ai-engineer-18-storage",
+    "kz"
+  ],
+  "ai-engineer/18-storage-en": [
+    "ai-engineer-18-storage",
+    "en"
+  ],
+  "ai-engineer/19-revision": [
+    "ai-engineer-19-revision",
+    "ru"
+  ],
+  "ai-engineer/19-revision-kz": [
+    "ai-engineer-19-revision",
+    "kz"
+  ],
+  "ai-engineer/19-revision-en": [
+    "ai-engineer-19-revision",
+    "en"
+  ],
+  "ai-engineer/20-neighbors": [
+    "ai-engineer-20-neighbors",
+    "ru"
+  ],
+  "ai-engineer/20-neighbors-kz": [
+    "ai-engineer-20-neighbors",
+    "kz"
+  ],
+  "ai-engineer/20-neighbors-en": [
+    "ai-engineer-20-neighbors",
+    "en"
+  ],
   "ai-engineer/15-holdout": [
     "ai-engineer-15-holdout",
     "ru"

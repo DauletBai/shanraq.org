@@ -1,0 +1,18 @@
+name: shanraq-ai-catalog
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: archive
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: local-course-only
+    volumes:
+      - .:/lab:ro
+      - archive_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "student", "-d", "archive"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  archive_data:

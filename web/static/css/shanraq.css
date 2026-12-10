@@ -3998,6 +3998,13 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 .crs__title { font-size: var(--step-2); margin: 0 0 6px; }
 .crs__sum { color: var(--ink-soft); margin: 0; }
 
+.course-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
 .crsmap__head { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 8px; }
 .crsmap__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   color: var(--ink-soft); font-size: .9rem; margin: 12px 0; }
