@@ -24,7 +24,7 @@ For a school student who already knows some computing, the course provides a bri
 
 Previous programming experience helps but is not required. The opening lessons cover Python installation, virtual environments, values and types, conditions, loops, functions, and collections. Later lessons become substantially more demanding, so the intended route is sequential: run each example, answer the recall questions in your own words, and only then compare your attempt with the reference solution.
 
-No account is required to read the lessons or complete the exercises. An account is useful for learners who want to discuss the material and ask questions in the comments. The course itself remains open and free of charge.
+The first 11 lessons are open to everyone. A free account with a verified email address unlocks every lesson. The newsletter is optional.
 
 ## How the learning path works
 

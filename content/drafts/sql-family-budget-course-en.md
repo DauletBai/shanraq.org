@@ -63,7 +63,7 @@ The lab is useful for short practice without installing software. Browser storag
 
 Do not stop at reading a finished query. Before running it, predict the number of rows and the total; then change a date, amount, or category. Once the result is correct, try inserting an invalid record and observe which constraint rejects it. This connects syntax to purpose instead of leaving it as a list of keywords.
 
-Start with the [SQL course map](/course/sql?lang=en), or open the [browser SQL lab](/static/course/sql/lab.html?lang=en) for a quick exercise. Registration is not required to read the lessons or run the examples. An account is useful for discussing the material, asking questions, and leaving feedback in the comments.
+The first 3 lessons are open to everyone. A free account with a verified email address unlocks every lesson. The newsletter is optional.
 
 ## Resources
 
