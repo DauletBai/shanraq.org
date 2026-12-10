@@ -4166,6 +4166,18 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 .shop-card__media { aspect-ratio: 3 / 4; background: var(--surface-2); }
 .shop-card__media img { object-fit: contain; }
 
+.shop-card--spread {
+  grid-column: 1 / -1;
+}
+.shop-card--spread .shop-card__media {
+  aspect-ratio: 2060 / 1366;
+}
+.shop-card--spread .shop-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .shop-cover { margin: 0 0 22px; }
 .shop-cover img { width: 100%; max-width: 420px; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--card-shadow); }
 

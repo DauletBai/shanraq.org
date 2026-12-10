@@ -17,9 +17,11 @@
       {{ if .Products }}
       <div class="posts">
         {{ range .Products }}
-        <article class="post">
+        {{ $spread := and (eq .Slug "go-book") (eq .CoverURL "/static/shop/go-book-sample/0.21.0-sample/read/cover/go-book-dmk.jpg") }}
+        <article class="post{{ if $spread }} shop-card--spread{{ end }}">
           <a class="post__media shop-card__media" href="/shop/{{ .Slug }}?lang={{ $.Lang }}" aria-label="{{ .Title }}" tabindex="-1">
-            {{ if .CoverURL }}<img src="{{ .CoverURL }}" alt="" loading="lazy" decoding="async">
+            {{ if $spread }}<img src="/static/shop/go-book-dmk-spread.webp" width="2060" height="1366" alt="" decoding="async">
+            {{ else if .CoverURL }}<img src="{{ .CoverURL }}" alt="" loading="lazy" decoding="async">
             {{ else }}<span class="media-ph"><img src="/static/brand/shanraq.svg" alt="" loading="lazy" decoding="async"></span>{{ end }}
           </a>
           <p class="kicker">{{ icon "book" }}{{ t $.Lang (printf "shop.status_%s" .Status) }}{{ if .Edition }} · {{ t $.Lang "shop.edition" }} {{ .Edition }}{{ end }}</p>
