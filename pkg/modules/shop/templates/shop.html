@@ -24,7 +24,9 @@
             {{ else if .CoverURL }}<img src="{{ .CoverURL }}" alt="" loading="lazy" decoding="async">
             {{ else }}<span class="media-ph"><img src="/static/brand/shanraq.svg" alt="" loading="lazy" decoding="async"></span>{{ end }}
           </a>
-          <p class="kicker">{{ icon "book" }}{{ t $.Lang (printf "shop.status_%s" .Status) }}{{ if .Edition }} · {{ t $.Lang "shop.edition" }} {{ .Edition }}{{ end }}</p>
+          {{ if ne .Slug "go-book" }}
+            <p class="kicker">{{ icon "book" }}{{ t $.Lang (printf "shop.status_%s" .Status) }}{{ if .Edition }} · {{ t $.Lang "shop.edition" }} {{ .Edition }}{{ end }}</p>
+          {{ end }}
           <h3 class="post__title"><a href="/shop/{{ .Slug }}?lang={{ $.Lang }}">{{ .Title }}</a></h3>
           {{ if .Summary }}<p class="post__excerpt">{{ .Summary }}</p>{{ end }}
           <p class="post__price">{{ if .From }}{{ t $.Lang "shop.from" }} {{ money .From }} ₸{{ else }}{{ t $.Lang "shop.price_soon" }}{{ end }}</p>
@@ -54,7 +56,9 @@
       <div class="section-head">
         <h1>{{ .Title }}</h1>
       </div>
-      <p class="kicker">{{ icon "book" }}{{ t .Lang (printf "shop.status_%s" .P.Status) }}{{ if .P.Edition }} · {{ t .Lang "shop.edition" }} {{ .P.Edition }}{{ end }}</p>
+      {{ if ne .P.Slug "go-book" }}
+        <p class="kicker">{{ icon "book" }}{{ t .Lang (printf "shop.status_%s" .P.Status) }}{{ if .P.Edition }} · {{ t .Lang "shop.edition" }} {{ .P.Edition }}{{ end }}</p>
+      {{ end }}
       {{ if .Summary }}<p class="place-lead">{{ .Summary }}</p>{{ end }}
 
       {{ if .Notice }}
