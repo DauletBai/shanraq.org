@@ -1,12 +1,12 @@
 # A second free course: Python for data and AI
 
-_Лид (summary):_ **The site's second free course — 55 lessons, from data to a digest that updates itself. Why Python, why data and AI rather than the web, and what the reader will actually count: prices up 3.48 times, and what cost a thousand tenge now costs 3481. No account, no payment, in three languages.**
+_Лид (summary):_ **The site's second free course — 55 lessons, from data to a digest that updates itself. Why Python, why data and AI rather than the web, and what the reader will actually count: prices up 3.48 times, and what cost a thousand tenge now costs 3481. Free in three languages.**
 
 ## What we launched
 
 The site's second free course: **"Python: from data to your own digest"** — [55 lessons](https://shanraq.org/course/python?lang=en) that end with a program which fetches fresh data itself, files it in a database, counts, draws charts, assembles a report page and runs on a schedule without you.
 
-The first lessons are published. The whole text is open always, in Kazakh, Russian and English, with no account and no payment — like the Go course.
+The first lessons are published. The first 20% of lessons are open to everyone. Continue with a free account and verified email. The newsletter is optional.
 
 ## Why Python is the next course
 

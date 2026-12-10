@@ -107,7 +107,7 @@ func (s *Series) IsPublished() bool { return s.Status == SeriesPublished }
 func (s *Series) Lessons() int {
 	n := 0
 	for _, it := range s.Items {
-		if it.Published && !it.Intro() {
+		if it.Published && !it.Intro() && !it.Aside() {
 			n++
 		}
 	}
@@ -118,7 +118,7 @@ func (s *Series) Lessons() int {
 // or the front matter when nothing else is published yet.
 func (s *Series) FirstLesson() *SeriesItem {
 	for _, it := range s.Items {
-		if it.Published && !it.Intro() {
+		if it.Published && !it.Intro() && !it.Aside() {
 			return it
 		}
 	}
@@ -313,7 +313,7 @@ func (st *SeriesStore) items(ctx context.Context, seriesID uuid.UUID, lang strin
 	// them nor a glossary between them shifts every number by one.
 	n := 0
 	for _, it := range list {
-		if it.Intro() || it.Aside() {
+		if !it.Published || it.Intro() || it.Aside() {
 			continue
 		}
 		n++
@@ -390,22 +390,10 @@ func (st *SeriesStore) ForArticle(ctx context.Context, articleID uuid.UUID, lang
 		// Numbering counts lessons only: the front matter is part of the
 		// course and part of the chain, but "1 / 50" beside a preface would
 		// shift every lesson number away from what its own text says.
-		lessons := 0
-		for _, it := range pub {
-			if !it.Intro() {
-				lessons++
-			}
-		}
-		place.Total = lessons
-		seen := 0
+		place.Total = s.Lessons()
 		for i, it := range pub {
-			if !it.Intro() {
-				seen++
-			}
 			if it.ArticleID == articleID {
-				if !it.Intro() {
-					place.Number = seen
-				}
+				place.Number = it.No
 				if i > 0 {
 					place.Prev = pub[i-1]
 				}

@@ -20,11 +20,11 @@ SLUGS = ("kazakh-ai-before-start",) + tuple("kazakh-ai-" + s for s in STEMS[1:])
 LANGS = {"ru": "", "kz": "-kz", "en": "-en"}
 META = {
     "ru": ("AI без LLM: создаем свою модель ИИ",
-           "Создаём локальную модель для казахского текста: разбираем слова, проверяем источники и учимся отвечать «не знаю». Все 30 уроков открыты."),
+           "Создаём локальную модель для казахского текста: разбираем слова, проверяем источники и учимся отвечать «не знаю». В курсе 30 уроков."),
     "kz": ("Үлкен тілдік үлгісіз ЖИ: өз үлгімізді жасаймыз",
-           "Қазақша сөздерді талдап, дереккөзді тексеретін жергілікті үлгі құрастырамыз. 30 сабақтың бәрі ашық."),
+           "Қазақша сөздерді талдап, дереккөзді тексеретін жергілікті үлгі құрастырамыз. Курста 30 сабақ бар."),
     "en": ("AI without an LLM: build your own AI model",
-           "Build a local Kazakh text model that analyzes words, checks sources, and can say “I don't know”. All 30 lessons are open."),
+           "Build a local Kazakh text model that analyzes words, checks sources, and can say “I don't know”. The course has 30 lessons."),
 }
 
 

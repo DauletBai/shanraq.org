@@ -722,6 +722,22 @@ func (m *Module) handleArticle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	places, err := m.series.ForArticle(r.Context(), a.ID, lang)
+	if err != nil {
+		m.rt.Logger.Error("lesson access", zap.Error(err))
+		http.Error(w, "service unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	if !m.allowLesson(w, r, places) {
+		base := m.base(r, tr.Title, lang)
+		base.Desc = tr.Summary
+		m.render(w, "course_gate", struct {
+			Base
+			Summary, CourseURL, Next string
+		}{base, tr.Summary, "/course/" + places[0].Series.Slug + "?lang=" + lang, "/read/" + a.Slug + "?lang=" + lang})
+		return
+	}
+
 	page := ArticlePage{Base: m.base(r, tr.Title, lang)}
 	page.ArticleID = a.ID.String()
 	page.Slug = a.Slug
@@ -806,19 +822,10 @@ func (m *Module) handleArticle(w http.ResponseWriter, r *http.Request) {
 		m.rt.Logger.Warn("article predictions", zap.Error(err))
 	}
 
-	if places, err := m.series.ForArticle(r.Context(), a.ID, page.Lang); err == nil {
-		page.SeriesPlaces = places
-		if len(places) > 0 {
-			// A page inside a course carries the whole course in its sidebar
-			// and no advertising at all: a reader who is working through one is
-			// here to learn, and a placement beside the contents buys attention
-			// that belongs to the lesson. The course's own front matter counts:
-			// it is where the reader starts.
-			page.IsLesson = true
-			page.Ads = nil
-		}
-	} else {
-		m.rt.Logger.Warn("article series", zap.Error(err))
+	page.SeriesPlaces = places
+	if len(places) > 0 {
+		page.IsLesson = true
+		page.Ads = nil
 	}
 
 	// The check box appears wherever there is something to check, and says why

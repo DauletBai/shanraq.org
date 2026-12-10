@@ -193,8 +193,8 @@ func (m *Module) handleLLMS(w http.ResponseWriter, r *http.Request) {
 			}
 			b.WriteString("\n")
 		}
-		b.WriteString("\nВсе уроки открыты: без регистрации и оплаты. " +
-			"Every lesson is open: no sign-up, no payment.\n\n")
+		b.WriteString("\nОбучение бесплатно. Первые 20% уроков каждого курса или школьного предмета открыты всем. Для продолжения войдите в бесплатный аккаунт с подтверждённым email. Подписка на рассылку добровольна. " +
+			"Learning is free. The first 20% of lessons in each course or school subject are open to everyone. To continue, sign in to a free account with a verified email address. The newsletter is optional.\n\n")
 	}
 
 	b.WriteString("## Разделы / Sections\n\n")

@@ -97,7 +97,7 @@ Shanraq не выдаёт бесполезный сертификат тольк
 
 24 урока проходят Linux, сеть, Docker, Compose, registry, CI/CD, секреты, облачные доступы и стоимость, SSH, firewall, HTTPS, OpenTofu, Ansible, Kubernetes, наблюдаемость, резервное копирование и учебный инцидент. Читайте команду до запуска, никогда не вставляйте реальные токены в репозиторий и не экспериментируйте на чужой или рабочей инфраструктуре.
 
-Курс бесплатный и доступен на русском, казахском и английском. Для чтения регистрация не нужна. Для практики понадобится компьютер, терминал, Git и возможность установить Docker. Linux можно запустить в виртуальной машине или WSL2. Все эталонные файлы лежат в каталоге [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab).
+Курс бесплатный и доступен на русском, казахском и английском. Первые 20% уроков открыты всем. Для продолжения нужен бесплатный аккаунт с подтверждённым email. Рассылка добровольна. Для практики понадобится компьютер, терминал, Git и возможность установить Docker. Linux можно запустить в виртуальной машине или WSL2. Все эталонные файлы лежат в каталоге [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab).
 
 [Перейти к оглавлению курса](/course/cloud-devops?lang=ru)
 """,
@@ -159,7 +159,7 @@ Shanraq сабақ беті ашылғаны үшін ғана пайдасыз 
 
 24 сабақ Linux, желі, Docker, Compose, registry, CI/CD, құпиялар, бұлттық рұқсат пен шығын, SSH, firewall, HTTPS, OpenTofu, Ansible, Kubernetes, бақылау, сақтық көшірме және оқу инцидентін қамтиды. Пәрменді іске қоспас бұрын оқыңыз, шын токенді репозиторийге салмаңыз және бөтен не жұмыс инфрақұрылымында тәжірибе жасамаңыз.
 
-Курс қазақ, орыс және ағылшын тілінде тегін беріледі. Оқу үшін тіркелу керек емес. Тәжірибе үшін компьютер, терминал, Git және Docker орнату мүмкіндігі қажет. Linux-ті виртуалды машинада немесе WSL2-де іске қосуға болады. Эталон файлдар [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab) каталогында.
+Курс қазақ, орыс және ағылшын тілінде тегін беріледі. Алғашқы 20% сабақ бәріне ашық. Жалғастыру үшін электрондық поштасы расталған тегін аккаунт қажет. Хат таратуға жазылу ерікті. Тәжірибе үшін компьютер, терминал, Git және Docker орнату мүмкіндігі қажет. Linux-ті виртуалды машинада немесе WSL2-де іске қосуға болады. Эталон файлдар [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab) каталогында.
 
 [Курс мазмұнына өту](/course/cloud-devops?lang=kz)
 """,
@@ -221,7 +221,7 @@ We operate a small service called CloudLab. It saves notes to disk and exposes h
 
 The 24 lessons cover Linux, networking, Docker, Compose, a registry, CI/CD, secrets, cloud access and cost, SSH, firewall rules, HTTPS, OpenTofu, Ansible, Kubernetes, observability, backups, and a recovery drill. Read commands before running them, never commit real tokens, and do not experiment on infrastructure you do not own or on a production system.
 
-The course is free in Kazakh, Russian, and English. Reading needs no account. Practice needs a computer, a terminal, Git, and permission to install Docker. You can run Linux in a virtual machine or WSL2. The checked reference files live in [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab).
+The course is free in Kazakh, Russian, and English. The first 20% of lessons are open to everyone. Continue with a free account and verified email. The newsletter is optional. Practice needs a computer, a terminal, Git, and permission to install Docker. You can run Linux in a virtual machine or WSL2. The checked reference files live in [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab).
 
 [Open the course contents](/course/cloud-devops?lang=en)
 """

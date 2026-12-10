@@ -26,6 +26,6 @@ We start with tools, variables, types and actions. Then we study ownership, stri
 
 ## Checking your work
 
-The first exercises use self-checking: attempt the task, then compare your result with the hint and reference answer. Server-side automated checking of Rust answers is not connected yet. Reading and doing the exercises requires no account.
+The first exercises use self-checking: attempt the task, then compare your result with the hint and reference answer. Server-side automated checking of Rust answers is not connected yet. The first 20% of lessons are open to everyone. Continue with a free account and verified email. The newsletter is optional.
 
 [Rust: from zero to your own organizer](/course/rust?lang=en)

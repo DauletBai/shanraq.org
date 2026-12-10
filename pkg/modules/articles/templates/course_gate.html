@@ -1,0 +1,20 @@
+{{ define "course_gate" }}
+{{ template "site_head" . }}
+<body>
+{{ template "site_header" . }}
+<main class="container crs">
+  {{ template "backlink" (dict "Href" .CourseURL "Label" (t .Lang "course.map")) }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Summary }}<p class="crs__lead">{{ . }}</p>{{ end }}
+  <p>{{ t .Lang "course.access" }}</p>
+  {{ if .Authed }}
+  <p><a class="btn btn--primary" href="/studio/profile?lang={{ .Lang }}">{{ t .Lang "course.verify_link" }}</a></p>
+  {{ else }}
+  <p>
+    <a class="btn btn--primary" href="/studio/register?lang={{ .Lang }}&amp;next={{ .Next }}">{{ t .Lang "header.register" }}</a>
+    <a href="/studio/login?lang={{ .Lang }}&amp;next={{ .Next }}">{{ t .Lang "header.login" }}</a>
+  </p>
+  {{ end }}
+</main>
+{{ template "site_footer" . }}
+{{ end }}

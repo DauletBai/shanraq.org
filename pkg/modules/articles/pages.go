@@ -26,7 +26,7 @@ var staticPages = map[string]map[string]staticPageContent{
 Дать голос не только профессиональным журналистам, но и обычным людям: врачам, учителям, предпринимателям, студентам. И дать знание тем, кому его негде взять на родном языке: курс программирования на казахском — редкость, и это одна из причин, по которой площадка существует.
 
 ## Бесплатные курсы
-Все опубликованные уроки бесплатны и доступны без личного кабинета. Незавершённые курсы пополняются постепенно:
+Обучение бесплатно. Первые 20% уроков каждого курса или школьного предмета открыты всем. Для продолжения войдите в бесплатный аккаунт с подтверждённым email. Подписка на рассылку добровольна. Незавершённые курсы пополняются постепенно:
 
 - **[Go: с нуля до своего блога](/course/go?lang=ru)** — 50 уроков: от установки языка до работающего сайта с базой, входом, поиском и выкладкой в интернет. Курс закончен.
 - **[Python: от данных до своей сводки](/course/python?lang=ru)** — 55 уроков о данных и искусственном интеллекте: программа получает открытые данные, считает, строит графики и собирает отчёт. Курс закончен.
@@ -44,7 +44,7 @@ var staticPages = map[string]map[string]staticPageContent{
 - **Проверяемость.** Факты, которые можно проверить, и числа, которые измерены, а не придуманы.
 - **Уважение.** Профессиональный тон вместо оскорблений.
 - **Открытость.** Прозрачные правила и устойчивость к произвольным блокировкам: новое выходит и в Telegram, и в RSS.
-- **Знание бесплатно.** Курсы открыты сейчас и останутся открытыми.
+- **Знание бесплатно.** Курсы остаются бесплатными.
 
 Shanraq.org — это дом, где сходятся свободные голоса.`},
 		"kz": {Title: "Біз туралы", Body: `Shanraq.org — үш тілде жұмыс істейтін тәуелсіз алаң: қазақша, орысша және ағылшынша. Мұнда Қазақстан, экономика және әлем туралы талдаулар оқылады, тегін бағдарламалау курстары өтіледі, мүлік туралы хабарландырулар беріледі. Оқу да, үйрену де ақша талап етпейді әрі тіркелуді қажет етпейді.
@@ -53,7 +53,7 @@ Shanraq.org — это дом, где сходятся свободные гол
 Кәсіби журналистерге ғана емес, қарапайым адамдарға — дәрігерлерге, мұғалімдерге, кәсіпкерлерге, студенттерге — дауыс беру. Әрі білімді ана тілінде алатын жер таппағандарға сол білімді беру: қазақша бағдарламалау курсы — сирек нәрсе, алаңның бар болу себептерінің бірі осы.
 
 ## Тегін курстар
-Жарияланған сабақтардың бәрі тегін әрі жеке кабинетсіз ашылады. Аяқталмаған курстар біртіндеп толықтырылады:
+Оқу тегін. Әр курс пен мектеп пәнінің алғашқы 20% сабағы бәріне ашық. Жалғастыру үшін электрондық поштасы расталған тегін аккаунтқа кіріңіз. Хат таратуға жазылу ерікті. Аяқталмаған курстар біртіндеп толықтырылады:
 
 - **[Go тілі: нөлден өз блогыңызға дейін](/course/go?lang=kz)** — 50 сабақ: тілді орнатудан бастап дерекқоры, кіруі мен іздеуі бар, интернетке шығарылған сайтқа дейін. Курс аяқталды.
 - **[Python: деректен өз есебіңізге дейін](/course/python?lang=kz)** — деректер мен жасанды интеллект туралы 55 сабақ: бағдарлама ашық деректерді алады, есептейді, график салады және есеп құрады. Курс аяқталды.
@@ -71,7 +71,7 @@ Shanraq.org — это дом, где сходятся свободные гол
 - **Тексерілетіндік.** Тексеруге болатын фактілер және ойдан шығарылмай, өлшенген сандар.
 - **Құрмет.** Балағаттың орнына кәсіби тон.
 - **Ашықтық.** Мөлдір ережелер және еркін блоктауға төзімділік: жаңа материал Telegram-да да, RSS-те де шығады.
-- **Білім тегін.** Курстар қазір де ашық, әрі ашық болып қала береді.
+- **Білім тегін.** Курстар тегін болып қала береді.
 
 Shanraq.org — еркін дауыстар тоғысатын үй.`},
 		"en": {Title: "About us", Body: `Shanraq.org is an independent platform in three languages: Kazakh, Russian and English. It publishes analysis of Kazakhstan, the economy and the world, teaches free programming courses, and carries real-estate listings. Reading and learning cost nothing and need no account.
@@ -80,7 +80,7 @@ Shanraq.org — еркін дауыстар тоғысатын үй.`},
 To give a voice not only to professional journalists but to ordinary people — doctors, teachers, entrepreneurs, students. And to give knowledge to those who have nowhere to take it in their own language: a programming course in Kazakh is a rare thing, and it is one of the reasons this platform exists.
 
 ## Free courses
-All published lessons are free and need no account. Courses still in progress grow as new lessons are released:
+Learning is free. The first 20% of lessons in each course or school subject are open to everyone. To continue, sign in to a free account with a verified email address. The newsletter is optional. Courses still in progress grow as new lessons are released:
 
 - **[Go: from zero to your own blog](/course/go?lang=en)** — 50 lessons, from installing the language to a working site with a database, sign-in, search and a deployment of its own. The course is finished.
 - **[Python: from data to your own digest](/course/python?lang=en)** — 55 lessons on data and AI: fetch open data, calculate, chart, and assemble a report. The course is complete.
@@ -98,7 +98,7 @@ An author writes in one language; the platform translates it into the other two,
 - **Verifiability.** Facts that can be checked, and numbers that were measured rather than imagined.
 - **Respect.** A professional tone instead of insults.
 - **Openness.** Transparent rules and resilience to arbitrary blocking: everything new goes out on Telegram and in RSS as well.
-- **Knowledge is free.** The courses are open now and will stay open.
+- **Knowledge is free.** The courses remain free.
 
 Shanraq.org is a home where free voices meet.`},
 	},
@@ -108,7 +108,7 @@ Shanraq.org is a home where free voices meet.`},
 ## Аккаунт один, а ролей несколько
 Регистрация на Shanraq.org одна для всех — отдельных форм для читателей, риелторов и компаний нет. Роль это свойство вашего аккаунта, и её можно добавить в любой момент, не заводя вторую учётную запись.
 
-- **Читатель.** Комментарии, оценки статей и избранное — доступны сразу после регистрации.
+- **Читатель.** Первые 20% уроков открыты без аккаунта. Для продолжения нужен бесплатный аккаунт с подтверждённым email. Рассылка добровольна. Комментарии, оценки статей и избранное — доступны сразу после регистрации.
 - **Собственник жилья.** Чтобы продать или сдать своё жильё, ничего дополнительно включать не нужно: подтвердите почту и телефон и нажмите «Подать объявление». Это бесплатно.
 - **Риелтор, агентство или застройщик.** Откройте раздел **Агент** в личном кабинете. Профиль проходит проверку модератором, после чего на всех ваших объявлениях появляется бейдж, а объекты собираются на одной публичной странице.
 - **Автор.** Публикация статей открывается после подтверждения личности в разделе **Автор**.
@@ -320,7 +320,7 @@ Shanraq.org is a home where free voices meet.`},
 ## Аккаунт біреу, ал рөл бірнешеу
 Shanraq.org-та тіркелу бәріне ортақ — оқырманға, риелторға және компанияға бөлек форма жоқ. Рөл — аккаунттың қасиеті, оны кез келген уақытта қосуға болады, екінші тіркелгі ашудың қажеті жоқ.
 
-- **Оқырман.** Пікір, баға және таңдаулылар — тіркелген бойда қолжетімді.
+- **Оқырман.** Алғашқы 20% сабақ аккаунтсыз ашылады. Жалғастыру үшін поштасы расталған тегін аккаунт қажет. Хат таратуға жазылу ерікті. Пікір, баға және таңдаулылар — тіркелген бойда қолжетімді.
 - **Тұрғын үй иесі.** Өз үйіңізді сату немесе жалға беру үшін ештеңе қосудың қажеті жоқ: поштаңыз бен телефоныңызды растап, «Хабарландыру беру» түймесін басыңыз. Бұл тегін.
 - **Риелтор, агенттік немесе құрылыс компаниясы.** Жеке кабинеттегі **Агент** бөлімін ашыңыз. Профильді модератор тексереді, содан кейін барлық хабарландыруларыңызда белгі пайда болады, ал нысандарыңыз бір жария бетке жиналады.
 - **Автор.** Мақала жариялау **Автор** бөлімінде жеке басты растағаннан кейін ашылады.
@@ -532,7 +532,7 @@ Email растау сілтемесінің мерзімі өтіп кетсе, 
 ## One account, several roles
 Shanraq.org has a single registration for everyone — there are no separate forms for readers, realtors and companies. A role is an attribute of your account and can be added at any time, without creating a second login.
 
-- **Reader.** Comments, ratings and favourites — available the moment you register.
+- **Reader.** The first 20% of lessons are open. Continue with a free account and verified email. The newsletter is optional. Comments, ratings and favourites — available the moment you register.
 - **Home owner.** Selling or renting out your own home needs nothing extra: verify your email and phone, then click "Post a listing". It is free.
 - **Realtor, agency or developer.** Open the **Agent** section in your cabinet. The profile is reviewed by a moderator, after which every listing of yours carries a badge and your properties are collected on one public page.
 - **Author.** Publishing articles unlocks after identity verification in the **Author** section.
@@ -746,7 +746,7 @@ By publishing, you agree to these rules.`},
 > **Размещение и продление недвижимости бесплатны до 19.04.2027 включительно.** Рекламные услуги и дополнительное продвижение имеют отдельные условия. Об изменении условий предупредим заранее.
 
 ## Бесплатно и навсегда
-- Чтение всех материалов на трёх языках
+- Чтение материалов на трёх языках. Обучение бесплатно. Первые 20% уроков каждого курса или школьного предмета открыты всем. Для продолжения войдите в бесплатный аккаунт с подтверждённым email. Подписка на рассылку добровольна.
 - Аккаунт и подписка на рассылку
 - Публикация статей для подписчиков (после согласия с документами и тарифами)
 - Оценки, комментарии, карма
@@ -805,7 +805,7 @@ By publishing, you agree to these rules.`},
 > **Жылжымайтын мүлік хабарландыруын жариялау және ұзарту 19.04.2027 дейін тегін.** Жарнама мен қосымша жылжыту шарттары бөлек. Өзгерістер туралы алдын ала хабарлаймыз.
 
 ## Тегін әрі әрқашан
-- Барлық материалды үш тілде оқу
+- Материалдарды үш тілде оқу. Оқу тегін. Әр курс пен мектеп пәнінің алғашқы 20% сабағы бәріне ашық. Жалғастыру үшін электрондық поштасы расталған тегін аккаунтқа кіріңіз. Хат таратуға жазылу ерікті.
 - Аккаунт және жаңалық таратылымына жазылу
 - Жазылушылар үшін мақала жариялау (құжаттар мен тарифтермен келіскеннен кейін)
 - Бағалау, пікір, карма
@@ -864,7 +864,7 @@ By publishing, you agree to these rules.`},
 > **Posting and renewing a property listing are free through 19 April 2027.** Advertising and extra promotion have separate terms. We will announce changes in advance.
 
 ## Free forever
-- Reading all content in three languages
+- Reading in three languages. Learning is free. The first 20% of lessons in each course or school subject are open to everyone. To continue, sign in to a free account with a verified email address. The newsletter is optional.
 - An account and the newsletter
 - Publishing articles for subscribers (after agreeing to the documents and tariffs)
 - Votes, comments, karma
@@ -1196,6 +1196,8 @@ Not sure about formatting? Just write the text as is: without a single Markdown 
 
 **Как устроена анонимная часть.** Посетитель, который не вошёл в аккаунт, считается по анонимному идентификатору. Он вычисляется из IP-адреса и строки браузера ключом, который создаётся заново каждые сутки; сам адрес нигде не сохраняется. Ключ вчерашнего дня не восстанавливается, поэтому один и тот же незарегистрированный посетитель в понедельник и во вторник даёт два несвязанных значения.
 
+Подтверждение email открывает полный доступ к курсам. Письма рассылки приходят только по отдельной подписке.
+
 **Для зарегистрированных пользователей** сохраняется история просмотренных статей, курсов и уроков, времени чтения и результатов заданий. Она доступна администраторам, используется для анализа интересов и обучения, не передаётся рекламодателям и удаляется вместе с аккаунтом.
 
 На публичных страницах работает официальный JavaScript-счётчик ZERO.kz: он измеряет посещаемость независимо от нас, чтобы цифры для читателей и рекламодателей можно было проверить во внешнем сервисе. При открытии страницы браузер передаёт ZERO.kz полный адрес и заголовок страницы, источник перехода, время посещения, IP-адрес, сведения о браузере, устройстве, размере экрана, языке и часовом поясе, а также анонимные идентификаторы посетителя и сеанса; ZERO.kz может сохранять свои cookie. Эти данные позволяют отдельно считать страницы, посетителей, визиты и источники переходов. Счётчик отключён в админ-панели, личном кабинете, редакторе, на страницах входа, регистрации, восстановления доступа и в служебных формах. ZERO.kz обрабатывает полученные данные как самостоятельный внешний сервис. Таргетированная реклама на основе расы, национальности, политических взглядов, биометрических данных или данных о здоровье не ведётся.
@@ -1258,6 +1260,8 @@ Not sure about formatting? Just write the text as is: without a single Markdown 
 Біз сондай-ақ кітап беттері мен үзінділердің ашылуын, айналдыру тереңдігін, жеке жарнама баннерлерінің көрінген көрсетілімдері мен басуларын жиынтық түрде санаймыз. Бұл — оқылғанын дәлелдемейтін оқиғалар; деректер адамға байланыстырылмайды және оның әрекеттер тарихы ретінде жарнама берушілерге берілмейді.
 
 **Анонимді бөлік қалай құрылған.** Есептік жазбаға кірмеген келуші анонимді идентификатормен саналады. Ол IP-мекенжай мен браузер жолынан күн сайын жаңадан жасалатын кілтпен есептеледі; мекенжайдың өзі еш жерде сақталмайды. Кешегі кілт қалпына келтірілмейді, сондықтан бір тіркелмеген келуші дүйсенбіде де, сейсенбіде де екі байланыссыз мән береді.
+
+Электрондық поштаны растау курстарға толық қол жеткізуге мүмкіндік береді. Таратылым хаттары оған бөлек жазылғанда ғана жіберіледі.
 
 **Тіркелген қолданушылар үшін** қаралған мақалалар, курстар мен сабақтар, оқу уақыты және тапсырма нәтижелері сақталады. Бұл тарих әкімшілерге қолжетімді, қызығушылық пен оқу барысын талдау үшін қолданылады, жарнама берушілерге берілмейді және есептік жазбамен бірге жойылады.
 
@@ -1322,6 +1326,8 @@ We also count book and excerpt openings, scroll depth, visible impressions and c
 
 **How the anonymous part works.** A visitor who is not signed in is counted under an anonymous identifier, derived from the address and the browser string with a key that is generated afresh every day; the address itself is never stored anywhere. Yesterday's key cannot be recovered, so the same signed-out visitor on Monday and on Tuesday yields two unrelated values.
 
+Verifying your email unlocks the courses. Newsletter emails require a separate subscription.
+
 **For registered users,** we retain the articles, courses and lessons viewed, reading time and exercise results. Administrators can use this history to analyze interests and learning progress; it is not shared with advertisers and is deleted with the account.
 
 The official ZERO.kz JavaScript counter runs on public pages. It measures traffic independently of us so that readers and advertisers can verify our figures through an external service. When a page opens, the browser sends ZERO.kz the full page address and title, referrer, visit time, IP address, browser and device details, screen size, language and time zone, together with anonymous visitor and session identifiers; ZERO.kz may store its own cookies. These data allow pages, visitors, visits and traffic sources to be counted separately. The counter is disabled in the administration panel, account area, editor, sign-in, registration and account-recovery pages, and service forms. ZERO.kz processes the information it receives as an independent external service. We do not conduct targeted advertising based on race, ethnicity, political views, biometric data, or health data.
@@ -1351,6 +1357,8 @@ For questions about data processing, contact us through the [support page](/supp
 - **ИИ-агенты** — автоматизированные помощники Платформы: проверка статей и объявлений на нарушения правил, ответы на вопросы о правилах, ИИ-обозреватель.
 
 ## 3. Регистрация и учётная запись
+Первые 20% уроков открыты без аккаунта. Для продолжения нужен бесплатный аккаунт с подтверждённым email. Рассылка добровольна.
+
 Для части действий требуется учётная запись. Вы обязаны указывать достоверные данные и отвечаете за сохранность пароля и за все действия под своей учётной записью. Платформа подтверждает адрес электронной почты при регистрации. Действия, которыми легко злоупотребить (публикация объявления, жалоба), доступны только после подтверждения адреса электронной почты.
 
 ## 4. Настоящее имя автора
@@ -1430,6 +1438,8 @@ Shanraq.org платформасын пайдалана отырып, сіз о�
 - **ЖИ-агенттер** — Платформаның автоматтандырылған көмекшілері: мақалалар мен хабарландыруларды ережелердің бұзылуына тексеру, ережелер туралы сұрақтарға жауап беру, ЖИ-шолушы.
 
 ## 3. Тіркелу және есептік жазба
+Алғашқы 20% сабақ аккаунтсыз ашылады. Жалғастыру үшін поштасы расталған тегін аккаунт қажет. Хат таратуға жазылу ерікті.
+
 Кейбір әрекеттер үшін есептік жазба қажет. Сіз дұрыс деректерді көрсетуге міндеттісіз әрі құпия сөздің сақталуы мен өз есептік жазбаңыз арқылы жасалған барлық әрекеттер үшін жауап бересіз. Платформа тіркелу кезінде электрондық пошта мекенжайын растайды. Теріс пайдалануға оңай ұшырайтын әрекеттер (хабарландыру жариялау, шағым беру) тек электрондық пошта мекенжайы расталғаннан кейін ғана қолжетімді болады.
 
 ## 4. Автордың шын аты
@@ -1509,6 +1519,8 @@ The Terms govern the relationship between the owner of the Shanraq.org platform 
 - **AI agents** — the Platform's automated assistants: screening articles and listings for rule violations, answering questions about the rules, the AI columnist.
 
 ## 3. Registration and Account
+The first 20% of lessons are open. Continue with a free account and verified email. The newsletter is optional.
+
 Some actions require an account. You must provide accurate information and are responsible for keeping your password secure and for all activity under your account. The Platform verifies the email address at registration. Actions that are easy to abuse (posting a listing, filing a complaint) are available only after the email address has been verified.
 
 ## 4. The Author's Real Name

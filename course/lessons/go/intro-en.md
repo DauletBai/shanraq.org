@@ -1,6 +1,6 @@
 # A free programming course in Kazakh: Go from scratch
 
-_Лид (summary):_ **A course of 50 lessons: from "how the internet works" to a blog of your own, written in Go and live on the internet at your own domain. The course is written in full, and reading it needs neither an account nor a payment. Kazakh first, with Russian and English beside it. Inside: what comes out at the end, why Go, and who writes in it.**
+_Лид (summary):_ **A course of 50 lessons: from "how the internet works" to a blog of your own, written in Go and live on the internet at your own domain. The entire course is available free of charge. Kazakh first, with Russian and English beside it. Inside: what comes out at the end, why Go, and who writes in it.**
 
 ## What we have opened
 
@@ -44,7 +44,7 @@ We took four things from it.
 
 ## What an account is for
 
-None of the text is hidden behind it: the lessons read without one. It is there for something else.
+The first 20% of lessons are open to everyone. Continue with a free account and verified email. The newsletter is optional.
 
 **Having your exercise reviewed.** You paste your solution and it is read as your own code, not compared against a model answer. The reviewer does not hand back a corrected version: it names the line that does not do what you think and says what it does instead. The fixing is yours.
 

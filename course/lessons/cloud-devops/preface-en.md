@@ -95,6 +95,6 @@ We operate a small service called CloudLab. It saves notes to disk and exposes h
 
 The 24 lessons cover Linux, networking, Docker, Compose, a registry, CI/CD, secrets, cloud access and cost, SSH, firewall rules, HTTPS, OpenTofu, Ansible, Kubernetes, observability, backups, and a recovery drill. Read commands before running them, never commit real tokens, and do not experiment on infrastructure you do not own or on a production system.
 
-The course is free in Kazakh, Russian, and English. Reading needs no account. Practice needs a computer, a terminal, Git, and permission to install Docker. You can run Linux in a virtual machine or WSL2. The checked reference files live in [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab).
+The course is free in Kazakh, Russian, and English. The first 20% of lessons are open to everyone. Continue with a free account and verified email. The newsletter is optional. Practice needs a computer, a terminal, Git, and permission to install Docker. You can run Linux in a virtual machine or WSL2. The checked reference files live in [`course/cloud-devops-lab`](https://github.com/DauletBai/shanraq.org/tree/main/course/cloud-devops-lab).
 
 [Open the course contents](/course/cloud-devops?lang=en)

@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"io/fs"
 	"net/http"
+	"path"
 	"regexp"
 	"strings"
 	"sync"
@@ -35,17 +36,22 @@ var lessonAudioPath = regexp.MustCompile(`^/?course/ai-engineer/([1-9][0-9]*)-(k
 func StaticHandler() http.Handler {
 	files := http.FileServer(http.FS(staticRoot))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if parts := lessonAudioPath.FindStringSubmatch(r.URL.Path); parts != nil && r.URL.Query().Get("raw") != "1" {
-			w.Header().Add("Vary", "Sec-Fetch-Dest")
+		if parts := lessonAudioPath.FindStringSubmatch(path.Clean("/" + r.URL.Path)); parts != nil {
+			if _, err := fs.Stat(staticRoot, "course/ai-engineer/"+parts[1]+"-"+parts[2]+".mp3"); err != nil {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Cache-Control", "private, no-store")
 			w.Header().Add("Vary", "Accept")
+			w.Header().Add("Vary", "Sec-Fetch-Dest")
 			dest := r.Header.Get("Sec-Fetch-Dest")
 			document := dest == "document" || (dest == "" && strings.Contains(r.Header.Get("Accept"), "text/html"))
-			if document {
-				if _, err := fs.Stat(staticRoot, strings.TrimPrefix(r.URL.Path, "/")); err == nil {
-					http.Redirect(w, r, "/course/ai-engineer?audio="+parts[1]+"&lang="+parts[2], http.StatusFound)
-					return
-				}
+			target := "/course/ai-engineer?audio=" + parts[1] + "&lang=" + parts[2]
+			if !document || r.URL.Query().Get("raw") == "1" {
+				target += "&raw=1"
 			}
+			http.Redirect(w, r, target, http.StatusFound)
+			return
 		}
 		files.ServeHTTP(w, r)
 	})

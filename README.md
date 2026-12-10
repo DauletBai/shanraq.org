@@ -29,7 +29,7 @@ The name refers to the *shanyrak* — the crown of the Kazakh yurt — the livin
 - **Resilience over dependence.** Content is pushed to Telegram and RSS automatically on publish, so the audience stays reachable even if the website is unavailable.
 - **One roof, not five apps.** News, real estate, and (next) autos and a marketplace live in a single product instead of scattered across separate sites and apps.
 - **AI that removes drudgery, not judgement.** Optional machine translation turns one journalist's work into a trilingual, SEO-ready, auto-distributed publication. The platform does not write or edit for the author: the text is theirs, and so is the byline.
-- **Teaching in a language that has little of it.** A programming course in Kazakh is close to nonexistent, so the courses here are written in all three languages at once and given away: open in full, no account, no "first lesson free".
+- **Teaching in a language that has little of it.** A programming course in Kazakh is close to nonexistent, so the courses here are written in all three languages. Readers can explore the syllabus and introductory lessons before signing in. Further lessons require a free account with verified email. Newsletter signup is optional.
 - **Built for a small, open economy.** Trilingual (kk/ru/en) with per-language SEO (hreflang, sitemaps, structured data), data stored in-country, self-hostable on a single VPS.
 
 ## Features

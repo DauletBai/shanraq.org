@@ -22,10 +22,7 @@
       <span class="metaic">{{ icon "list" }}{{ t .Lang "course.done_n" }}: <b>{{ .Done }}</b></span>{{ end }}
     </p>
 
-    {{/* The promise the reader most needs at the door. The course earns its
-         readers from search lesson by lesson, so nothing here is gated -- and
-         saying so plainly is worth more than any call to action. */}}
-    <p class="crsmap__free">{{ t .Lang "course.free" }}</p>
+    <p class="crsmap__free">{{ printf (t .Lang "course.free") .Preview .Lessons }}</p>
 
     {{ $first := .Series.FirstLesson }}{{ if $first }}
     <p><a class="btn btn--primary" href="/read/{{ $first.Slug }}?lang={{ .Lang }}">{{ t .Lang "course.start" }} →</a></p>

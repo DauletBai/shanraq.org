@@ -16,6 +16,7 @@ import (
 	"shanraq.org/pkg/modules/articles/aisource"
 	"shanraq.org/pkg/modules/auth"
 	"shanraq.org/pkg/site"
+	"shanraq.org/web"
 )
 
 // CoursesPage lists the published courses.
@@ -31,6 +32,7 @@ type CoursePage struct {
 	Series  *Series
 	Items   []*SeriesItem
 	Lessons int
+	Preview int
 	Minutes int
 	// Practice is the time the exercises take, shown beside the reading time:
 	// a course whose figure counts only the reading tells the reader something
@@ -80,13 +82,26 @@ func (m *Module) handleCourse(w http.ResponseWriter, r *http.Request) {
 			prefix := fmt.Sprintf("ai-engineer-%02d-", n)
 			for _, lesson := range s.Items {
 				if lesson.Published && strings.HasPrefix(lesson.Slug, prefix) {
+					places, err := m.series.ForArticle(r.Context(), lesson.ArticleID, lang)
+					if err != nil {
+						http.Error(w, "service unavailable", http.StatusServiceUnavailable)
+						return
+					}
+					if !m.allowLesson(w, r, places) {
+						http.Redirect(w, r, "/read/"+lesson.Slug+"?lang="+lang, http.StatusFound)
+						return
+					}
+					if r.URL.Query().Get("raw") == "1" {
+						http.ServeFileFS(w, r, web.StaticFS(), fmt.Sprintf("course/ai-engineer/%d-%s.mp3", n, lang))
+						return
+					}
 					base := m.base(r, lesson.Title, lang)
 					base.NoIndex = true
 					m.render(w, "course_audio", struct {
 						Base
 						Lesson   *SeriesItem
 						AudioURL string
-					}{base, lesson, fmt.Sprintf("/static/course/ai-engineer/%d-%s.mp3?raw=1", n, lang)})
+					}{base, lesson, fmt.Sprintf("/course/ai-engineer?audio=%d&lang=%s&raw=1", n, lang)})
 					return
 				}
 			}
@@ -98,6 +113,7 @@ func (m *Module) handleCourse(w http.ResponseWriter, r *http.Request) {
 		Base:     m.base(r, s.TitleIn(lang), lang),
 		Series:   s,
 		Lessons:  s.Lessons(),
+		Preview:  previewLessons(s.Lessons()),
 		Minutes:  s.Minutes(),
 		Practice: s.Practice(),
 	}
@@ -342,4 +358,30 @@ func (m *Module) handleAdminSeriesDelete(w http.ResponseWriter, r *http.Request)
 		}
 	}
 	http.Redirect(w, r, "/admin/series?saved=deleted", http.StatusSeeOther)
+}
+
+// Preview lessons count published, numbered lessons only. Round up so even a
+// course with fewer than five lessons has a starting point for new readers.
+func previewLessons(total int) int {
+	return (total + 4) / 5
+}
+
+// Shared lessons are open when they are part of any course's preview.
+func requiresVerifiedAccount(places []*SeriesPlace) bool {
+	for _, place := range places {
+		if place.Number <= previewLessons(place.Total) {
+			return false
+		}
+	}
+	return len(places) > 0
+}
+
+// Only restricted responses depend on the session, including audio byte ranges.
+func (m *Module) allowLesson(w http.ResponseWriter, r *http.Request, places []*SeriesPlace) bool {
+	if !requiresVerifiedAccount(places) {
+		return true
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	uid, ok := m.authorID(r)
+	return ok && m.auth.IsEmailVerified(r.Context(), uid)
 }

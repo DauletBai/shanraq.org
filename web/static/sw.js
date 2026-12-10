@@ -4,7 +4,7 @@
 // so a cached copy can never be stale — a changed file is a changed URL. Pages
 // are deliberately never cached: a classifieds site whose listings come back
 // from yesterday's cache is worse than one that simply needs a connection.
-const CACHE = 'shanraq-static-v1';
+const CACHE = 'shanraq-static-v2';
 
 self.addEventListener('install', (e) => {
   // Take over immediately rather than waiting for every tab to close.
@@ -30,7 +30,7 @@ self.addEventListener('fetch', (e) => {
     const hit = await caches.match(req);
     if (hit) return hit;
     const res = await fetch(req);
-    if (res && res.status === 200) {
+    if (res && res.status === 200 && !res.redirected && !/private|no-store/i.test(res.headers.get('Cache-Control') || '')) {
       const cache = await caches.open(CACHE);
       cache.put(req, res.clone());
     }

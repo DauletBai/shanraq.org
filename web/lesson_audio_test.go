@@ -14,9 +14,9 @@ func TestLessonAudioNavigationAndRange(t *testing.T) {
 	}{
 		{"document", path, "document", "*/*", 302},
 		{"html fallback", path, "", "text/html", 302},
-		{"media", path, "audio", "*/*", 206},
-		{"download", path, "", "*/*", 206},
-		{"explicit raw", path + "?raw=1", "document", "text/html", 206},
+		{"media", path, "audio", "*/*", 302},
+		{"download", path, "", "*/*", 302},
+		{"explicit raw", path + "?raw=1", "document", "text/html", 302},
 		{"missing", "/course/ai-engineer/999-en.mp3", "document", "text/html", 404},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -29,11 +29,12 @@ func TestLessonAudioNavigationAndRange(t *testing.T) {
 			if response.Code != tc.status {
 				t.Fatalf("status %d, want %d", response.Code, tc.status)
 			}
-			if tc.status == 302 && response.Header().Get("Location") != "/course/ai-engineer?audio=6&lang=en" {
-				t.Fatalf("wrong redirect %q", response.Header().Get("Location"))
+			want := "/course/ai-engineer?audio=6&lang=en"
+			if tc.name == "media" || tc.name == "download" || tc.name == "explicit raw" {
+				want += "&raw=1"
 			}
-			if tc.status == 206 && (response.Body.Len() != 16 || response.Header().Get("Content-Type") != "audio/mpeg") {
-				t.Fatal("expected a 16-byte MP3 range")
+			if tc.status == 302 && response.Header().Get("Location") != want {
+				t.Fatalf("wrong redirect %q", response.Header().Get("Location"))
 			}
 		})
 	}

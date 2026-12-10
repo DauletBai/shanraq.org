@@ -48,7 +48,7 @@ So settle this question now. If you have no computer at all, the course will sti
 
 ## What it costs
 
-The course is free: every lesson is open, with no registration and no payment. Go and VS Code are free as well.
+The first 20% of lessons are open to everyone. Continue with a free account and verified email. The newsletter is optional. Go and VS Code are free as well.
 
 The finished blog will work fully on your own computer, and that costs nothing. If you want other people to open it, the site itself can be hosted for free — several services have free tiers. Money is needed for one thing only: your own domain name, something like `myblog.kz`, and that is the single paid step in the whole course.
 

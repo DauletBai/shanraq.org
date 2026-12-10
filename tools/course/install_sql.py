@@ -34,7 +34,7 @@ def main():
   for suffix,lang in (("","ru"),("-kz","kz"),("-en","en")):
    title,summary,body=parsed(LESSONS/f"sql/{stem}{suffix}.md")
    sql.append(f"INSERT INTO article_translations(article_id,lang,title,summary,body_md,source,status) SELECT id,'{lang}',{lit(title,'title')},{lit(summary,'summary')},{lit(body,'body')},'human','ready' FROM articles WHERE slug='{slug}' ON CONFLICT(article_id,lang) DO UPDATE SET title=EXCLUDED.title,summary=EXCLUDED.summary,body_md=EXCLUDED.body_md,source='human',status='ready',updated_at=now();")
-  sql.append(f"INSERT INTO article_series_items(series_id,article_id,position) SELECT s.id,a.id,{pos} FROM article_series s,articles a WHERE s.slug='sql' AND a.slug='{slug}' ON CONFLICT(series_id,article_id) DO UPDATE SET position=EXCLUDED.position;")
+  sql.append(f"INSERT INTO article_series_items(series_id,article_id,position) SELECT s.id,a.id,{pos * 10} FROM article_series s,articles a WHERE s.slug='sql' AND a.slug='{slug}' ON CONFLICT(series_id,article_id) DO UPDATE SET position=EXCLUDED.position;")
  sql.append("COMMIT;"); remote("\n".join(sql)+"\n"); print("SQL course installed: 13 lessons × 3 languages")
  return 0
 if __name__=="__main__": raise SystemExit(main())

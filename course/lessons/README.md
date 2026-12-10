@@ -13,6 +13,15 @@ SQL, Rust and machine learning are already named on the site as what comes
 next. The language suffix is what the checks read, so it stays whatever the
 folder is called.
 
+## Reader access
+
+The same preview policy applies to every published course, including school
+subjects. Count the published, numbered lessons in each course separately.
+The first 20% (rounded up to a whole lesson) are available without an account.
+The contents, announcements and prefaces are always open and do not consume
+a preview place. A lesson shared by two courses is open if either includes
+it in its preview. Translations share one lesson position. Further lessons require a free account with verified email. Newsletter signup is optional.
+
 The site is the published copy, not the source. Until this folder existed the
 only copies were the production database and a scratch directory, so nothing
 could be reviewed in a diff, nothing was checked by CI, and a lesson edited on

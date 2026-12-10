@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
@@ -46,6 +47,26 @@ func TestReaderWalksTheCourse(t *testing.T) {
 	app.exec(`INSERT INTO article_series_items (series_id, article_id, position) VALUES ($1, $2, 20)`, series, second)
 
 	slug := seriesSlug(t, NewSeriesStore(app.pool), series)
+
+	t.Run("continuation needs a verified account only", func(t *testing.T) {
+		const secret = "continuation lesson fixture"
+		app.exec(`UPDATE article_translations SET body_md=$2 WHERE article_id=$1`, second, secret)
+		app.createUser("pending-course@t.test", "Parol12345")
+		pending := app.login("pending-course@t.test", "Parol12345")
+		for _, response := range []*httptest.ResponseRecorder{
+			app.do("GET", "/read/"+secondSlug, nil),
+			app.do("GET", "/read/"+secondSlug, nil, withCookie(pending)),
+		} {
+			body := response.Body.String()
+			if response.Code != 200 || strings.Contains(body, secret) || !strings.Contains(body, "crs__lead") || response.Header().Get("Cache-Control") != "private, no-store" {
+				t.Fatal("restricted lesson was not gated")
+			}
+		}
+		full := app.do("GET", "/read/"+secondSlug, nil, withCookie(cookie))
+		if full.Code != 200 || !strings.Contains(full.Body.String(), secret) {
+			t.Fatal("verified reader without newsletter signup cannot read the lesson")
+		}
+	})
 
 	t.Run("оглавление считает уроки, а не страницы", func(t *testing.T) {
 		rec := app.do("GET", "/course/"+slug, nil)
@@ -223,5 +244,27 @@ func TestRustSecondBatchStaysOutOfFeed(t *testing.T) {
 	response := app.do(http.MethodPost, "/read/"+slugs[1]+"/format", form, withCookie(cookie))
 	if response.Code != http.StatusNotImplemented {
 		t.Errorf("Rust formatter status: %d", response.Code)
+	}
+}
+
+func TestCoursePreview(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		places []*SeriesPlace
+		locked bool
+	}{
+		{"news", nil, false},
+		{"preface", []*SeriesPlace{{Number: 0, Total: 10}}, false},
+		{"short course", []*SeriesPlace{{Number: 1, Total: 3}}, false},
+		{"last preview", []*SeriesPlace{{Number: 2, Total: 10}}, false},
+		{"first restricted", []*SeriesPlace{{Number: 3, Total: 10}}, true},
+		{"round up", []*SeriesPlace{{Number: 3, Total: 11}}, false},
+		{"shared preview", []*SeriesPlace{{Number: 8, Total: 10}, {Number: 1, Total: 5}}, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := requiresVerifiedAccount(tc.places); got != tc.locked {
+				t.Fatalf("locked = %v, want %v", got, tc.locked)
+			}
+		})
 	}
 }

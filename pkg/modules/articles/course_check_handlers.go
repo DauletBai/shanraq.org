@@ -117,6 +117,16 @@ func (m *Module) handleCourseCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	places, err := m.series.ForArticle(r.Context(), a.ID, lang)
+	if err != nil {
+		reply(http.StatusServiceUnavailable, checkResponse{Error: site.T(lang, "chk.off")})
+		return
+	}
+	if !m.allowLesson(w, r, places) {
+		reply(http.StatusForbidden, checkResponse{Error: site.T(lang, "course.access")})
+		return
+	}
+
 	if err := r.ParseForm(); err != nil {
 		reply(http.StatusBadRequest, checkResponse{Error: site.T(lang, "chk.bad")})
 		return

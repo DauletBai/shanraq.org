@@ -2438,9 +2438,9 @@ var messages = map[string]map[string]string{
 	"nav.courses":        {"kz": "Курстар", "ru": "Курсы", "en": "Courses"},
 	"course.index_title": {"kz": "Курстар", "ru": "Курсы", "en": "Courses"},
 	"course.index_lead": {
-		"kz": "Ретімен оқылатын сабақтар топтамасы. Барлық курс толық ашық: тегін және тіркелусіз. Бағдарламалау курстары нақты жоба арқылы, ал математика ұғымдардың тәуелділік картасы арқылы үйретеді.",
-		"ru": "Серии уроков, которые читаются по порядку. Все курсы открыты полностью: бесплатно и без регистрации. Программирование изучается на реальном проекте, а математика — по карте зависимостей понятий.",
-		"en": "Lesson series meant to be read in order. Every course is fully open, free, and requires no sign-up. Programming grows through a real project; mathematics follows a dependency map of ideas.",
+		"kz": "Оқу тегін. Әр курс пен мектеп пәнінің алғашқы 20% сабағы бәріне ашық. Жалғастыру үшін электрондық поштасы расталған тегін аккаунтқа кіріңіз. Хат таратуға жазылу ерікті.",
+		"ru": "Обучение бесплатно. Первые 20% уроков каждого курса или школьного предмета открыты всем. Для продолжения войдите в бесплатный аккаунт с подтверждённым email. Подписка на рассылку добровольна.",
+		"en": "Learning is free. The first 20% of lessons in each course or school subject are open to everyone. To continue, sign in to a free account with a verified email address. The newsletter is optional.",
 	},
 	"footer.cloud_devops": {"kz": "Cloud & DevOps", "ru": "Cloud & DevOps", "en": "Cloud & DevOps"},
 	"course.empty_index": {
@@ -2464,9 +2464,19 @@ var messages = map[string]map[string]string{
 	// between an account and course notifications. A promise on a page is a
 	// claim, not a plan — the same mistake that had to be undone on /pricing.
 	"course.free": {
-		"kz": "Барлық сабақ ашық: оқу үшін тіркелудің қажеті жоқ.",
-		"ru": "Все уроки открыты: регистрация для чтения не нужна.",
-		"en": "Every lesson is open: reading needs no account.",
+		"kz": "Аккаунтсыз оқуға болатын сабақтар: %d / %d. Келесі сабақтарға поштасы расталған тегін аккаунт қажет.",
+		"ru": "Открытые уроки без аккаунта: %d из %d. Далее нужен бесплатный аккаунт с подтверждённым email.",
+		"en": "Lessons available without an account: %d of %d. Continue with a free account and verified email.",
+	},
+	"course.access": {
+		"kz": "Оқу тегін. Әр курс пен мектеп пәнінің алғашқы 20% сабағы бәріне ашық. Жалғастыру үшін электрондық поштасы расталған тегін аккаунтқа кіріңіз. Хат таратуға жазылу ерікті.",
+		"ru": "Обучение бесплатно. Первые 20% уроков каждого курса или школьного предмета открыты всем. Для продолжения войдите в бесплатный аккаунт с подтверждённым email. Подписка на рассылку добровольна.",
+		"en": "Learning is free. The first 20% of lessons in each course or school subject are open to everyone. To continue, sign in to a free account with a verified email address. The newsletter is optional.",
+	},
+	"course.verify_link": {
+		"kz": "Профильде поштаны растау",
+		"ru": "Подтвердить email в профиле",
+		"en": "Verify email in your profile",
 	},
 	// "Урок 3 из 40" on a lesson page.
 	"course.pos_fmt":     {"kz": "%d-сабақ (барлығы %d)", "ru": "Урок %d из %d", "en": "Lesson %d of %d"},
