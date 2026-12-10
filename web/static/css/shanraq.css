@@ -439,7 +439,10 @@ a.icon-btn, a.icon-btn:hover { text-decoration: none; color: var(--ink-soft); }
 .subbar__item:hover .subbar__badge { background: var(--line-strong); }
 .subbar__item.is-active .subbar__badge { background: rgba(255, 255, 255, 0.3); color: #fff; }
 /* Navbar context: white chips on the red bar. */
-.navbar .subbar { border-top-color: rgba(255, 255, 255, 0.3); }
+.navbar .subbar {
+  justify-content: safe center;
+  border-top-color: rgba(255, 255, 255, 0.3);
+}
 .navbar .subbar__item { color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.14); border-color: transparent; }
 .navbar .subbar__item:hover { color: #fff; background: rgba(255, 255, 255, 0.26); }
 .navbar .subbar__item.is-active {
