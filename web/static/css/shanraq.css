@@ -3914,6 +3914,10 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
    with a thumb. */
 .tc__canvas { flex: 1 1 auto; min-width: 0; overflow-x: auto; }
 .tc__inner { position: relative; }
+/* Start the public timeline at its latest point, including when the panel narrows.
+   Keep the dates, numbers and keyboard order chronological inside the viewport. */
+.charts--analytics .tc__canvas { direction: rtl; }
+.charts--analytics .tc__inner { direction: ltr; }
 .tc__canvas svg { width: 100%; height: var(--tc-height); display: block; overflow: visible; }
 .tc__grid { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 /* The verticals are fainter than the horizontals: the scale is read across,
