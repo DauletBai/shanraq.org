@@ -15,6 +15,8 @@ UNITS = (
     ("06-threshold", "threshold"),
     ("07-gate", "gate"),
     ("08-contract", "contract"),
+    ("09-passages", "passages"),
+    ("10-tradeoffs", "tradeoffs"),
 )
 SUMMARIES = {
     "ru": "Создайте на Go помощника по архиву. Практикумы по импорту, поиску, проверке цитат и оценке ответов.",
@@ -112,9 +114,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--next-block", action="store_true", help="append lessons 5–6")
     mode.add_argument("--after-six", action="store_true", help="append lessons 7–8")
+    mode.add_argument("--after-eight", action="store_true", help="append lessons 9–10")
     args = parser.parse_args()
-    if args.after_six:
-        statements = prepare(6)
+    if args.after_eight:
+        statements = prepare(8)
+    elif args.after_six:
+        statements = prepare(6, 8)
     elif args.next_block:
         statements = prepare(4, 6)
     else:

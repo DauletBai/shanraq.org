@@ -95,6 +95,30 @@
     "ai-engineer-08-contract",
     "kz"
   ],
+  "ai-engineer/09-passages": [
+    "ai-engineer-09-passages",
+    "ru"
+  ],
+  "ai-engineer/09-passages-en": [
+    "ai-engineer-09-passages",
+    "en"
+  ],
+  "ai-engineer/09-passages-kz": [
+    "ai-engineer-09-passages",
+    "kz"
+  ],
+  "ai-engineer/10-tradeoffs": [
+    "ai-engineer-10-tradeoffs",
+    "ru"
+  ],
+  "ai-engineer/10-tradeoffs-en": [
+    "ai-engineer-10-tradeoffs",
+    "en"
+  ],
+  "ai-engineer/10-tradeoffs-kz": [
+    "ai-engineer-10-tradeoffs",
+    "kz"
+  ],
   "go/brand": [
     "go-oz-logotip-pen-belgishe",
     "ru"

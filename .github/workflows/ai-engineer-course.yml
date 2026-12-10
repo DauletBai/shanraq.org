@@ -36,6 +36,7 @@ jobs:
           python3 tools/course/prepare_ai_engineer.py > "$RUNNER_TEMP/course.sql"
           python3 tools/course/prepare_ai_engineer.py --next-block > "$RUNNER_TEMP/next.sql"
           python3 tools/course/prepare_ai_engineer.py --after-six > "$RUNNER_TEMP/contract.sql"
+          python3 tools/course/prepare_ai_engineer.py --after-eight > "$RUNNER_TEMP/passages.sql"
       - name: Test the archive as a student would use it
         working-directory: course/ai-engineer
         run: |
@@ -45,6 +46,15 @@ jobs:
           actual=$(go run . -lang en search 'game nine draw')
           expected=$(printf '3 game-9\n1 game-6\n')
           test "$actual" = "$expected"
+      - name: Verify the bulletin experiments
+        working-directory: course/ai-engineer
+        run: |
+          go run . -lang en -min-score 2 -data lab/bulletin.json eval lab/bulletin.tsv > "$RUNNER_TEMP/whole.txt"
+          go run . -lang en -min-score 2 -paragraphs -data lab/bulletin.json eval lab/bulletin.tsv > "$RUNNER_TEMP/passages.txt"
+          grep -Fx 'correct sources: 2/2' "$RUNNER_TEMP/whole.txt"
+          grep -Fx 'correct refusals: 0/1' "$RUNNER_TEMP/whole.txt"
+          grep -Fx 'correct sources: 1/2' "$RUNNER_TEMP/passages.txt"
+          grep -Fx 'correct refusals: 1/1' "$RUNNER_TEMP/passages.txt"
       - name: Check the installed model with a live question
         working-directory: course/ai-engineer
         timeout-minutes: 10

@@ -1,0 +1,9 @@
+[
+  {
+    "slug": "bulletin",
+    "lang": "en",
+    "title": "Weekend bulletin",
+    "body": "The archive closes at noon.\n\nThe pool opens on Sunday.\n\nThe seminar begins at noon.\n\nIt takes place in Room B.",
+    "url": "https://example.org/bulletin"
+  }
+]

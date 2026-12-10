@@ -150,6 +150,7 @@ func run() error {
 	model := flag.String("model", "qwen2.5:3b", "installed Ollama model")
 	endpoint := flag.String("endpoint", "http://127.0.0.1:11434/api/generate", "Ollama generate endpoint")
 	minimum := flag.Int("min-score", 1, "minimum matching terms for search, ask, serve and eval")
+	useParagraphs := flag.Bool("paragraphs", false, "search individual paragraphs instead of whole articles")
 	flag.Parse()
 	if *minimum < 1 {
 		return fmt.Errorf("minimum score must be positive")
@@ -178,6 +179,9 @@ func run() error {
 	var docs []Document
 	if err := json.Unmarshal(raw, &docs); err != nil {
 		return err
+	}
+	if *useParagraphs && flag.Arg(0) != "list" {
+		docs = paragraphs(docs)
 	}
 	labels, ok := readerLabels[*lang]
 	if !ok {

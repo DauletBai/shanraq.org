@@ -96,7 +96,7 @@ func search(docs []Document, lang, question string) []Hit {
 			hits = append(hits, Hit{d, score})
 		}
 	}
-	sort.Slice(hits, func(i, j int) bool {
+	sort.SliceStable(hits, func(i, j int) bool {
 		if hits[i].Score != hits[j].Score {
 			return hits[i].Score > hits[j].Score
 		}
