@@ -37,6 +37,7 @@ jobs:
           python3 tools/course/prepare_ai_engineer.py --next-block > "$RUNNER_TEMP/next.sql"
           python3 tools/course/prepare_ai_engineer.py --after-six > "$RUNNER_TEMP/contract.sql"
           python3 tools/course/prepare_ai_engineer.py --after-eight > "$RUNNER_TEMP/passages.sql"
+          python3 tools/course/prepare_ai_engineer.py --after-ten > "$RUNNER_TEMP/vectors.sql"
       - name: Test the archive as a student would use it
         working-directory: course/ai-engineer
         run: |
@@ -64,6 +65,9 @@ jobs:
           curl --fail --silent --show-error \
             --retry 15 --retry-all-errors --retry-delay 2 \
             http://127.0.0.1:11434/api/version
+          docker exec course-model ollama pull all-minilm
+          go run ./cmd/retrieval -model all-minilm -q "when does the archive close?" > "$RUNNER_TEMP/ranking.txt"
+          grep -E "^vector: archive=" "$RUNNER_TEMP/ranking.txt"
           docker exec course-model ollama pull qwen2.5:3b
           go run . -lang en ask 'How did game nine end?' | tee "$RUNNER_TEMP/answer"
           grep -F 'Game nine ended in a draw' "$RUNNER_TEMP/answer"

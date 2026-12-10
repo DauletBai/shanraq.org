@@ -1,4 +1,64 @@
 {
+  "ai-engineer/11-vocabulary": [
+    "ai-engineer-11-vocabulary",
+    "ru"
+  ],
+  "ai-engineer/11-vocabulary-kz": [
+    "ai-engineer-11-vocabulary",
+    "kz"
+  ],
+  "ai-engineer/11-vocabulary-en": [
+    "ai-engineer-11-vocabulary",
+    "en"
+  ],
+  "ai-engineer/12-cosine": [
+    "ai-engineer-12-cosine",
+    "ru"
+  ],
+  "ai-engineer/12-cosine-kz": [
+    "ai-engineer-12-cosine",
+    "kz"
+  ],
+  "ai-engineer/12-cosine-en": [
+    "ai-engineer-12-cosine",
+    "en"
+  ],
+  "ai-engineer/13-embeddings": [
+    "ai-engineer-13-embeddings",
+    "ru"
+  ],
+  "ai-engineer/13-embeddings-kz": [
+    "ai-engineer-13-embeddings",
+    "kz"
+  ],
+  "ai-engineer/13-embeddings-en": [
+    "ai-engineer-13-embeddings",
+    "en"
+  ],
+  "ai-engineer/14-fusion": [
+    "ai-engineer-14-fusion",
+    "ru"
+  ],
+  "ai-engineer/14-fusion-kz": [
+    "ai-engineer-14-fusion",
+    "kz"
+  ],
+  "ai-engineer/14-fusion-en": [
+    "ai-engineer-14-fusion",
+    "en"
+  ],
+  "ai-engineer/15-holdout": [
+    "ai-engineer-15-holdout",
+    "ru"
+  ],
+  "ai-engineer/15-holdout-kz": [
+    "ai-engineer-15-holdout",
+    "kz"
+  ],
+  "ai-engineer/15-holdout-en": [
+    "ai-engineer-15-holdout",
+    "en"
+  ],
   "ai-engineer/01-archive": [
     "ai-engineer-01-archive",
     "ru"
