@@ -32,6 +32,11 @@ UNITS = (
     ("23-stream", "stream"),
     ("24-restart", "restart"),
     ("25-meter", "meter"),
+    ("26-toolcard", "toolcard"),
+    ("27-arguments", "arguments"),
+    ("28-dispatch", "dispatch"),
+    ("29-memory", "memory"),
+    ("30-approval", "approval"),
 )
 SUMMARIES = {
     "ru": "Создайте на Go помощника по архиву. Практикумы по импорту, поиску, проверке цитат и оценке ответов.",
@@ -133,8 +138,11 @@ if __name__ == "__main__":
     mode.add_argument("--after-ten", action="store_true", help="append lessons 11–15")
     mode.add_argument("--after-fifteen", action="store_true", help="append lessons 16–20")
     mode.add_argument("--after-twenty", action="store_true", help="append lessons 21–25")
+    mode.add_argument("--after-twenty-five", action="store_true", help="append lessons 26–30")
     args = parser.parse_args()
-    if args.after_twenty:
+    if args.after_twenty_five:
+        statements = prepare(25, 30)
+    elif args.after_twenty:
         statements = prepare(20, 25)
     elif args.after_fifteen:
         statements = prepare(15, 20)

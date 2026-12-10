@@ -166,6 +166,8 @@ func run() error {
 	inputBytes := flag.Int("input-bytes", 1024, "stream lab: maximum UTF-8 bytes for instructions and prompt")
 	minimum := flag.Int("min-score", 1, "minimum matching terms for search, ask, serve and eval")
 	useParagraphs := flag.Bool("paragraphs", false, "search individual paragraphs instead of whole articles")
+	steps := flag.Int("steps", 5, "agent lab: maximum action attempts per session")
+	chat := flag.String("chat", "http://127.0.0.1:11434/api/chat", "agent lab: Ollama chat endpoint")
 	flag.Parse()
 	if *minimum < 1 {
 		return fmt.Errorf("minimum score must be positive")
@@ -204,6 +206,17 @@ func run() error {
 	}
 	s := Settings{Lang: *lang, Model: *model, Endpoint: *endpoint, Minimum: *minimum}
 	switch flag.Arg(0) {
+	case "agent-schema":
+		fmt.Println(string(archiveTool))
+	case "agent":
+		stopReading := context.AfterFunc(ctx, func() {
+			_ = os.Stdin.Close()
+		})
+		defer stopReading()
+		plan := func(ctx context.Context, question string) (toolRequest, error) {
+			return planSearch(ctx, client, *chat, *model, question)
+		}
+		return agentLab(ctx, os.Stdin, os.Stdout, docs, s, *steps, plan)
 	case "budget", "stream":
 		question := strings.TrimSpace(strings.Join(flag.Args()[1:], " "))
 		return runStreamLab(ctx, client, docs, s, question, *inputBytes, flag.Arg(0), os.Stdout, os.Stderr)
@@ -276,7 +289,7 @@ func run() error {
 		fmt.Fprintln(os.Stderr, "http://127.0.0.1:8091")
 		return http.ListenAndServe("127.0.0.1:8091", mux)
 	default:
-		return fmt.Errorf("commands: list, import, search, ask, serve, eval, budget, stream")
+		return fmt.Errorf("commands: list, import, search, ask, serve, eval, budget, stream, agent-schema, agent")
 	}
 	return nil
 }

@@ -40,6 +40,7 @@ jobs:
           python3 tools/course/prepare_ai_engineer.py --after-ten > "$RUNNER_TEMP/vectors.sql"
           python3 tools/course/prepare_ai_engineer.py --after-fifteen > "$RUNNER_TEMP/catalog.sql"
           python3 tools/course/prepare_ai_engineer.py --after-twenty > "$RUNNER_TEMP/stream.sql"
+          python3 tools/course/prepare_ai_engineer.py --after-twenty-five > "$RUNNER_TEMP/agent.sql"
       - name: Test the archive as a student would use it
         working-directory: course/ai-engineer
         run: |
@@ -78,6 +79,10 @@ jobs:
           go run . -lang en stream 'How did game nine end?' > "$RUNNER_TEMP/stream-answer" 2> "$RUNNER_TEMP/stream-log"
           grep -F 'geneva-game-nine-queen-one-move-late' "$RUNNER_TEMP/stream-answer"
           grep -E 'completed_input=[0-9]+ completed_output=[0-9]+' "$RUNNER_TEMP/stream-log"
+
+          printf '%s\n' 'plan Use archive_search with the single search term nine to find the ninth game.' 'state' |
+            go run . -lang en agent > "$RUNNER_TEMP/agent-result"
+          grep -Fx '1 game-9' "$RUNNER_TEMP/agent-result"
 
   catalog:
     runs-on: ubuntu-latest
