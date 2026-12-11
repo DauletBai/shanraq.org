@@ -110,7 +110,16 @@
           <div class="eng-options" hidden>
             <label><input type="checkbox" data-hide> {{ t .Lang "english.hide" }}</label>
             <label><input type="checkbox" data-role> {{ t .Lang "english.role" }}</label>
-            <label>{{ t .Lang "english.speed" }} <select data-speed><option value="1">1×</option><option value=".8">0.8×</option></select></label>
+            <label>
+              {{ t .Lang "english.speed" }}
+              <select data-speed>
+                <option value="1.0">1.0×</option>
+                <option value="0.9">0.9×</option>
+                <option value="0.8">0.8×</option>
+                <option value="0.7">0.7×</option>
+                <option value="0.6">0.6×</option>
+              </select>
+            </label>
           </div>
           <ol class="eng-lines" aria-label="{{ t .Lang "english.dialogue" }}"></ol>
           <button class="btn btn--primary" data-continue hidden>{{ t .Lang "english.continue" }}</button>

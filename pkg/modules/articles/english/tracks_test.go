@@ -7,7 +7,8 @@ import (
 
 func TestEnglishDialogueTracks(t *testing.T) {
 	for _, scene := range []string{"01-hello", "02-again", "03-cafe", "04-route", "05-meeting",
-		"06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club"} {
+		"06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club",
+		"11-plans", "12-bus", "13-tickets", "14-rain", "15-interview"} {
 		t.Run(scene, func(t *testing.T) {
 			data, err := tracks.ReadFile(scene + ".json")
 			if err != nil {

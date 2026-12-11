@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[2]
 LESSONS = ROOT / "course/lessons/english-language"
 COVER = "/static/covers/school/english-language/speaking.webp"
 SCENES = ("01-hello", "02-again", "03-cafe", "04-route", "05-meeting",
-          "06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club")
+          "06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club",
+          "11-plans", "12-bus", "13-tickets", "14-rain", "15-interview")
 META = {
     "ru": ("Английский язык: говорим с первого урока", "Курс для тех, кто начинает говорить по-английски. Вы научитесь знакомиться, просить о помощи и договариваться о встрече. Для начала достаточно уметь прочитать своё имя латиницей. Сначала разберите смысл фраз, затем прослушайте два голоса и ответьте за B своими словами. Можно замедлить запись, выбрать отдельную реплику или скрыть текст. Микрофон не нужен."),
     "kz": ("Ағылшын тілі: алғашқы сабақтан бастап сөйлейміз", "Бұл курс ағылшынша енді сөйлей бастағандарға арналған. Сіз танысуды, көмек сұрауды және кездесу жайлы келісуді үйренесіз. Бастау үшін өз атыңызды латын әрпімен оқи алсаңыз жеткілікті. Алдымен тіркестердің мағынасын түсініп алыңыз. Содан соң екі дауысты тыңдап, B рөлінде өз сөзіңізбен жауап беріңіз. Жазбаны баяулатуға, бір репликаны таңдауға немесе мәтінді жасыруға болады. Микрофон қажет емес."),
@@ -55,7 +56,9 @@ def prepare():
             yield f"""INSERT INTO article_translations(article_id,lang,title,summary,body_md,source,status)
                       VALUES ({article},'{lang}',{quote(title)},{quote(summary)},{quote(body)},'ai','ready')
                       ON CONFLICT(article_id,lang) DO UPDATE SET title=EXCLUDED.title,summary=EXCLUDED.summary,
-                      body_md=EXCLUDED.body_md,status='ready',updated_at=now();"""
+                      body_md=EXCLUDED.body_md,status='ready',updated_at=now()
+                      WHERE (article_translations.title,article_translations.summary,article_translations.body_md,article_translations.status)
+                         IS DISTINCT FROM (EXCLUDED.title,EXCLUDED.summary,EXCLUDED.body_md,EXCLUDED.status);"""
     yield f"""UPDATE articles SET status='published',published_at=now()
               WHERE status='draft' AND slug IN ({", ".join(quote("english-language-" + scene) for scene in SCENES)})
               AND id IN (SELECT article_id FROM article_series_items WHERE series_id={series});

@@ -1,4 +1,64 @@
 {
+  "english-language/11-plans": [
+    "english-language-11-plans",
+    "ru"
+  ],
+  "english-language/11-plans-en": [
+    "english-language-11-plans",
+    "en"
+  ],
+  "english-language/11-plans-kz": [
+    "english-language-11-plans",
+    "kz"
+  ],
+  "english-language/12-bus": [
+    "english-language-12-bus",
+    "ru"
+  ],
+  "english-language/12-bus-en": [
+    "english-language-12-bus",
+    "en"
+  ],
+  "english-language/12-bus-kz": [
+    "english-language-12-bus",
+    "kz"
+  ],
+  "english-language/13-tickets": [
+    "english-language-13-tickets",
+    "ru"
+  ],
+  "english-language/13-tickets-en": [
+    "english-language-13-tickets",
+    "en"
+  ],
+  "english-language/13-tickets-kz": [
+    "english-language-13-tickets",
+    "kz"
+  ],
+  "english-language/14-rain": [
+    "english-language-14-rain",
+    "ru"
+  ],
+  "english-language/14-rain-en": [
+    "english-language-14-rain",
+    "en"
+  ],
+  "english-language/14-rain-kz": [
+    "english-language-14-rain",
+    "kz"
+  ],
+  "english-language/15-interview": [
+    "english-language-15-interview",
+    "ru"
+  ],
+  "english-language/15-interview-en": [
+    "english-language-15-interview",
+    "en"
+  ],
+  "english-language/15-interview-kz": [
+    "english-language-15-interview",
+    "kz"
+  ],
   "english-language/06-morning-en": [
     "english-language-06-morning",
     "en"

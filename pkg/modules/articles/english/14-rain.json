@@ -1,0 +1,151 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "It's",
+        "start": 0.0,
+        "end": 0.21
+      },
+      {
+        "text": "raining.",
+        "start": 0.21,
+        "end": 0.76
+      },
+      {
+        "text": "Shall",
+        "start": 0.958,
+        "end": 1.238
+      },
+      {
+        "text": "we",
+        "start": 1.238,
+        "end": 1.368
+      },
+      {
+        "text": "eat",
+        "start": 1.368,
+        "end": 1.548
+      },
+      {
+        "text": "inside?",
+        "start": 1.548,
+        "end": 2.198
+      }
+    ],
+    "end": 2.2006875,
+    "translation": {
+      "ru": "Идёт дождь. Поедим в помещении?",
+      "kz": "Жаңбыр жауып тұр. Іште тамақтанайық па?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.7006875,
+    "words": [
+      {
+        "text": "Good",
+        "start": 2.701,
+        "end": 2.981
+      },
+      {
+        "text": "idea.",
+        "start": 2.981,
+        "end": 3.501
+      },
+      {
+        "text": "Where",
+        "start": 4.21,
+        "end": 4.38
+      },
+      {
+        "text": "shall",
+        "start": 4.38,
+        "end": 4.92
+      },
+      {
+        "text": "we",
+        "start": 5.593,
+        "end": 5.743
+      },
+      {
+        "text": "sit?",
+        "start": 6.607,
+        "end": 7.027
+      }
+    ],
+    "end": 7.46975,
+    "translation": {
+      "ru": "Хорошая идея. Куда сядем?",
+      "kz": "Жақсы ой. Қайда отырайық?"
+    }
+  },
+  {
+    "role": "A",
+    "start": 7.96975,
+    "words": [
+      {
+        "text": "There's",
+        "start": 7.97,
+        "end": 8.24
+      },
+      {
+        "text": "a",
+        "start": 8.24,
+        "end": 8.3
+      },
+      {
+        "text": "table",
+        "start": 8.3,
+        "end": 8.69
+      },
+      {
+        "text": "by",
+        "start": 8.69,
+        "end": 8.87
+      },
+      {
+        "text": "the",
+        "start": 8.87,
+        "end": 8.97
+      },
+      {
+        "text": "window.",
+        "start": 8.97,
+        "end": 9.5
+      }
+    ],
+    "end": 9.4996875,
+    "translation": {
+      "ru": "У окна есть столик.",
+      "kz": "Терезе жанында бос үстел бар."
+    }
+  },
+  {
+    "role": "B",
+    "start": 9.9996875,
+    "words": [
+      {
+        "text": "Let's",
+        "start": 10.0,
+        "end": 10.33
+      },
+      {
+        "text": "sit",
+        "start": 11.158,
+        "end": 11.578
+      },
+      {
+        "text": "there.",
+        "start": 12.221,
+        "end": 12.451
+      }
+    ],
+    "end": 12.971375,
+    "translation": {
+      "ru": "Давай сядем там.",
+      "kz": "Сонда отырайық."
+    }
+  }
+]
