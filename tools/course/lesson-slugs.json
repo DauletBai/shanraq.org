@@ -1,4 +1,64 @@
 {
+  "ai-engineer/36-baseline": [
+    "ai-engineer-36-baseline",
+    "ru"
+  ],
+  "ai-engineer/36-baseline-kz": [
+    "ai-engineer-36-baseline",
+    "kz"
+  ],
+  "ai-engineer/36-baseline-en": [
+    "ai-engineer-36-baseline",
+    "en"
+  ],
+  "ai-engineer/37-evidence-boundary": [
+    "ai-engineer-37-evidence-boundary",
+    "ru"
+  ],
+  "ai-engineer/37-evidence-boundary-kz": [
+    "ai-engineer-37-evidence-boundary",
+    "kz"
+  ],
+  "ai-engineer/37-evidence-boundary-en": [
+    "ai-engineer-37-evidence-boundary",
+    "en"
+  ],
+  "ai-engineer/38-private-trace": [
+    "ai-engineer-38-private-trace",
+    "ru"
+  ],
+  "ai-engineer/38-private-trace-kz": [
+    "ai-engineer-38-private-trace",
+    "kz"
+  ],
+  "ai-engineer/38-private-trace-en": [
+    "ai-engineer-38-private-trace",
+    "en"
+  ],
+  "ai-engineer/39-load-cache": [
+    "ai-engineer-39-load-cache",
+    "ru"
+  ],
+  "ai-engineer/39-load-cache-kz": [
+    "ai-engineer-39-load-cache",
+    "kz"
+  ],
+  "ai-engineer/39-load-cache-en": [
+    "ai-engineer-39-load-cache",
+    "en"
+  ],
+  "ai-engineer/40-release-rollback": [
+    "ai-engineer-40-release-rollback",
+    "ru"
+  ],
+  "ai-engineer/40-release-rollback-kz": [
+    "ai-engineer-40-release-rollback",
+    "kz"
+  ],
+  "ai-engineer/40-release-rollback-en": [
+    "ai-engineer-40-release-rollback",
+    "en"
+  ],
   "ai-engineer/31-handshake": [
     "ai-engineer-31-handshake",
     "ru"

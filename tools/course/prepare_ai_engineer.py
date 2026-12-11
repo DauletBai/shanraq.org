@@ -42,6 +42,11 @@ UNITS = (
     ("33-search-tool", "mcp"),
     ("34-deadline", "mcp"),
     ("35-reader-rights", "mcp"),
+    ("36-baseline", "release-lab"),
+    ("37-evidence-boundary", "release-lab"),
+    ("38-private-trace", "release-lab"),
+    ("39-load-cache", "release-lab"),
+    ("40-release-rollback", "release-lab"),
 )
 SUMMARIES = {
     "ru": "Создайте на Go помощника по архиву. Практикумы по импорту, поиску, проверке цитат и оценке ответов.",
@@ -145,8 +150,11 @@ if __name__ == "__main__":
     mode.add_argument("--after-twenty", action="store_true", help="append lessons 21–25")
     mode.add_argument("--after-twenty-five", action="store_true", help="append lessons 26–30")
     mode.add_argument("--after-thirty", action="store_true", help="append lessons 31–35")
+    mode.add_argument("--after-thirty-five", action="store_true", help="append lessons 36–40")
     args = parser.parse_args()
-    if args.after_thirty:
+    if args.after_thirty_five:
+        statements = prepare(35, 40)
+    elif args.after_thirty:
         statements = prepare(30, 35)
     elif args.after_twenty_five:
         statements = prepare(25, 30)

@@ -42,6 +42,10 @@ jobs:
           python3 tools/course/prepare_ai_engineer.py --after-twenty > "$RUNNER_TEMP/stream.sql"
           python3 tools/course/prepare_ai_engineer.py --after-twenty-five > "$RUNNER_TEMP/agent.sql"
           python3 tools/course/prepare_ai_engineer.py --after-thirty > "$RUNNER_TEMP/mcp.sql"
+          python3 tools/course/prepare_ai_engineer.py --after-thirty-five > "$RUNNER_TEMP/release.sql"
+      - name: Rehearse archive release and rollback
+        working-directory: course/ai-engineer
+        run: sh lab/release/rehearse.sh
       - name: Verify two readers through MCP over stdio
         working-directory: course/ai-engineer/lab/mcp
         run: sh check.sh
