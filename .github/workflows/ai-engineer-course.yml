@@ -41,6 +41,10 @@ jobs:
           python3 tools/course/prepare_ai_engineer.py --after-fifteen > "$RUNNER_TEMP/catalog.sql"
           python3 tools/course/prepare_ai_engineer.py --after-twenty > "$RUNNER_TEMP/stream.sql"
           python3 tools/course/prepare_ai_engineer.py --after-twenty-five > "$RUNNER_TEMP/agent.sql"
+          python3 tools/course/prepare_ai_engineer.py --after-thirty > "$RUNNER_TEMP/mcp.sql"
+      - name: Verify two readers through MCP over stdio
+        working-directory: course/ai-engineer/lab/mcp
+        run: sh check.sh
       - name: Test the archive as a student would use it
         working-directory: course/ai-engineer
         run: |
