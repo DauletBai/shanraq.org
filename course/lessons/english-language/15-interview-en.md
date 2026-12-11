@@ -31,7 +31,7 @@ What new detail do we learn only in the last line?
 | --- | --- | --- |
 | Where did you go on Saturday? | Куда ты ходил в субботу? | Сенбіде қайда бардың? |
 | I went to the museum. | Я ходил в музей. | Мұражайға бардым. |
-| What did you like best? | Что тебе понравилось больше всего? | Саған не көбірек ұнады? |
+| What did you like best? | Что тебе понравилось больше всего? | Не көбірек ұнады? |
 | I liked the old maps best. | Больше всего мне понравились старые карты. | Маған бәрінен де ескі карталар ұнады. |
 
 ## Your turn

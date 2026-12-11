@@ -31,7 +31,7 @@ Liked (ұнады) сөзінде қатаң k дыбысынан кейін -ed
 | --- | --- |
 | Where did you go on Saturday? | Сенбіде қайда бардың? |
 | I went to the museum. | Мұражайға бардым. |
-| What did you like best? | Саған не көбірек ұнады? |
+| What did you like best? | Не көбірек ұнады? |
 | I liked the old maps best. | Маған бәрінен де ескі карталар ұнады. |
 
 ## Өзіңіз айтыңыз
