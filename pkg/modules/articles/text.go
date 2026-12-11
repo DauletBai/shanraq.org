@@ -287,3 +287,13 @@ func Slugify(title string) string {
 	}
 	return slug
 }
+
+// The first Markdown thematic break marks the listening exercise. Split the
+// rendered lesson so every heading keeps its original table-of-contents ID.
+func splitEnglishLesson(rendered template.HTML) (template.HTML, template.HTML) {
+	before, after, found := strings.Cut(string(rendered), "\n<hr>\n")
+	if !found {
+		return "", rendered
+	}
+	return template.HTML(before), template.HTML(after) //nolint:gosec // both parts come from the safe Markdown renderer
+}

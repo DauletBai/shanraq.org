@@ -1,4 +1,64 @@
 {
+  "english-language/06-morning-en": [
+    "english-language-06-morning",
+    "en"
+  ],
+  "english-language/06-morning-kz": [
+    "english-language-06-morning",
+    "kz"
+  ],
+  "english-language/06-morning": [
+    "english-language-06-morning",
+    "ru"
+  ],
+  "english-language/07-timetable-en": [
+    "english-language-07-timetable",
+    "en"
+  ],
+  "english-language/07-timetable-kz": [
+    "english-language-07-timetable",
+    "kz"
+  ],
+  "english-language/07-timetable": [
+    "english-language-07-timetable",
+    "ru"
+  ],
+  "english-language/08-lunch-en": [
+    "english-language-08-lunch",
+    "en"
+  ],
+  "english-language/08-lunch-kz": [
+    "english-language-08-lunch",
+    "kz"
+  ],
+  "english-language/08-lunch": [
+    "english-language-08-lunch",
+    "ru"
+  ],
+  "english-language/09-borrow-en": [
+    "english-language-09-borrow",
+    "en"
+  ],
+  "english-language/09-borrow-kz": [
+    "english-language-09-borrow",
+    "kz"
+  ],
+  "english-language/09-borrow": [
+    "english-language-09-borrow",
+    "ru"
+  ],
+  "english-language/10-club-en": [
+    "english-language-10-club",
+    "en"
+  ],
+  "english-language/10-club-kz": [
+    "english-language-10-club",
+    "kz"
+  ],
+  "english-language/10-club": [
+    "english-language-10-club",
+    "ru"
+  ],
   "english-language/01-hello-en": [
     "english-language-01-hello",
     "en"

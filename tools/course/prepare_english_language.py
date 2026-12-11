@@ -1,4 +1,4 @@
-"""Print one atomic first publication of the English speaking course."""
+"""Print an atomic publication or update of the English speaking course."""
 from pathlib import Path
 
 from publish import parse
@@ -6,11 +6,12 @@ from publish import parse
 ROOT = Path(__file__).resolve().parents[2]
 LESSONS = ROOT / "course/lessons/english-language"
 COVER = "/static/covers/school/english-language/speaking.webp"
-SCENES = ("01-hello", "02-again", "03-cafe", "04-route", "05-meeting")
+SCENES = ("01-hello", "02-again", "03-cafe", "04-route", "05-meeting",
+          "06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club")
 META = {
-    "ru": ("Английский язык: говорим с первого урока", "Пять разговорных ситуаций для начинающих. Слушайте британскую речь, повторяйте по подсветке и отвечайте за собеседника."),
-    "kz": ("Ағылшын тілі: алғашқы сабақтан бастап сөйлейміз", "Жаңадан бастаушыларға арналған бес жағдаят. Британдық айтылымды тыңдаңыз, белгіленген сөздерді қайталап, диалогқа қатысыңыз."),
-    "en": ("English: speak from your first lesson", "Five everyday conversations for beginners. Listen to British English, follow the highlighted words and take a speaking part."),
+    "ru": ("Английский язык: говорим с первого урока", "Курс для тех, кто начинает говорить по-английски. Вы научитесь знакомиться, просить о помощи и договариваться о встрече. Для начала достаточно уметь прочитать своё имя латиницей. Сначала разберите смысл фраз, затем прослушайте два голоса и ответьте за B своими словами. Можно замедлить запись, выбрать отдельную реплику или скрыть текст. Микрофон не нужен."),
+    "kz": ("Ағылшын тілі: алғашқы сабақтан бастап сөйлейміз", "Бұл курс ағылшынша енді сөйлей бастағандарға арналған. Сіз танысуды, көмек сұрауды және кездесу жайлы келісуді үйренесіз. Бастау үшін өз атыңызды латын әрпімен оқи алсаңыз жеткілікті. Алдымен тіркестердің мағынасын түсініп алыңыз. Содан соң екі дауысты тыңдап, B рөлінде өз сөзіңізбен жауап беріңіз. Жазбаны баяулатуға, бір репликаны таңдауға немесе мәтінді жасыруға болады. Микрофон қажет емес."),
+    "en": ("English: speak from your first lesson", "This course helps beginners introduce themselves, ask for help and arrange a meeting. You can start if you can recognise your name in Latin letters. First explore what the phrases mean. Then listen to two voices and answer as speaker B in your own words. Slow the audio, replay a line or hide the transcript. You can practise without a microphone."),
 }
 
 
@@ -22,26 +23,42 @@ def prepare():
     yield "BEGIN;"
     yield "SELECT pg_advisory_xact_lock(hashtext('shanraq-english-language'));"
     yield f"""INSERT INTO article_series(slug, cover_url, status, code_lang)
-              VALUES ('english-language', '{COVER}', 'draft', 'english');"""
+              VALUES ('english-language', '{COVER}', 'draft', 'english') ON CONFLICT (slug) DO NOTHING;"""
     series = "(SELECT id FROM article_series WHERE slug='english-language')"
+    yield f'''DO $$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM article_series WHERE id={series} AND code_lang='english') THEN
+            RAISE EXCEPTION 'English course slug belongs to another subject';
+        END IF;
+    END $$;'''
     for lang, (title, summary) in META.items():
         yield f"""INSERT INTO article_series_i18n(series_id,lang,title,summary)
-                  VALUES ({series},'{lang}',{quote(title)},{quote(summary)});"""
+                  VALUES ({series},'{lang}',{quote(title)},{quote(summary)})
+                  ON CONFLICT(series_id,lang) DO UPDATE SET title=EXCLUDED.title,summary=EXCLUDED.summary;"""
     for number, scene in enumerate(SCENES, 1):
         slug = quote("english-language-" + scene)
         article = f"(SELECT id FROM articles WHERE slug={slug})"
+        yield f"""DO $$ BEGIN
+              IF EXISTS (SELECT 1 FROM articles WHERE slug={slug}) AND NOT EXISTS (
+                SELECT 1 FROM articles a JOIN article_series_items i ON i.article_id=a.id
+                JOIN auth_users u ON u.id=a.author_id WHERE a.slug={slug} AND i.series_id={series}
+                AND u.email='baimurza.daulet@gmail.com' AND i.position={number * 10}
+              ) THEN RAISE EXCEPTION 'Existing lesson does not match course, author or position'; END IF;
+              END $$;"""
         yield f"""INSERT INTO articles(author_id,slug,original_lang,category,subcategory,cover_url,status)
                   VALUES ((SELECT id FROM auth_users WHERE email='baimurza.daulet@gmail.com'),
-                          {slug},'ru','society','education','{COVER}','draft');
+                          {slug},'ru','society','education','{COVER}','draft') ON CONFLICT(slug) DO NOTHING;
                   INSERT INTO article_series_items(series_id,article_id,position)
-                  VALUES ({series},{article},{number * 10});"""
+                  VALUES ({series},{article},{number * 10}) ON CONFLICT(series_id,article_id) DO NOTHING;"""
         for lang in META:
             suffix = "" if lang == "ru" else "-" + lang
             title, summary, body = parse(LESSONS / (scene + suffix + ".md"))
             yield f"""INSERT INTO article_translations(article_id,lang,title,summary,body_md,source,status)
-                      VALUES ({article},'{lang}',{quote(title)},{quote(summary)},{quote(body)},'ai','ready');"""
+                      VALUES ({article},'{lang}',{quote(title)},{quote(summary)},{quote(body)},'ai','ready')
+                      ON CONFLICT(article_id,lang) DO UPDATE SET title=EXCLUDED.title,summary=EXCLUDED.summary,
+                      body_md=EXCLUDED.body_md,status='ready',updated_at=now();"""
     yield f"""UPDATE articles SET status='published',published_at=now()
-              WHERE id IN (SELECT article_id FROM article_series_items WHERE series_id={series});
+              WHERE status='draft' AND slug IN ({", ".join(quote("english-language-" + scene) for scene in SCENES)})
+              AND id IN (SELECT article_id FROM article_series_items WHERE series_id={series});
               UPDATE article_series SET status='published' WHERE id={series};
               SET CONSTRAINTS ALL IMMEDIATE;
               DO $$ BEGIN IF EXISTS (

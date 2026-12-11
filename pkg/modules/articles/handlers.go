@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"html/template"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -610,6 +611,7 @@ type ArticlePage struct {
 	ServedLang    string
 	RequestedLang string
 	Body          interface{}
+	EnglishTheory template.HTML
 	Published     *time.Time
 	Updated       *time.Time // last edit, for dateModified in the article JSON-LD
 	Views         int64
@@ -751,7 +753,8 @@ func (m *Module) handleArticle(w http.ResponseWriter, r *http.Request) {
 	page.AuthorID = a.AuthorID.String()
 	page.ServedLang = served
 	page.RequestedLang = lang
-	page.Body, page.TOC = renderLessonTOC(tr.BodyMD)
+	rendered, toc := renderLessonTOC(tr.BodyMD)
+	page.Body, page.TOC = rendered, toc
 	page.ReadingMin = readingMinutes(tr.BodyMD)
 	page.Published = a.PublishedAt
 	if !a.UpdatedAt.IsZero() {
@@ -845,6 +848,7 @@ func (m *Module) handleArticle(w http.ResponseWriter, r *http.Request) {
 			page.CheckKazakh = true
 		case CodeEnglish:
 			page.CheckEnglish = true
+			page.EnglishTheory, page.Body = splitEnglishLesson(rendered)
 		}
 	}
 	if lessonExercise(tr.BodyMD) != "" && !rustSelfCheck {

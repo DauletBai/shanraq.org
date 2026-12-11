@@ -103,7 +103,8 @@
         {{ if .Translated }}<p class="notice">{{ t .Lang "article.translated" }}</p>{{ end }}
 
         {{ if .CheckEnglish }}
-        <section class="eng-practice" data-english-practice data-words="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=words">
+        {{ with .EnglishTheory }}<div class="prose">{{ . }}</div>{{ end }}
+        <section class="eng-practice" data-english-practice data-language="{{ .Lang }}" data-words="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=words">
           <h2>{{ t .Lang "english.listen" }}</h2>
           <audio controls preload="none" aria-label="{{ t .Lang "english.listen" }}" src="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=audio"></audio>
           <div class="eng-options" hidden>

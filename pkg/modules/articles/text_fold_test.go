@@ -164,3 +164,11 @@ func TestChemistryReactionBlockAnswersFoldInEveryLanguage(t *testing.T) {
 		t.Fatalf("expected 27 language pages, got %d", checked)
 	}
 }
+
+func TestEnglishTheoryPrecedesListening(t *testing.T) {
+	body, toc := renderLessonTOC("## First steps\n\nLearn the phrase.\n\n---\n\n## Dialogue\n\nTry the conversation.")
+	theory, practice := splitEnglishLesson(body)
+	if len(toc) != 2 || !strings.Contains(string(theory), "Learn the phrase.") || !strings.Contains(string(practice), "Try the conversation.") || strings.Contains(string(theory), "Try the conversation.") {
+		t.Fatalf("incorrect listening break: %s / %s", theory, practice)
+	}
+}

@@ -42,6 +42,16 @@ async function attachEnglishPractice(panel) {
       button.append(' ', span);
       return span;
     });
+    const languages = panel.dataset.language === 'en' ? ['ru', 'kz'] : [panel.dataset.language];
+    for (const language of languages) {
+      const translation = row.translation?.[language];
+      if (!translation) continue;
+      const caption = document.createElement('small');
+      caption.className = 'eng-translation';
+      caption.lang = language === 'kz' ? 'kk' : language;
+      caption.textContent = translation;
+      button.append(caption);
+    }
     button.addEventListener('click', () => {
       stopWaiting();
       audio.currentTime = row.start;

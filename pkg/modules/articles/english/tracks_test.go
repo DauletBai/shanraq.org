@@ -6,16 +6,18 @@ import (
 )
 
 func TestEnglishDialogueTracks(t *testing.T) {
-	for _, scene := range []string{"01-hello", "02-again", "03-cafe", "04-route", "05-meeting"} {
+	for _, scene := range []string{"01-hello", "02-again", "03-cafe", "04-route", "05-meeting",
+		"06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club"} {
 		t.Run(scene, func(t *testing.T) {
 			data, err := tracks.ReadFile(scene + ".json")
 			if err != nil {
 				t.Fatal(err)
 			}
 			var rows []struct {
-				Role       string
-				Start, End float64
-				Words      []struct {
+				Translation map[string]string
+				Role        string
+				Start, End  float64
+				Words       []struct {
 					Text       string
 					Start, End float64
 				}
@@ -30,6 +32,9 @@ func TestEnglishDialogueTracks(t *testing.T) {
 			for i, row := range rows {
 				if row.Role != []string{"A", "B"}[i%2] || row.Start < end || row.End <= row.Start || len(row.Words) == 0 {
 					t.Fatalf("invalid turn %d", i)
+				}
+				if row.Translation["kz"] == "" || row.Translation["ru"] == "" {
+					t.Fatalf("missing translation in turn %d", i)
 				}
 				end = row.Start
 				for _, word := range row.Words {

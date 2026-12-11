@@ -4310,5 +4310,7 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 .eng-lines b { display: inline-block; min-width: 1.5em; }
 .eng-word { border-radius: .18em; }
 .eng-word.is-spoken { background: #ffdc7c; color: #211900; text-decoration: underline; }
-.eng-lines.words-hidden .eng-word { visibility: hidden; }
+.eng-translation { display: block; margin-inline-start: 1.5rem; }
+.eng-lines.words-hidden .eng-word,
+.eng-lines.words-hidden .eng-translation { visibility: hidden; }
 .eng-status:empty { display: none; }
