@@ -651,6 +651,7 @@ type ArticlePage struct {
 	CheckMath        bool
 	CheckInformatics bool
 	CheckKazakh      bool
+	CheckEnglish     bool
 	Progress         Progress
 
 	// Courses this article is a lesson in. Usually none, at most one; the slice
@@ -842,6 +843,8 @@ func (m *Module) handleArticle(w http.ResponseWriter, r *http.Request) {
 			page.CheckInformatics = true
 		case CodeKazakh:
 			page.CheckKazakh = true
+		case CodeEnglish:
+			page.CheckEnglish = true
 		}
 	}
 	if lessonExercise(tr.BodyMD) != "" && !rustSelfCheck {

@@ -1,0 +1,140 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "What",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "text": "would",
+        "start": 0.2,
+        "end": 0.36
+      },
+      {
+        "text": "you",
+        "start": 0.36,
+        "end": 0.48
+      },
+      {
+        "text": "like?",
+        "start": 0.48,
+        "end": 0.91
+      }
+    ],
+    "end": 0.9079375
+  },
+  {
+    "role": "B",
+    "start": 1.4079375,
+    "words": [
+      {
+        "text": "Could",
+        "start": 1.408,
+        "end": 1.808
+      },
+      {
+        "text": "I",
+        "start": 2.576,
+        "end": 2.906
+      },
+      {
+        "text": "have",
+        "start": 3.558,
+        "end": 4.048
+      },
+      {
+        "text": "a",
+        "start": 4.845,
+        "end": 5.195
+      },
+      {
+        "text": "cheese",
+        "start": 5.843,
+        "end": 6.293
+      },
+      {
+        "text": "sandwich,",
+        "start": 7.043,
+        "end": 7.623
+      },
+      {
+        "text": "please?",
+        "start": 8.266,
+        "end": 8.736
+      }
+    ],
+    "end": 9.2656875
+  },
+  {
+    "role": "A",
+    "start": 9.7656875,
+    "words": [
+      {
+        "text": "Of",
+        "start": 9.766,
+        "end": 9.896
+      },
+      {
+        "text": "course.",
+        "start": 9.896,
+        "end": 10.546
+      },
+      {
+        "text": "Anything",
+        "start": 10.747,
+        "end": 11.187
+      },
+      {
+        "text": "to",
+        "start": 11.187,
+        "end": 11.277
+      },
+      {
+        "text": "drink?",
+        "start": 11.277,
+        "end": 11.887
+      }
+    ],
+    "end": 11.888875
+  },
+  {
+    "role": "B",
+    "start": 12.388875,
+    "words": [
+      {
+        "text": "Water,",
+        "start": 12.389,
+        "end": 12.629
+      },
+      {
+        "text": "please.",
+        "start": 13.307,
+        "end": 13.767
+      },
+      {
+        "text": "How",
+        "start": 14.507,
+        "end": 14.957
+      },
+      {
+        "text": "much",
+        "start": 15.617,
+        "end": 15.917
+      },
+      {
+        "text": "is",
+        "start": 16.808,
+        "end": 17.168
+      },
+      {
+        "text": "that?",
+        "start": 17.855,
+        "end": 18.115
+      }
+    ],
+    "end": 18.7010625
+  }
+]

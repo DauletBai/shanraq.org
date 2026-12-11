@@ -95,7 +95,7 @@ func TestRustFooterLinkPreservesLanguage(t *testing.T) {
 			if !strings.Contains(body.String(), kazakhCourse) {
 				t.Fatalf("footer missing Kazakh course link %s", kazakhCourse)
 			}
-			if !strings.Contains(body.String(), `/static/brand/kazakh-language.svg`) {
+			if !strings.Contains(body.String(), "/static/brand/flags/kz.svg") || !strings.Contains(body.String(), "/static/brand/flags/gb.svg") || !strings.Contains(body.String(), `href="/course/english-language?lang=`+lang+`"`) {
 				t.Fatal("footer missing Kazakh course mark")
 			}
 			if !strings.Contains(body.String(), shortNames[lang]) {

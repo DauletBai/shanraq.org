@@ -1,0 +1,150 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "Excuse",
+        "start": 0.0,
+        "end": 0.53
+      },
+      {
+        "text": "me,",
+        "start": 0.53,
+        "end": 0.94
+      },
+      {
+        "text": "where's",
+        "start": 1.14,
+        "end": 1.41
+      },
+      {
+        "text": "the",
+        "start": 1.41,
+        "end": 1.5
+      },
+      {
+        "text": "library?",
+        "start": 1.5,
+        "end": 2.15
+      }
+    ],
+    "end": 2.1510625
+  },
+  {
+    "role": "B",
+    "start": 2.6510625,
+    "words": [
+      {
+        "text": "Go",
+        "start": 2.651,
+        "end": 3.031
+      },
+      {
+        "text": "straight",
+        "start": 3.745,
+        "end": 4.155
+      },
+      {
+        "text": "on.",
+        "start": 4.951,
+        "end": 5.321
+      },
+      {
+        "text": "Turn",
+        "start": 6.014,
+        "end": 6.524
+      },
+      {
+        "text": "left",
+        "start": 7.214,
+        "end": 7.524
+      },
+      {
+        "text": "at",
+        "start": 8.356,
+        "end": 8.736
+      },
+      {
+        "text": "the",
+        "start": 9.387,
+        "end": 9.717
+      },
+      {
+        "text": "clock.",
+        "start": 10.369,
+        "end": 10.659
+      }
+    ],
+    "end": 11.289
+  },
+  {
+    "role": "A",
+    "start": 11.789,
+    "words": [
+      {
+        "text": "Left",
+        "start": 11.789,
+        "end": 12.099
+      },
+      {
+        "text": "at",
+        "start": 12.099,
+        "end": 12.229
+      },
+      {
+        "text": "the",
+        "start": 12.229,
+        "end": 12.329
+      },
+      {
+        "text": "clock?",
+        "start": 12.329,
+        "end": 12.869
+      }
+    ],
+    "end": 12.8713125
+  },
+  {
+    "role": "B",
+    "start": 13.3713125,
+    "words": [
+      {
+        "text": "That's",
+        "start": 13.371,
+        "end": 13.721
+      },
+      {
+        "text": "right.",
+        "start": 14.546,
+        "end": 14.826
+      },
+      {
+        "text": "It's",
+        "start": 15.624,
+        "end": 16.014
+      },
+      {
+        "text": "next",
+        "start": 16.703,
+        "end": 17.103
+      },
+      {
+        "text": "to",
+        "start": 17.909,
+        "end": 18.259
+      },
+      {
+        "text": "the",
+        "start": 18.933,
+        "end": 19.263
+      },
+      {
+        "text": "park.",
+        "start": 19.916,
+        "end": 20.196
+      }
+    ],
+    "end": 20.8034375
+  }
+]

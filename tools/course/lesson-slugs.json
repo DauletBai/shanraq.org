@@ -1,4 +1,64 @@
 {
+  "english-language/01-hello-en": [
+    "english-language-01-hello",
+    "en"
+  ],
+  "english-language/01-hello-kz": [
+    "english-language-01-hello",
+    "kz"
+  ],
+  "english-language/01-hello": [
+    "english-language-01-hello",
+    "ru"
+  ],
+  "english-language/02-again-en": [
+    "english-language-02-again",
+    "en"
+  ],
+  "english-language/02-again-kz": [
+    "english-language-02-again",
+    "kz"
+  ],
+  "english-language/02-again": [
+    "english-language-02-again",
+    "ru"
+  ],
+  "english-language/03-cafe-en": [
+    "english-language-03-cafe",
+    "en"
+  ],
+  "english-language/03-cafe-kz": [
+    "english-language-03-cafe",
+    "kz"
+  ],
+  "english-language/03-cafe": [
+    "english-language-03-cafe",
+    "ru"
+  ],
+  "english-language/04-route-en": [
+    "english-language-04-route",
+    "en"
+  ],
+  "english-language/04-route-kz": [
+    "english-language-04-route",
+    "kz"
+  ],
+  "english-language/04-route": [
+    "english-language-04-route",
+    "ru"
+  ],
+  "english-language/05-meeting-en": [
+    "english-language-05-meeting",
+    "en"
+  ],
+  "english-language/05-meeting-kz": [
+    "english-language-05-meeting",
+    "kz"
+  ],
+  "english-language/05-meeting": [
+    "english-language-05-meeting",
+    "ru"
+  ],
   "ai-engineer/36-baseline": [
     "ai-engineer-36-baseline",
     "ru"

@@ -1,0 +1,130 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "Please",
+        "start": 0.0,
+        "end": 0.29
+      },
+      {
+        "text": "open",
+        "start": 0.29,
+        "end": 0.58
+      },
+      {
+        "text": "your",
+        "start": 0.58,
+        "end": 0.78
+      },
+      {
+        "text": "book",
+        "start": 0.78,
+        "end": 0.99
+      },
+      {
+        "text": "on",
+        "start": 0.99,
+        "end": 1.18
+      },
+      {
+        "text": "page",
+        "start": 1.18,
+        "end": 1.48
+      },
+      {
+        "text": "thirteen.",
+        "start": 1.48,
+        "end": 2.18
+      }
+    ],
+    "end": 2.1826875
+  },
+  {
+    "role": "B",
+    "start": 2.6826875,
+    "words": [
+      {
+        "text": "Sorry,",
+        "start": 2.683,
+        "end": 3.143
+      },
+      {
+        "text": "could",
+        "start": 3.393,
+        "end": 3.613
+      },
+      {
+        "text": "you",
+        "start": 3.613,
+        "end": 3.733
+      },
+      {
+        "text": "say",
+        "start": 3.733,
+        "end": 4.103
+      },
+      {
+        "text": "that",
+        "start": 4.103,
+        "end": 4.263
+      },
+      {
+        "text": "again?",
+        "start": 4.393,
+        "end": 4.913
+      }
+    ],
+    "end": 5.481375
+  },
+  {
+    "role": "A",
+    "start": 5.981375,
+    "words": [
+      {
+        "text": "Page",
+        "start": 5.981,
+        "end": 6.271
+      },
+      {
+        "text": "thirteen.",
+        "start": 6.271,
+        "end": 6.941
+      },
+      {
+        "text": "One,",
+        "start": 7.145,
+        "end": 7.565
+      },
+      {
+        "text": "three.",
+        "start": 7.855,
+        "end": 8.335
+      }
+    ],
+    "end": 8.3315625
+  },
+  {
+    "role": "B",
+    "start": 8.8315625,
+    "words": [
+      {
+        "text": "Thirteen.",
+        "start": 8.832,
+        "end": 9.652
+      },
+      {
+        "text": "Thank",
+        "start": 10.342,
+        "end": 10.872
+      },
+      {
+        "text": "you!",
+        "start": 11.565,
+        "end": 11.905
+      }
+    ],
+    "end": 12.3791875
+  }
+]

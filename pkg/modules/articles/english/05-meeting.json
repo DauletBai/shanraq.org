@@ -1,0 +1,160 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "Shall",
+        "start": 0.0,
+        "end": 0.28
+      },
+      {
+        "text": "we",
+        "start": 0.28,
+        "end": 0.4
+      },
+      {
+        "text": "meet",
+        "start": 0.4,
+        "end": 0.64
+      },
+      {
+        "text": "at",
+        "start": 0.64,
+        "end": 0.77
+      },
+      {
+        "text": "the",
+        "start": 0.77,
+        "end": 0.87
+      },
+      {
+        "text": "library?",
+        "start": 0.87,
+        "end": 1.51
+      }
+    ],
+    "end": 1.5079375
+  },
+  {
+    "role": "B",
+    "start": 2.0079375,
+    "words": [
+      {
+        "text": "Yes.",
+        "start": 2.008,
+        "end": 2.298
+      },
+      {
+        "text": "What",
+        "start": 3.134,
+        "end": 3.334
+      },
+      {
+        "text": "time?",
+        "start": 3.334,
+        "end": 3.844
+      }
+    ],
+    "end": 4.31675
+  },
+  {
+    "role": "A",
+    "start": 4.81675,
+    "words": [
+      {
+        "text": "Half",
+        "start": 4.817,
+        "end": 5.107
+      },
+      {
+        "text": "past",
+        "start": 5.107,
+        "end": 5.527
+      },
+      {
+        "text": "three,",
+        "start": 5.527,
+        "end": 6.097
+      },
+      {
+        "text": "by",
+        "start": 6.247,
+        "end": 6.417
+      },
+      {
+        "text": "the",
+        "start": 6.417,
+        "end": 6.527
+      },
+      {
+        "text": "door.",
+        "start": 6.527,
+        "end": 6.997
+      }
+    ],
+    "end": 6.993
+  },
+  {
+    "role": "B",
+    "start": 7.493,
+    "words": [
+      {
+        "text": "So,",
+        "start": 7.493,
+        "end": 7.883
+      },
+      {
+        "text": "the",
+        "start": 8.083,
+        "end": 8.183
+      },
+      {
+        "text": "library",
+        "start": 8.183,
+        "end": 8.863
+      },
+      {
+        "text": "door",
+        "start": 8.863,
+        "end": 9.183
+      },
+      {
+        "text": "at",
+        "start": 9.183,
+        "end": 9.243
+      },
+      {
+        "text": "half",
+        "start": 9.383,
+        "end": 9.603
+      },
+      {
+        "text": "past",
+        "start": 9.793,
+        "end": 10.163
+      },
+      {
+        "text": "three.",
+        "start": 10.163,
+        "end": 10.493
+      },
+      {
+        "text": "See",
+        "start": 11.196,
+        "end": 11.616
+      },
+      {
+        "text": "you",
+        "start": 12.274,
+        "end": 12.614
+      },
+      {
+        "text": "there!",
+        "start": 13.289,
+        "end": 13.489
+      }
+    ],
+    "end": 14.0394375
+  }
+]

@@ -14,6 +14,7 @@ import (
 	"go.uber.org/zap"
 
 	"shanraq.org/pkg/modules/articles/aisource"
+	"shanraq.org/pkg/modules/articles/english"
 	"shanraq.org/pkg/modules/auth"
 	"shanraq.org/pkg/site"
 	"shanraq.org/web"
@@ -74,6 +75,10 @@ func (m *Module) handleCourse(w http.ResponseWriter, r *http.Request) {
 		}
 		m.rt.Logger.Error("series by slug", zap.String("slug", slug), zap.Error(err))
 		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+	if slug == "english-language" && r.URL.Query().Has("scene") {
+		m.englishAudio(w, r, s, lang)
 		return
 	}
 	if number := r.URL.Query().Get("audio"); slug == "ai-engineer" && number != "" {
@@ -384,4 +389,35 @@ func (m *Module) allowLesson(w http.ResponseWriter, r *http.Request, places []*S
 	w.Header().Set("Cache-Control", "private, no-store")
 	uid, ok := m.authorID(r)
 	return ok && m.auth.IsEmailVerified(r.Context(), uid)
+}
+
+func (m *Module) englishAudio(w http.ResponseWriter, r *http.Request, s *Series, lang string) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	scene := r.URL.Query().Get("scene")
+	track := r.URL.Query().Get("track")
+	if track != "audio" && track != "words" {
+		http.NotFound(w, r)
+		return
+	}
+	for _, item := range s.Items {
+		if !item.Published || item.Slug != scene {
+			continue
+		}
+		places, err := m.series.ForArticle(r.Context(), item.ArticleID, lang)
+		if err != nil {
+			http.Error(w, "service unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		if !m.allowLesson(w, r, places) {
+			http.Redirect(w, r, "/read/"+item.Slug+"?lang="+lang, http.StatusFound)
+			return
+		}
+		ext := ".mp3"
+		if track == "words" {
+			ext = ".json"
+		}
+		english.Serve(w, r, strings.TrimPrefix(item.Slug, "english-language-")+ext)
+		return
+	}
+	http.NotFound(w, r)
 }

@@ -1,0 +1,160 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "Hello,",
+        "start": 0.0,
+        "end": 0.53
+      },
+      {
+        "text": "I'm",
+        "start": 0.73,
+        "end": 0.91
+      },
+      {
+        "text": "Sam.",
+        "start": 0.91,
+        "end": 1.48
+      },
+      {
+        "text": "What's",
+        "start": 1.682,
+        "end": 1.972
+      },
+      {
+        "text": "your",
+        "start": 1.972,
+        "end": 2.122
+      },
+      {
+        "text": "name?",
+        "start": 2.122,
+        "end": 2.662
+      }
+    ],
+    "end": 2.6599375
+  },
+  {
+    "role": "B",
+    "start": 3.1599375,
+    "words": [
+      {
+        "text": "I'm",
+        "start": 3.16,
+        "end": 3.61
+      },
+      {
+        "text": "Alex.",
+        "start": 4.287,
+        "end": 4.556
+      },
+      {
+        "text": "Nice",
+        "start": 5.557,
+        "end": 5.987
+      },
+      {
+        "text": "to",
+        "start": 6.763,
+        "end": 7.113
+      },
+      {
+        "text": "meet",
+        "start": 7.787,
+        "end": 7.977
+      },
+      {
+        "text": "you.",
+        "start": 8.866,
+        "end": 9.206
+      }
+    ],
+    "end": 9.680125
+  },
+  {
+    "role": "A",
+    "start": 10.180125,
+    "words": [
+      {
+        "text": "Nice",
+        "start": 10.18,
+        "end": 10.52
+      },
+      {
+        "text": "to",
+        "start": 10.52,
+        "end": 10.65
+      },
+      {
+        "text": "meet",
+        "start": 10.65,
+        "end": 10.9
+      },
+      {
+        "text": "you",
+        "start": 10.9,
+        "end": 11.0
+      },
+      {
+        "text": "too.",
+        "start": 11.0,
+        "end": 11.48
+      },
+      {
+        "text": "Are",
+        "start": 11.683,
+        "end": 11.813
+      },
+      {
+        "text": "you",
+        "start": 11.813,
+        "end": 12.233
+      },
+      {
+        "text": "new",
+        "start": 12.431,
+        "end": 12.711
+      },
+      {
+        "text": "here?",
+        "start": 12.711,
+        "end": 13.091
+      }
+    ],
+    "end": 13.0954375
+  },
+  {
+    "role": "B",
+    "start": 13.5954375,
+    "words": [
+      {
+        "text": "Yes,",
+        "start": 13.595,
+        "end": 13.885
+      },
+      {
+        "text": "it's",
+        "start": 14.434,
+        "end": 14.824
+      },
+      {
+        "text": "my",
+        "start": 15.513,
+        "end": 15.913
+      },
+      {
+        "text": "first",
+        "start": 16.617,
+        "end": 17.217
+      },
+      {
+        "text": "day.",
+        "start": 17.862,
+        "end": 18.232
+      }
+    ],
+    "end": 18.739
+  }
+]

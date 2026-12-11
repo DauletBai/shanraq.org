@@ -41,7 +41,8 @@ const (
 	// CodeKazakh accepts language production and reflection as prose. Its
 	// reviewer checks communicative meaning and forms without pretending that a
 	// written answer proves pronunciation or listening.
-	CodeKazakh = "kazakh"
+	CodeKazakh  = "kazakh"
+	CodeEnglish = "english"
 	// CodeMath accepts a learner's reasoning in ordinary mathematical prose.
 	// A mathematics course cannot pretend that every proof is a program merely
 	// to reuse the exercise checker.
@@ -219,8 +220,8 @@ func checkSystem(lang, codeLang string) string {
 	if codeLang == CodeInformatics {
 		return informaticsCheckSystem(lang)
 	}
-	if codeLang == CodeKazakh {
-		return kazakhCheckSystem(lang)
+	if codeLang == CodeKazakh || codeLang == CodeEnglish {
+		return languageCheckSystem(lang, codeLang)
 	}
 	name := "Go"
 	switch codeLang {
@@ -264,12 +265,12 @@ Plain text in "note", no Markdown, no code fences.`
 	}
 }
 
-// kazakhCheckSystem reviews what the current lesson actually taught. A text
+// languageCheckSystem reviews what the current lesson actually taught. A text
 // box can verify meaning, structure, and a learner's account of what they
 // heard; it cannot honestly certify the sound of a voice it never received.
-func kazakhCheckSystem(lang string) string {
-	common := `You are the checking tutor for Shanraq's beginner Kazakh-language course.
-The course teaches communication through a familiar situation, a short Kazakh
+func languageCheckSystem(lang, subject string) string {
+	common := `You are the checking tutor for Shanraq's beginner %s-language course.
+The course teaches communication through a familiar situation, a short %s
 model, a visual support signal, recall, a learner-created phrase, dialogue,
 error repair, transfer, and spaced retrieval.
 
@@ -277,7 +278,7 @@ Read the exact EXERCISE and SOLUTION supplied by the application. Use TAUGHT SO
 FAR so that you never require vocabulary, grammar terminology, or a form the
 learner has not met. Check only the required parts.
 
-Judge communicative meaning first, then the Kazakh form. Accept a natural
+Judge communicative meaning first, then the %s form. Accept a natural
 equivalent phrase, a different safe fictional name or city, and minor spelling
 or punctuation that does not hide the intended meaning. Where the lesson asks
 for a particular contrast or ending, verify that the learner chose it for the
@@ -287,7 +288,7 @@ audio: the application supplied text only.
 
 Answer with JSON and nothing else: {"passed": true|false, "note": "..."}.
 
-Set "passed" to true only when every required part is present and the Kazakh
+Set "passed" to true only when every required part is present and the %s
 would be understood in the stated situation. If it passes, name one choice
 that shows the learner can build rather than copy a phrase. If it does not,
 identify only the first error that blocks meaning or the lesson's target
@@ -296,6 +297,11 @@ answer, a ready dialogue, or a translation the learner can copy.
 
 Write two to four calm, concrete sentences directly to the learner. Plain
 text only: no Markdown and no code fences.`
+	name := "Kazakh"
+	if subject == CodeEnglish {
+		name = "English"
+	}
+	common = fmt.Sprintf(common, name, name, name, name)
 	switch lang {
 	case LangKZ:
 		return common + "\n\nWrite \"note\" in Kazakh."
@@ -445,7 +451,7 @@ func formatSolution(src, codeLang string) (string, error) {
 	if codeLang == CodeRust {
 		return "", fmt.Errorf("Rust exercises use the lesson's self-check instructions")
 	}
-	if codeLang == CodePython || codeLang == CodeSQL || codeLang == CodeShell || codeLang == CodeMath || codeLang == CodeInformatics || codeLang == CodeKazakh {
+	if codeLang == CodePython || codeLang == CodeSQL || codeLang == CodeShell || codeLang == CodeMath || codeLang == CodeInformatics || codeLang == CodeKazakh || codeLang == CodeEnglish {
 		return tidyPython(src), nil
 	}
 	out, err := format.Source([]byte(src))
@@ -493,7 +499,7 @@ func highlightCode(code, codeLang string) template.HTML {
 	if codeLang == CodePython || codeLang == CodeSQL || codeLang == CodeRust || codeLang == CodeShell {
 		fence = codeLang
 	}
-	if codeLang == CodeMath || codeLang == CodeInformatics || codeLang == CodeKazakh {
+	if codeLang == CodeMath || codeLang == CodeInformatics || codeLang == CodeKazakh || codeLang == CodeEnglish {
 		// A proof is prose. Rendering it as a Go fence would turn every sentence
 		// into misleading syntax colours and a monospace wall.
 		return RenderMarkdown(code)

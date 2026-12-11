@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+  <rect width="600" height="260" rx="18" fill="#edf4ed"/>
+  <path d="M335 270V105H0" fill="none" stroke="#fff" stroke-width="54"/>
+  <path d="M335 230V105H115" fill="none" stroke="#195595" stroke-width="6" stroke-dasharray="10 6"/>
+  <path d="m123 95-16 10 16 10" fill="none" stroke="#195595" stroke-width="6"/>
+  <circle cx="335" cy="228" r="9" fill="#195595"/>
+  <circle cx="379" cy="62" r="26" fill="white" stroke="#243c56" stroke-width="4"/>
+  <path d="M379 43v19h14" fill="none" stroke="#243c56" stroke-width="4"/>
+  <path d="m40 57 42-27 42 27z M48 62h68v21H48z" fill="#b64f37"/>
+  <path d="M168 78V58" stroke="#735638" stroke-width="8"/>
+  <circle cx="168" cy="47" r="18" fill="#48865f"/>
+  <g font-family="sans-serif" font-size="20" fill="#20354c">
+    <text x="45" y="157">Library</text><text x="150" y="158">Park</text>
+    <text x="415" y="70">Clock</text><text x="357" y="238">Start</text>
+  </g>
+</svg>
