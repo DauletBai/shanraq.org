@@ -6,7 +6,7 @@ async function attachEnglishPractice(panel) {
   const hide = panel.querySelector('[data-hide]');
   const role = panel.querySelector('[data-role]');
   const next = panel.querySelector('[data-continue]');
-  const status = panel.querySelector('[role="status"]');
+  const status = panel.querySelector('.eng-status');
   const response = await fetch(panel.dataset.words);
   if (!response.ok) throw new Error('Word cues unavailable');
   const rows = await response.json();
@@ -197,7 +197,7 @@ async function attachEnglishPractice(panel) {
 
 document.querySelectorAll('[data-english-practice]').forEach(panel => {
   attachEnglishPractice(panel).catch(() => {
-    const status = panel.querySelector('[role="status"]');
+    const status = panel.querySelector('.eng-status');
     status.textContent = status.dataset.error;
   });
 });
