@@ -146,6 +146,32 @@
     "translation": {
       "ru": "Тогда давай возьмём рис.",
       "kz": "Онда күріш алайық."
+    },
+    "listening": {
+      "ru": {
+        "question": "Что в итоге решили взять?",
+        "choices": [
+          "Рис",
+          "Рыбу",
+          "Суп"
+        ]
+      },
+      "kz": {
+        "question": "Ақырында нені таңдады?",
+        "choices": [
+          "Күрішті",
+          "Балықты",
+          "Сорпаны"
+        ]
+      },
+      "en": {
+        "question": "What do they finally choose?",
+        "choices": [
+          "Rice",
+          "Fish",
+          "Soup"
+        ]
+      }
     }
   }
 ]

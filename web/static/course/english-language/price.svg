@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 200" font-family="sans-serif" font-weight="bold" fill="#163f39">
+  <rect width="660" height="200" rx="18" fill="#f3f6ec"/>
+  <defs>
+    <g id="pear">
+      <path d="M0-27Q-12-28-13-10C-14 0-27 6-27 21C-27 50 27 50 27 21C27 6 14 0 13-10Q11-28 0-27" fill="#bcce49" stroke="#4e692b" stroke-width="2"/>
+      <path d="M0-26Q0-37 8-41" stroke="#724626" stroke-width="4" fill="none"/>
+      <path d="M1-32Q-13-27-21-44Q-4-48 1-32" fill="#417153"/>
+    </g>
+  </defs>
+  <g text-anchor="middle" font-size="25">
+    <text x="121" y="39">1 kg</text>
+    <text x="375" y="39">½ kg</text>
+    <text x="561" y="39">½ kg</text>
+    <text x="121" y="180">£3.00</text>
+    <text x="375" y="180">£ ?</text>
+    <text x="561" y="180">£ ?</text>
+  </g>
+  <use href="#pear" x="82" y="96"/>
+  <use href="#pear" x="160" y="96"/>
+  <use href="#pear" x="375" y="96"/>
+  <use href="#pear" x="561" y="96"/>
+  <path d="M228 94H267M228 108H267M448 101H488M468 81V121" stroke="#163f39" stroke-width="5" stroke-linecap="round"/>
+</svg>

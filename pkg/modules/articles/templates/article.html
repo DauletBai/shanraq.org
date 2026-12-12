@@ -106,6 +106,7 @@
         {{ with .EnglishTheory }}<div class="prose">{{ . }}</div>{{ end }}
         <section class="eng-practice" data-english-practice data-language="{{ .Lang }}" data-words="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=words">
           <h2>{{ t .Lang "english.listen" }}</h2>
+          <p>{{ t .Lang "english.listenFirst" }}</p>
           <audio controls preload="none" aria-label="{{ t .Lang "english.listen" }}" src="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=audio"></audio>
           <div class="eng-options" hidden>
             <label>
@@ -115,7 +116,7 @@
                 <option value="us">{{ t .Lang "english.us" }}</option>
               </select>
             </label>
-            <label><input type="checkbox" data-hide> {{ t .Lang "english.hide" }}</label>
+            <label><input type="checkbox" data-hide checked> {{ t .Lang "english.hide" }}</label>
             <label><input type="checkbox" data-captions checked> {{ t .Lang "english.captions" }}</label>
             <label><input type="checkbox" data-role> {{ t .Lang "english.role" }}</label>
             <label>
@@ -129,9 +130,18 @@
               </select>
             </label>
           </div>
+          <div class="eng-meaning" data-meaning hidden>
+            <strong data-question></strong>
+            <div class="eng-controls" data-answers></div>
+            <p role="status" data-reply
+               data-ok="{{ t .Lang "english.gotIt" }}"
+               data-again="{{ t .Lang "english.againListen" }}"></p>
+            <button type="button" data-evidence>{{ t .Lang "english.evidence" }}</button>
+          </div>
           <ol class="eng-lines" aria-label="{{ t .Lang "english.dialogue" }}"></ol>
           <button class="btn btn--primary" data-continue hidden>{{ t .Lang "english.continue" }}</button>
           <p class="eng-status" role="status" data-turn="{{ t .Lang "english.turn" }}" data-error="{{ t .Lang "english.error" }}"></p>
+          <p>{{ t .Lang "english.speaking" }}</p>
           <details class="eng-lab" data-recall hidden>
             <summary>{{ t .Lang "english.recall" }}</summary>
             <p>{{ t .Lang "english.instruction" }}</p>
@@ -158,10 +168,40 @@
                 <button type="button" data-mine hidden>{{ t .Lang "english.mine" }}</button>
                 <button type="button" data-clear hidden>{{ t .Lang "english.clear" }}</button>
               </div>
+              <label><input type="checkbox" data-compare> {{ t .Lang "english.optional" }}</label>
               <p role="status" data-failure hidden>{{ t .Lang "english.unavailable" }}</p>
+              <div class="eng-result" data-result hidden
+                     data-checking="{{ t .Lang "english.checking" }}"
+                     data-quiet="{{ t .Lang "english.quiet" }}"
+                     data-no-model="{{ t .Lang "english.noModel" }}"
+                     data-close="{{ t .Lang "english.close" }}"
+                     data-practice="{{ t .Lang "english.practice" }}"
+                     data-retry-line="{{ t .Lang "english.retryLine" }}"
+                     data-uncertain="{{ t .Lang "english.uncertain" }}"
+                     data-brief="{{ t .Lang "english.brief" }}"
+                     data-long="{{ t .Lang "english.long" }}"
+                     data-short-word="{{ t .Lang "english.shortWord" }}"
+                     data-long-word="{{ t .Lang "english.longWord" }}"
+                     data-listen-word="{{ t .Lang "english.listenWord" }}"
+                     data-th="{{ t .Lang "english.th" }}"
+                     data-w="{{ t .Lang "english.w" }}"
+                     data-six="{{ t .Lang "english.six" }}"
+                     data-stress="{{ t .Lang "english.stress" }}">
+                <strong role="status" data-verdict></strong>
+                <p data-timing hidden></p>
+                <p>{{ t .Lang "english.limit" }}</p>
+                <details data-breakdown hidden>
+                  <summary>{{ t .Lang "english.showWords" }}</summary>
+                  <p>{{ t .Lang "english.prompt" }}</p>
+                  <div class="eng-controls" data-segments></div>
+                  <p role="status" data-advice></p>
+                  <button type="button" data-segment-play hidden>{{ t .Lang "english.mineWord" }}</button>
+                </details>
+              </div>
             </fieldset>
           </details>
         </section>
+        <script defer src="{{ asset "/static/js/english-speech.js" }}"></script>
         <script defer src="{{ asset "/static/js/english-practice.js" }}"></script>
         {{ end }}
         <div class="prose{{ range .SeriesPlaces }}{{ if eq .Series.Slug "ai-engineer" }} ai-code{{ end }}{{ end }}" data-read-progress="{{ .Slug }}">{{ .Body }}</div>
@@ -452,9 +492,13 @@
         {{/* The count names the lesson, so the course's front matter -- the
              announcement, the preface -- shows none: it is not lesson zero. */}}
         {{ if .Number }}<p class="course-box__count">{{ .Number }} / {{ .Total }}</p>{{ end }}
+        {{ if eq .Series.Slug "english-language" }}
+        <a href="/course/english-language?lang={{ $.Lang }}#english-levels">{{ t $.Lang "english.levels" }}</a>
+        {{ end }}
         <ol class="course-box__list">
           {{ range .Series.Items }}
           <li class="course-box__item{{ if .Intro }} course-box__item--intro{{ end }}{{ if eq .Slug $.Slug }} is-current{{ end }}">
+            {{ if $.CheckEnglish }}{{ template "english_band" .No }}{{ end }}
             {{ if .Published }}<a href="/read/{{ .Slug }}?lang={{ $.Lang }}">{{ .Title }}</a>
             {{ else }}<span class="course-box__soon">{{ .Title }}</span>{{ end }}
           </li>

@@ -9,11 +9,12 @@ COVER = "/static/covers/school/english-language/speaking.webp"
 SCENES = ("01-hello", "02-again", "03-cafe", "04-route", "05-meeting",
           "06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club",
           "11-plans", "12-bus", "13-tickets", "14-rain", "15-interview",
-          "16-bag", "17-desk", "18-last", "19-office", "20-found")
+          "16-bag", "17-desk", "18-last", "19-office", "20-found",
+          "21-list", "22-fruit", "23-price", "24-swap", "25-change")
 META = {
-    "ru": ("Английский язык: говорим с первого урока", "Курс для тех, кто начинает говорить по-английски. Вы научитесь знакомиться, просить о помощи и договариваться о встрече. Для начала достаточно уметь прочитать своё имя латиницей. Сначала разберите смысл фраз, затем прослушайте два голоса и ответьте за B своими словами. Выберите британский или американский акцент и соберите фразу на слух. По желанию запишите свой ответ для сравнения с образцом."),
-    "kz": ("Ағылшын тілі: алғашқы сабақтан бастап сөйлейміз", "Бұл курс ағылшынша енді сөйлей бастағандарға арналған. Сіз танысуды, көмек сұрауды және кездесу жайлы келісуді үйренесіз. Бастау үшін өз атыңызды латын әрпімен оқи алсаңыз жеткілікті. Алдымен тіркестердің мағынасын түсініп алыңыз. Содан соң екі дауысты тыңдап, B рөлінде өз сөзіңізбен жауап беріңіз. Британдық немесе америкалық айтылымды таңдап, естіген сөйлемді құраңыз. Қаласаңыз, өз дауысыңызды жазып, үлгімен салыстырыңыз."),
-    "en": ("English: speak from your first lesson", "This course helps beginners introduce themselves, ask for help and arrange a meeting. You can start if you can recognise your name in Latin letters. First explore what the phrases mean. Then listen to two voices and answer as speaker B in your own words. Choose a British or American voice and rebuild a line by ear. You can also record your answer to compare it with the model."),
+    "ru": ("Английский язык: говорим с первого урока", "Курс для тех, кто начинает говорить по-английски. Вы научитесь знакомиться, просить о помощи и договариваться о встрече. Для начала достаточно уметь прочитать своё имя латиницей. Сначала разберите смысл фраз, затем прослушайте два голоса и ответьте за B своими словами. Слушайте британскую и американскую речь. Главное — понять собеседника и суметь ответить. Менять свой акцент не обязательно."),
+    "kz": ("Ағылшын тілі: алғашқы сабақтан бастап сөйлейміз", "Бұл курс ағылшынша енді сөйлей бастағандарға арналған. Сіз танысуды, көмек сұрауды және кездесу жайлы келісуді үйренесіз. Бастау үшін өз атыңызды латын әрпімен оқи алсаңыз жеткілікті. Алдымен тіркестердің мағынасын түсініп алыңыз. Содан соң екі дауысты тыңдап, B рөлінде өз сөзіңізбен жауап беріңіз. Британдық және америкалық айтылымды тыңдаңыз. Ең маңыздысы — әңгімелесушіні түсініп, жауап бере алу. Акцентіңізді өзгерту міндетті емес."),
+    "en": ("English: speak from your first lesson", "This course helps beginners introduce themselves, ask for help and arrange a meeting. You can start if you can recognise your name in Latin letters. First explore what the phrases mean. Then listen to two voices and answer as speaker B in your own words. Listen to British and American speakers. Aim to understand and be understood. You can keep your own accent."),
 }
 
 

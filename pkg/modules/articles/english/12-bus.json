@@ -151,6 +151,32 @@
     "translation": {
       "ru": "На остановке у банка.",
       "kz": "Банктің жанындағы аялдамадан."
+    },
+    "listening": {
+      "ru": {
+        "question": "Где ждать нужный автобус?",
+        "choices": [
+          "У банка",
+          "У музея",
+          "У школы"
+        ]
+      },
+      "kz": {
+        "question": "Керекті автобусты қайда күту керек?",
+        "choices": [
+          "Банк жанында",
+          "Мұражай жанында",
+          "Мектеп жанында"
+        ]
+      },
+      "en": {
+        "question": "Where should you wait for the bus?",
+        "choices": [
+          "By the bank",
+          "By the museum",
+          "By the school"
+        ]
+      }
     }
   }
 ]

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 230">
+  <defs>
+    <g id="apple">
+      <circle r="42" fill="#fff" stroke="#b7cbbb" stroke-width="2"/>
+      <path d="M0-18Q-35-30-26 4T0 26Q19 36 26 4T0-18" fill="#bd3732"/>
+      <path d="M0-16Q-1-24 4-33" stroke="#593a22" stroke-width="4" fill="none"/>
+      <path d="M0-22Q-16-18-20-33Q-3-36 0-22" fill="#347151"/>
+      <path d="M-15-10Q-22-5-18 6" fill="none" stroke="#f9a79d" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="water">
+      <path d="M-14-59H14V-42L29-18V62Q29 70 21 70H-21Q-29 70-29 62V-18L-14-42Z" fill="#fff" stroke="#285474" stroke-width="3"/>
+      <path d="M-25-9Q-12-14 0-9T25-9V62Q25 66 19 66H-19Q-25 66-25 62Z" fill="#62c4df"/>
+      <rect x="-17" y="-70" width="34" height="14" rx="3" fill="#285474"/>
+      <path d="M-14 6V46" stroke="#d0f5ff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="624" height="230" rx="18" fill="#f3f6ec"/>
+  <use href="#apple" x="65" y="62"/>
+  <use href="#apple" x="180" y="62"/>
+  <use href="#apple" x="295" y="62"/>
+  <use href="#apple" x="65" y="168"/>
+  <use href="#apple" x="180" y="168"/>
+  <use href="#apple" x="295" y="168"/>
+  <path d="M371 22V208" stroke="#aec2b0" stroke-dasharray="6 6" stroke-width="2"/>
+  <use href="#water" x="448" y="115"/>
+  <use href="#water" x="548" y="115"/>
+</svg>

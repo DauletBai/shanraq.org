@@ -11,11 +11,13 @@ async function attachEnglishPractice(panel) {
   if (!response.ok) throw new Error('Word cues unavailable');
   const rows = await response.json();
   const lines = [];
+  let evidence = -1;
   let waiting = -1;
   let frame = 0;
   let highlighted = null;
 
   function stopWaiting() {
+    evidence = -1;
     waiting = -1;
     next.hidden = true;
     status.textContent = '';
@@ -64,12 +66,16 @@ async function attachEnglishPractice(panel) {
 
   function sync() {
     const t = audio.currentTime;
+    if (evidence >= 0 && t >= rows[evidence].end) {
+      evidence = -1;
+      audio.pause();
+    }
     let active = null;
     rows.forEach((row, i) => {
       const current = t >= row.start && t < row.end;
       lines[i].item.classList.toggle('is-current', current);
       if (!current) return;
-      if (role.checked && row.role === 'B' && !audio.paused) {
+      if (evidence < 0 && role.checked && row.role === 'B' && !audio.paused) {
         audio.pause();
         waiting = i;
         next.hidden = false;
@@ -123,6 +129,13 @@ async function attachEnglishPractice(panel) {
   });
   hide.addEventListener('change', () => {
     captions.disabled = hide.checked;
+  });
+  hide.dispatchEvent(new Event('change'));
+  attachListening(panel, rows, index => {
+    stopWaiting();
+    evidence = index;
+    audio.currentTime = rows[index].start;
+    play();
   });
   options.hidden = false;
   const updateClip = attachRecall(panel, rows, audio, stopWaiting);
@@ -223,6 +236,37 @@ window.addEventListener('pageshow', () => {
   });
 });
 
+// Question metadata comes from the initial transcript. The cue times always
+// come from the current accent, including after the learner switches voices.
+function attachListening(panel, rows, playLine) {
+  const box = panel.querySelector('[data-meaning]');
+  const index = rows.findIndex(row => row.listening);
+  const task = rows[index]?.listening?.[panel.dataset.language];
+  if (!task) return;
+  const reply = box.querySelector('[data-reply]');
+  const answers = box.querySelector('[data-answers]');
+  box.querySelector('[data-question]').textContent = task.question;
+  const choices = [...task.choices];
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  for (const choice of choices) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = choice;
+    button.addEventListener('click', () => {
+      for (const option of answers.children) option.setAttribute('aria-pressed', String(option === button));
+      const correct = choice === task.choices[0];
+      reply.textContent = correct ? reply.dataset.ok : reply.dataset.again;
+      if (!correct) playLine(index);
+    });
+    answers.append(button);
+  }
+  box.querySelector('[data-evidence]').addEventListener('click', () => playLine(index));
+  box.hidden = false;
+}
+
 function attachRecall(panel, rows, audio, stopWaiting) {
   const lab = panel.querySelector('[data-recall]');
   const tiles = lab.querySelector('[data-tiles]');
@@ -235,8 +279,8 @@ function attachRecall(panel, rows, audio, stopWaiting) {
   const clip = new Audio();
   clip.preload = 'none';
   clip.src = audio.src;
-  const voice = attachVoice(lab, clip);
   let index = 0;
+  const voice = attachVoice(lab, clip, () => rows[index]);
   let position = 0;
   let assisted = false;
   let frame = 0;
@@ -340,6 +384,8 @@ function attachRecall(panel, rows, audio, stopWaiting) {
     stopWaiting();
     panel.querySelector('.eng-lines').hidden = lab.open;
     audio.hidden = lab.open;
+    const meaning = panel.querySelector('[data-meaning]');
+    if (meaning.querySelector('[data-answers] button')) meaning.hidden = lab.open;
     for (const box of panel.querySelectorAll('.eng-options input')) {
       box.closest('label').hidden = lab.open;
     }
@@ -359,12 +405,13 @@ function attachRecall(panel, rows, audio, stopWaiting) {
   lab.hidden = false;
   return () => {
     stopClip();
+    voice?.clear();
     clip.src = audio.src;
   };
 }
 
 // The recording is held only in memory for comparison with the current line.
-function attachVoice(lab, clip) {
+function attachVoice(lab, clip, getRow) {
   if (!window.MediaRecorder || !window.AudioContext || !navigator.mediaDevices?.getUserMedia) return;
   const field = lab.querySelector('[data-voice]');
   const record = field.querySelector('[data-record]');
@@ -379,6 +426,133 @@ function attachVoice(lab, clip) {
   let buffer;
   let source;
   let generation = 0;
+
+  const compare = field.querySelector('[data-compare]');
+  const result = field.querySelector('[data-result]');
+  compare.addEventListener('change', () => {
+    resetResult();
+    if (buffer && compare.checked) analyse(generation);
+  });
+  const labels = result.dataset;
+  const verdict = result.querySelector('[data-verdict]');
+  const timing = result.querySelector('[data-timing]');
+  const breakdown = result.querySelector('[data-breakdown]');
+  const segments = result.querySelector('[data-segments]');
+  const advice = result.querySelector('[data-advice]');
+  const segmentPlay = result.querySelector('[data-segment-play]');
+  let model;
+  let modelURL;
+
+  function resetResult() {
+    result.hidden = true;
+    breakdown.open = false;
+    breakdown.hidden = true;
+    timing.hidden = true;
+    segments.replaceChildren();
+    segmentPlay.hidden = true;
+    segmentPlay.onclick = null;
+    advice.textContent = '';
+    verdict.textContent = '';
+    delete verdict.dataset.tone;
+  }
+
+  function playPart(sound, start, end, speed = 1) {
+    clip.pause();
+    stopPlayback();
+    context.resume();
+    source = context.createBufferSource();
+    source.buffer = sound;
+    source.playbackRate.value = speed;
+    source.connect(context.destination);
+    source.start(0, start, end - start);
+  }
+
+  function tip(text, part) {
+    const key = text.toLowerCase().replace(/[^a-z]/g, '');
+    if (/^(three|think|thank|thanks|thirty|thirteen|thursday)$/.test(key)) return labels.th;
+    if (/^w(e|hat|ater|here|hen|hich|ould|ith|ant|as|ere|ill)/.test(key)) return labels.w;
+    if (key === 'six') return labels.six;
+    if (/^(instead|enough|hello|again)$/.test(key)) return labels.stress;
+    return part.ratio < 0.6 ? labels.shortWord : part.ratio > 1.6 ? labels.longWord : labels.listenWord;
+  }
+
+  function showResult(row, comparison) {
+    if (!comparison) {
+      verdict.textContent = labels.quiet;
+      return;
+    }
+    const { words, speed, distance } = comparison;
+    const durationWarning = speed < 0.52 || speed > 2.2;
+    const tone = englishSpeech.tone(distance, durationWarning);
+    verdict.dataset.tone = tone;
+    verdict.textContent = labels[tone];
+    if (durationWarning) {
+      timing.hidden = false;
+      timing.textContent = speed < 1 ? labels.brief : labels.long;
+      return;
+    }
+    breakdown.hidden = false;
+    let focus = -1;
+    function select(i) {
+      const word = row.words[i];
+      const part = words[i];
+      for (const [index, button] of Array.from(segments.children).entries()) {
+        button.setAttribute('aria-pressed', String(index === i));
+      }
+      const level = segments.children[i].dataset.tone;
+      advice.textContent = word.text + ' · ' + labels[level] + (part ? ' · ' + tip(word.text, part) : '');
+      segmentPlay.hidden = !part;
+      segmentPlay.onclick = part ? () => playPart(buffer, part.start, part.end) : null;
+    }
+    row.words.forEach((word, i) => {
+      const part = words[i];
+      const button = document.createElement('button');
+      button.type = 'button';
+      const level = part ? englishSpeech.tone(part.distance, false, true) : 'uncertain';
+      const mark = { close: '✓', practice: '≈', retryLine: '↻', uncertain: '·' }[level];
+      button.dataset.tone = level;
+      button.textContent = mark + ' ' + word.text;
+      button.setAttribute('aria-label', word.text + ' · ' + labels[level]);
+      button.addEventListener('click', () => {
+        select(i);
+        playPart(model, Math.max(row.start, word.start - 0.025), Math.min(row.end, word.end + 0.025), clip.playbackRate);
+      });
+      segments.append(button);
+      if (part && (focus < 0 || part.distance > words[focus].distance)) focus = i;
+    });
+    select(Math.max(focus, 0));
+  }
+
+  async function analyse(current) {
+    const row = getRow();
+    const url = clip.src;
+    result.hidden = false;
+    verdict.textContent = labels.checking;
+    try {
+      // Decode at a fixed rate independently of the device or playback speed.
+      const offline = new OfflineAudioContext(1, 1, 16000);
+      const resample = new OfflineAudioContext(1, Math.ceil(buffer.duration * 16000), 16000);
+      const input = resample.createBufferSource();
+      input.buffer = buffer;
+      input.connect(resample.destination);
+      input.start();
+      const recording = await resample.startRendering();
+      if (current !== generation) return;
+      if (modelURL !== url) {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Reference unavailable');
+        const decoded = await offline.decodeAudioData(await response.arrayBuffer());
+        if (current !== generation) return;
+        model = decoded;
+        modelURL = url;
+      }
+      const reference = model.getChannelData(0).subarray(Math.round(row.start * 16000), Math.round(row.end * 16000));
+      if (!compare.checked) return;
+      showResult(row, englishSpeech.compare(reference, recording.getChannelData(0), row));
+    } catch {
+      if (current === generation) verdict.textContent = labels.noModel;
+    }
+  }
 
   function stopPlayback() {
     source?.stop();
@@ -398,6 +572,7 @@ function attachVoice(lab, clip) {
 
   function clear() {
     generation++;
+    resetResult();
     finish();
     stopPlayback();
     buffer = null;
@@ -438,6 +613,7 @@ function attachVoice(lab, clip) {
           buffer = decoded;
           mine.hidden = false;
           remove.hidden = false;
+          if (compare.checked) await analyse(current);
         } catch {
           if (current === generation) failure.hidden = false;
         }
@@ -455,15 +631,7 @@ function attachVoice(lab, clip) {
   });
   stop.addEventListener('click', finish);
   remove.addEventListener('click', clear);
-  mine.addEventListener('click', () => {
-    clip.pause();
-    stopPlayback();
-    context.resume();
-    source = context.createBufferSource();
-    source.buffer = buffer;
-    source.connect(context.destination);
-    source.start();
-  });
+  mine.addEventListener('click', () => playPart(buffer, 0, buffer.duration));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       clip.pause();
@@ -475,3 +643,54 @@ function attachVoice(lab, clip) {
   field.hidden = false;
   return { clear, stopPlayback };
 }
+
+// The two skills are self-reported, never inferred from quiz or audio scores.
+function attachLevels(panel) {
+  const key = 'english-self-assessment-v1';
+  const answers = Array.from(panel.querySelectorAll('input[type="radio"]'));
+  const outputs = Array.from(panel.querySelectorAll('[data-skill]'));
+  const unset = outputs[0].textContent;
+  const warning = panel.querySelector('[data-transient]');
+
+  function render() {
+    const selected = {};
+    for (const output of outputs) {
+      const skill = output.dataset.skill;
+      const answer = answers.find(input => input.name === skill && input.checked);
+      output.textContent = answer ? answer.closest('label').querySelector('b').textContent : unset;
+      if (answer) selected[skill] = answer.value;
+    }
+    return selected;
+  }
+
+  function save() {
+    const selected = render();
+    try {
+      if (Object.keys(selected).length) localStorage.setItem(key, JSON.stringify(selected));
+      else localStorage.removeItem(key);
+      warning.hidden = true;
+    } catch {
+      warning.hidden = false;
+    }
+  }
+
+  function restore() {
+    try {
+      const selected = JSON.parse(localStorage.getItem(key)) || {};
+      for (const input of answers) input.checked = input.value === selected[input.name];
+    } catch {
+      warning.hidden = false;
+    }
+    render();
+  }
+
+  panel.addEventListener('change', save);
+  panel.querySelector('[data-reset]').addEventListener('click', () => {
+    for (const input of answers) input.checked = false;
+    save();
+  });
+  window.addEventListener('pageshow', restore);
+  restore();
+}
+
+document.querySelectorAll('[data-levels]').forEach(attachLevels);

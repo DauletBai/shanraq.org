@@ -36,6 +36,89 @@
        it ends decides whether to walk it; one shown a single step at a time
        has nothing to decide about. */}}
   {{ if eq .Series.Slug "english-language" }}
+  <section class="eng-levels" data-levels aria-labelledby="english-levels">
+    <h2 id="english-levels">{{ t .Lang "english.levels" }}</h2>
+    <p>{{ t .Lang "english.path" }} · <strong>A1 → A2</strong></p>
+    <div class="eng-scale" aria-hidden="true">
+      <span class="eng-active">A1</span><span class="eng-active">A2</span>
+      <span>B1</span><span>B2</span><span>C1</span><span>C2</span>
+    </div>
+    <p aria-live="polite">
+      {{ t .Lang "english.listenSkill" }} · <strong data-skill="listening">{{ t .Lang "english.unset" }}</strong>
+      <br>{{ t .Lang "english.talkSkill" }} · <strong data-skill="conversation">{{ t .Lang "english.unset" }}</strong>
+    </p>
+    <details>
+      <summary>{{ t .Lang "english.self" }}</summary>
+      <p>{{ t .Lang "english.help" }}</p>
+      <div class="eng-skills">
+        <fieldset>
+          <legend>{{ t .Lang "english.listenSkill" }}</legend>
+          <label>
+            <input type="radio" name="listening" value="start">
+            <span><b>{{ t .Lang "english.first" }}</b> · {{ t .Lang "english.begin" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="listening" value="A1">
+            <span><b>A1</b> · {{ t .Lang "english.hearA1" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="listening" value="A2">
+            <span><b>A2</b> · {{ t .Lang "english.hearA2" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="listening" value="B1">
+            <span><b>B1</b> · {{ t .Lang "english.hearB1" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="listening" value="B2">
+            <span><b>B2</b> · {{ t .Lang "english.hearB2" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="listening" value="C1">
+            <span><b>C1</b> · {{ t .Lang "english.hearC1" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="listening" value="C2">
+            <span><b>C2</b> · {{ t .Lang "english.hearC2" }}</span>
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>{{ t .Lang "english.talkSkill" }}</legend>
+          <label>
+            <input type="radio" name="conversation" value="start">
+            <span><b>{{ t .Lang "english.first" }}</b> · {{ t .Lang "english.startTalk" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="conversation" value="A1">
+            <span><b>A1</b> · {{ t .Lang "english.sayA1" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="conversation" value="A2">
+            <span><b>A2</b> · {{ t .Lang "english.sayA2" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="conversation" value="B1">
+            <span><b>B1</b> · {{ t .Lang "english.sayB1" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="conversation" value="B2">
+            <span><b>B2</b> · {{ t .Lang "english.sayB2" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="conversation" value="C1">
+            <span><b>C1</b> · {{ t .Lang "english.sayC1" }}</span>
+          </label>
+          <label>
+            <input type="radio" name="conversation" value="C2">
+            <span><b>C2</b> · {{ t .Lang "english.sayC2" }}</span>
+          </label>
+        </fieldset>
+      </div>
+      <button type="button" class="btn" data-reset>{{ t .Lang "english.reset" }}</button>
+      <p role="status" data-transient hidden>{{ t .Lang "english.temporary" }}</p>
+      <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid">{{ t .Lang "english.guide" }}</a>
+    </details>
+  </section>
   <script defer src="{{ asset "/static/js/english-practice.js" }}"></script>
   {{ end }}
   <ol class="lessons">
@@ -45,6 +128,7 @@
       <div class="lesson__body">
         <h2 class="lesson__h"><a href="/read/{{ $it.Slug }}?lang={{ $.Lang }}">{{ $it.Title }}</a>
           {{ if eq $.Series.Slug "english-language" }}
+          {{ template "english_band" $it.No }}
           <span class="chk__badge" data-due="{{ $it.Slug }}" hidden>{{ t $.Lang "english.due" }}</span>
           {{ end }}
           {{ if $it.Passed }}<span class="chk__badge">{{ t $.Lang "chk.done_mark" }}</span>{{ end }}
@@ -58,4 +142,10 @@
   {{ end }}
 </main>
 {{ template "site_footer" . }}
+{{ end }}
+
+{{ define "english_band" }}
+  {{ if and (gt . 0) (le . 25) }}
+    <span class="eng-band">{{ if le . 10 }}A1{{ else }}A2{{ end }}</span>
+  {{ end }}
 {{ end }}

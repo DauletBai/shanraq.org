@@ -1,0 +1,187 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "What",
+        "start": 0.0,
+        "end": 0.19
+      },
+      {
+        "text": "do",
+        "start": 0.19,
+        "end": 0.41
+      },
+      {
+        "text": "we",
+        "start": 0.41,
+        "end": 0.54
+      },
+      {
+        "text": "need",
+        "start": 0.54,
+        "end": 0.77
+      },
+      {
+        "text": "for",
+        "start": 0.77,
+        "end": 0.91
+      },
+      {
+        "text": "the",
+        "start": 0.91,
+        "end": 1.01
+      },
+      {
+        "text": "picnic?",
+        "start": 1.01,
+        "end": 1.62
+      }
+    ],
+    "end": 1.6160625,
+    "translation": {
+      "ru": "Что нам нужно для пикника?",
+      "kz": "Пикникке бізге не керек?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.1160625,
+    "words": [
+      {
+        "text": "We",
+        "start": 2.116,
+        "end": 2.266
+      },
+      {
+        "text": "need",
+        "start": 3.13,
+        "end": 3.57
+      },
+      {
+        "text": "bread",
+        "start": 4.337,
+        "end": 4.837
+      },
+      {
+        "text": "and",
+        "start": 5.606,
+        "end": 6.126
+      },
+      {
+        "text": "cheese.",
+        "start": 6.877,
+        "end": 7.327
+      }
+    ],
+    "end": 7.8765625,
+    "translation": {
+      "ru": "Нам нужны хлеб и сыр.",
+      "kz": "Бізге нан мен ірімшік керек."
+    }
+  },
+  {
+    "role": "A",
+    "start": 8.3765625,
+    "words": [
+      {
+        "text": "Do",
+        "start": 8.377,
+        "end": 8.587
+      },
+      {
+        "text": "we",
+        "start": 8.587,
+        "end": 8.707
+      },
+      {
+        "text": "need",
+        "start": 8.707,
+        "end": 8.937
+      },
+      {
+        "text": "any",
+        "start": 8.937,
+        "end": 9.157
+      },
+      {
+        "text": "milk?",
+        "start": 9.157,
+        "end": 9.677
+      }
+    ],
+    "end": 9.679375,
+    "translation": {
+      "ru": "Нам нужно молоко?",
+      "kz": "Бізге сүт керек пе?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 10.179375,
+    "words": [
+      {
+        "text": "No,",
+        "start": 10.179,
+        "end": 10.539
+      },
+      {
+        "text": "we",
+        "start": 10.97,
+        "end": 11.12
+      },
+      {
+        "text": "have",
+        "start": 11.984,
+        "end": 12.474
+      },
+      {
+        "text": "some",
+        "start": 13.271,
+        "end": 13.781
+      },
+      {
+        "text": "at",
+        "start": 14.461,
+        "end": 14.841
+      },
+      {
+        "text": "home.",
+        "start": 15.492,
+        "end": 16.022
+      }
+    ],
+    "end": 16.498625,
+    "translation": {
+      "ru": "Нет, у нас дома есть немного.",
+      "kz": "Жоқ, үйде біраз сүт бар."
+    },
+    "listening": {
+      "ru": {
+        "question": "Что можно вычеркнуть из списка покупок?",
+        "choices": [
+          "Молоко",
+          "Хлеб",
+          "Сыр"
+        ]
+      },
+      "kz": {
+        "question": "Сатып алу тізімінен нені сызуға болады?",
+        "choices": [
+          "Сүтті",
+          "Нанды",
+          "Ірімшікті"
+        ]
+      },
+      "en": {
+        "question": "What can you cross off the shopping list?",
+        "choices": [
+          "Milk",
+          "Bread",
+          "Cheese"
+        ]
+      }
+    }
+  }
+]

@@ -1,4 +1,64 @@
 {
+  "english-language/21-list": [
+    "english-language-21-list",
+    "ru"
+  ],
+  "english-language/21-list-en": [
+    "english-language-21-list",
+    "en"
+  ],
+  "english-language/21-list-kz": [
+    "english-language-21-list",
+    "kz"
+  ],
+  "english-language/22-fruit": [
+    "english-language-22-fruit",
+    "ru"
+  ],
+  "english-language/22-fruit-en": [
+    "english-language-22-fruit",
+    "en"
+  ],
+  "english-language/22-fruit-kz": [
+    "english-language-22-fruit",
+    "kz"
+  ],
+  "english-language/23-price": [
+    "english-language-23-price",
+    "ru"
+  ],
+  "english-language/23-price-en": [
+    "english-language-23-price",
+    "en"
+  ],
+  "english-language/23-price-kz": [
+    "english-language-23-price",
+    "kz"
+  ],
+  "english-language/24-swap": [
+    "english-language-24-swap",
+    "ru"
+  ],
+  "english-language/24-swap-en": [
+    "english-language-24-swap",
+    "en"
+  ],
+  "english-language/24-swap-kz": [
+    "english-language-24-swap",
+    "kz"
+  ],
+  "english-language/25-change": [
+    "english-language-25-change",
+    "ru"
+  ],
+  "english-language/25-change-en": [
+    "english-language-25-change",
+    "en"
+  ],
+  "english-language/25-change-kz": [
+    "english-language-25-change",
+    "kz"
+  ],
   "english-language/16-bag": [
     "english-language-16-bag",
     "ru"

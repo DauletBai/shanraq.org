@@ -1,0 +1,187 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "How",
+        "start": 0.0,
+        "end": 0.2
+      },
+      {
+        "text": "many",
+        "start": 0.2,
+        "end": 0.52
+      },
+      {
+        "text": "apples",
+        "start": 0.52,
+        "end": 1.18
+      },
+      {
+        "text": "do",
+        "start": 1.378,
+        "end": 1.778
+      },
+      {
+        "text": "we",
+        "start": 2.022,
+        "end": 2.152
+      },
+      {
+        "text": "need?",
+        "start": 2.152,
+        "end": 2.602
+      }
+    ],
+    "end": 2.604375,
+    "translation": {
+      "ru": "Сколько яблок нам нужно?",
+      "kz": "Бізге қанша алма керек?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 3.104375,
+    "words": [
+      {
+        "text": "Six,",
+        "start": 3.104,
+        "end": 3.594
+      },
+      {
+        "text": "one",
+        "start": 3.834,
+        "end": 4.104
+      },
+      {
+        "text": "for",
+        "start": 4.104,
+        "end": 4.374
+      },
+      {
+        "text": "each",
+        "start": 4.374,
+        "end": 4.614
+      },
+      {
+        "text": "of",
+        "start": 4.614,
+        "end": 4.764
+      },
+      {
+        "text": "us.",
+        "start": 4.764,
+        "end": 5.034
+      }
+    ],
+    "end": 5.5990625,
+    "translation": {
+      "ru": "Шесть, по одному каждому из нас.",
+      "kz": "Алтау, әрқайсымызға біреуден."
+    },
+    "listening": {
+      "ru": {
+        "question": "На скольких человек рассчитаны яблоки?",
+        "choices": [
+          "6",
+          "2",
+          "1"
+        ]
+      },
+      "kz": {
+        "question": "Алма неше адамға есептелген?",
+        "choices": [
+          "6",
+          "2",
+          "1"
+        ]
+      },
+      "en": {
+        "question": "How many people are the apples for?",
+        "choices": [
+          "6",
+          "2",
+          "1"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 6.0990625,
+    "words": [
+      {
+        "text": "How",
+        "start": 6.099,
+        "end": 6.309
+      },
+      {
+        "text": "much",
+        "start": 6.309,
+        "end": 6.549
+      },
+      {
+        "text": "water",
+        "start": 6.549,
+        "end": 7.099
+      },
+      {
+        "text": "do",
+        "start": 7.303,
+        "end": 7.703
+      },
+      {
+        "text": "we",
+        "start": 7.947,
+        "end": 8.077
+      },
+      {
+        "text": "need?",
+        "start": 8.077,
+        "end": 8.527
+      }
+    ],
+    "end": 8.5293125,
+    "translation": {
+      "ru": "Сколько воды нам нужно?",
+      "kz": "Бізге қанша су керек?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 9.0293125,
+    "words": [
+      {
+        "text": "Two",
+        "start": 9.029,
+        "end": 9.279
+      },
+      {
+        "text": "bottles",
+        "start": 9.279,
+        "end": 9.809
+      },
+      {
+        "text": "should",
+        "start": 9.809,
+        "end": 10.039
+      },
+      {
+        "text": "be",
+        "start": 10.039,
+        "end": 10.209
+      },
+      {
+        "text": "enough.",
+        "start": 10.209,
+        "end": 10.599
+      }
+    ],
+    "end": 11.213125,
+    "translation": {
+      "ru": "Двух бутылок должно хватить.",
+      "kz": "Екі бөтелке жететін шығар."
+    }
+  }
+]

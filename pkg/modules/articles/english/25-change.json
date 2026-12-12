@@ -1,0 +1,182 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "That's",
+        "start": 0.0,
+        "end": 0.3
+      },
+      {
+        "text": "seven",
+        "start": 0.3,
+        "end": 0.65
+      },
+      {
+        "text": "pounds,",
+        "start": 0.65,
+        "end": 1.35
+      },
+      {
+        "text": "please.",
+        "start": 1.58,
+        "end": 2.12
+      }
+    ],
+    "end": 2.124375,
+    "translation": {
+      "ru": "С вас семь фунтов, пожалуйста.",
+      "kz": "Жеті фунт төлеңізші."
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.624375,
+    "words": [
+      {
+        "text": "Here",
+        "start": 2.624,
+        "end": 2.974
+      },
+      {
+        "text": "you",
+        "start": 3.655,
+        "end": 3.995
+      },
+      {
+        "text": "are.",
+        "start": 4.669,
+        "end": 5.039
+      },
+      {
+        "text": "Ten",
+        "start": 5.684,
+        "end": 6.134
+      },
+      {
+        "text": "pounds.",
+        "start": 6.852,
+        "end": 7.442
+      }
+    ],
+    "end": 7.931625,
+    "translation": {
+      "ru": "Вот, пожалуйста. Десять фунтов.",
+      "kz": "Міне, алыңыз. Он фунт."
+    }
+  },
+  {
+    "role": "A",
+    "start": 8.431625,
+    "words": [
+      {
+        "text": "Here's",
+        "start": 8.432,
+        "end": 8.742
+      },
+      {
+        "text": "your",
+        "start": 8.742,
+        "end": 8.902
+      },
+      {
+        "text": "change.",
+        "start": 8.902,
+        "end": 9.692
+      },
+      {
+        "text": "Two",
+        "start": 9.891,
+        "end": 10.081
+      },
+      {
+        "text": "pounds.",
+        "start": 10.081,
+        "end": 10.821
+      }
+    ],
+    "end": 10.8175,
+    "translation": {
+      "ru": "Ваша сдача. Два фунта.",
+      "kz": "Міне, қайтарымыңыз. Екі фунт."
+    },
+    "listening": {
+      "ru": {
+        "question": "Сколько продавец фактически вернул?",
+        "choices": [
+          "£2",
+          "£3",
+          "£7"
+        ]
+      },
+      "kz": {
+        "question": "Сатушы іс жүзінде қанша қайтарды?",
+        "choices": [
+          "£2",
+          "£3",
+          "£7"
+        ]
+      },
+      "en": {
+        "question": "How much change did the seller actually give?",
+        "choices": [
+          "£2",
+          "£3",
+          "£7"
+        ]
+      }
+    }
+  },
+  {
+    "role": "B",
+    "start": 11.3175,
+    "words": [
+      {
+        "text": "Excuse",
+        "start": 11.618,
+        "end": 11.988
+      },
+      {
+        "text": "me,",
+        "start": 11.988,
+        "end": 12.268
+      },
+      {
+        "text": "I",
+        "start": 12.468,
+        "end": 12.608
+      },
+      {
+        "text": "think",
+        "start": 12.608,
+        "end": 12.988
+      },
+      {
+        "text": "it",
+        "start": 12.988,
+        "end": 13.158
+      },
+      {
+        "text": "should",
+        "start": 13.158,
+        "end": 13.398
+      },
+      {
+        "text": "be",
+        "start": 13.398,
+        "end": 13.568
+      },
+      {
+        "text": "three.",
+        "start": 13.568,
+        "end": 14.008
+      }
+    ],
+    "end": 14.4840625,
+    "translation": {
+      "ru": "Извините, по-моему, должно быть три.",
+      "kz": "Кешіріңіз, меніңше, үш фунт болуы керек."
+    }
+  }
+]

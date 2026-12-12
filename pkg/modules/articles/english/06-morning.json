@@ -151,6 +151,32 @@
     "translation": {
       "ru": "Да, я хожу пешком с сестрой.",
       "kz": "Иә, әпкеммен жаяу барамын."
+    },
+    "listening": {
+      "ru": {
+        "question": "С кем школьник идёт в школу?",
+        "choices": [
+          "С сестрой",
+          "С другом",
+          "Один"
+        ]
+      },
+      "kz": {
+        "question": "Оқушы мектепке кіммен барады?",
+        "choices": [
+          "Қыз бауырымен",
+          "Досымен",
+          "Жалғыз"
+        ]
+      },
+      "en": {
+        "question": "Who walks to school with the speaker?",
+        "choices": [
+          "A sister",
+          "A friend",
+          "Nobody"
+        ]
+      }
     }
   }
 ]

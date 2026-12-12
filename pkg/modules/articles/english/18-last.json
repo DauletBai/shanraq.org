@@ -79,6 +79,32 @@
     "translation": {
       "ru": "Я видел её до обеда.",
       "kz": "Түскі асқа дейін көрдім."
+    },
+    "listening": {
+      "ru": {
+        "question": "Когда видели сумку?",
+        "choices": [
+          "До обеда",
+          "После обеда",
+          "Вчера вечером"
+        ]
+      },
+      "kz": {
+        "question": "Сөмкені қашан көрді?",
+        "choices": [
+          "Түскі асқа дейін",
+          "Түскі астан кейін",
+          "Кеше кешке"
+        ]
+      },
+      "en": {
+        "question": "When did the speaker see the bag?",
+        "choices": [
+          "Before lunch",
+          "After lunch",
+          "Last night"
+        ]
+      }
     }
   },
   {

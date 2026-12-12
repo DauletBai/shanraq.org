@@ -4,7 +4,9 @@ _Lead:_ **Greet a classmate, introduce yourself and ask their name.**
 
 ## How to use the course
 
-This course helps beginners introduce themselves, ask for help and arrange a meeting. You can start if you can recognise your name in Latin letters. First explore what the phrases mean. Then listen to two voices and answer as speaker B in your own words. Slow the audio, replay a line or hide the transcript. You can practise without a microphone.
+This course helps beginners introduce themselves, ask for help and arrange a meeting. You can start if you can recognise your name in Latin letters. First explore what the phrases mean. Then listen to two voices and answer as speaker B in your own words. You can show the words and translation at any time. No microphone is required.
+
+Listen for meaning, answer a question and act out a variation. The aim is to understand each other. Keep your accent if you like. Comparing your voice with the speaker is optional.
 
 ## How the phrase works
 

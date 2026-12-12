@@ -89,6 +89,32 @@
     "translation": {
       "ru": "Я собираюсь сходить в музей.",
       "kz": "Мұражайға бармақпын."
+    },
+    "listening": {
+      "ru": {
+        "question": "Куда собираются в субботу?",
+        "choices": [
+          "В музей",
+          "В парк",
+          "В школу"
+        ]
+      },
+      "kz": {
+        "question": "Сенбіде қайда бармақшы?",
+        "choices": [
+          "Мұражайға",
+          "Саябаққа",
+          "Мектепке"
+        ]
+      },
+      "en": {
+        "question": "Where are they going on Saturday?",
+        "choices": [
+          "The museum",
+          "The park",
+          "School"
+        ]
+      }
     }
   },
   {

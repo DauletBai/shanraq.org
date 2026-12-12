@@ -2,6 +2,7 @@ package english
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 )
 
@@ -9,7 +10,8 @@ func TestEnglishDialogueTracks(t *testing.T) {
 	for _, scene := range []string{"01-hello", "02-again", "03-cafe", "04-route", "05-meeting",
 		"06-morning", "07-timetable", "08-lunch", "09-borrow", "10-club",
 		"11-plans", "12-bus", "13-tickets", "14-rain", "15-interview",
-		"16-bag", "17-desk", "18-last", "19-office", "20-found"} {
+		"16-bag", "17-desk", "18-last", "19-office", "20-found",
+		"21-list", "22-fruit", "23-price", "24-swap", "25-change"} {
 		for _, prefix := range []string{"", "us/"} {
 			name := prefix + scene
 			t.Run(name, func(t *testing.T) {
@@ -55,5 +57,56 @@ func TestEnglishDialogueTracks(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+func TestListeningTasks(t *testing.T) {
+	files, err := tracks.ReadDir(".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range files {
+		name := file.Name()
+		if !strings.HasSuffix(name, ".json") {
+			continue
+		}
+		t.Run(name, func(t *testing.T) {
+			data, err := tracks.ReadFile(name)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var rows []struct {
+				Listening map[string]struct {
+					Question string
+					Choices  []string
+				}
+			}
+			if err := json.Unmarshal(data, &rows); err != nil {
+				t.Fatal(err)
+			}
+			found := 0
+			for _, row := range rows {
+				if row.Listening == nil {
+					continue
+				}
+				found++
+				for _, lang := range []string{"ru", "kz", "en"} {
+					task := row.Listening[lang]
+					if task.Question == "" || len(task.Choices) != 3 {
+						t.Fatalf("missing question or choices in %s", lang)
+					}
+					seen := map[string]bool{}
+					for _, choice := range task.Choices {
+						if choice == "" || seen[choice] {
+							t.Fatalf("missing or repeated %s choice", lang)
+						}
+						seen[choice] = true
+					}
+				}
+			}
+			if found != 1 {
+				t.Fatalf("want one listening question, got %d", found)
+			}
+		})
 	}
 }

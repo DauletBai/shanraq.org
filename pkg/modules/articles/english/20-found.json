@@ -141,6 +141,32 @@
     "translation": {
       "ru": "Две книги и зелёный пенал.",
       "kz": "Екі кітап пен жасыл қаламсауыт."
+    },
+    "listening": {
+      "ru": {
+        "question": "Что лежит рядом с книгами?",
+        "choices": [
+          "Зелёный пенал",
+          "Красный пенал",
+          "Синий пенал"
+        ]
+      },
+      "kz": {
+        "question": "Кітаптардың жанында не бар?",
+        "choices": [
+          "Жасыл қаламсауыт",
+          "Қызыл қаламсауыт",
+          "Көк қаламсауыт"
+        ]
+      },
+      "en": {
+        "question": "What goes with the books?",
+        "choices": [
+          "A green pencil case",
+          "A red pencil case",
+          "A blue pencil case"
+        ]
+      }
     }
   }
 ]

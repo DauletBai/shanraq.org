@@ -131,6 +131,32 @@
     "translation": {
       "ru": "После урока, пожалуйста.",
       "kz": "Сабақтан кейін берші."
+    },
+    "listening": {
+      "ru": {
+        "question": "Когда вернуть ручку?",
+        "choices": [
+          "После урока",
+          "Сейчас",
+          "Завтра"
+        ]
+      },
+      "kz": {
+        "question": "Қаламды қашан қайтару керек?",
+        "choices": [
+          "Сабақтан кейін",
+          "Қазір",
+          "Ертең"
+        ]
+      },
+      "en": {
+        "question": "When should you return the pen?",
+        "choices": [
+          "After class",
+          "Now",
+          "Tomorrow"
+        ]
+      }
     }
   }
 ]
