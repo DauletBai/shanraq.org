@@ -1,0 +1,146 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "Which",
+        "start": 0.0,
+        "end": 0.24
+      },
+      {
+        "text": "bag",
+        "start": 0.24,
+        "end": 0.56
+      },
+      {
+        "text": "is",
+        "start": 0.56,
+        "end": 0.7
+      },
+      {
+        "text": "yours?",
+        "start": 0.7,
+        "end": 1.31
+      }
+    ],
+    "end": 1.31425,
+    "translation": {
+      "ru": "Которая из сумок твоя?",
+      "kz": "Қай сөмке сенікі?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.81425,
+    "words": [
+      {
+        "text": "The",
+        "start": 1.814,
+        "end": 1.894
+      },
+      {
+        "text": "one",
+        "start": 1.894,
+        "end": 2.164
+      },
+      {
+        "text": "with",
+        "start": 2.164,
+        "end": 2.404
+      },
+      {
+        "text": "the",
+        "start": 3.117,
+        "end": 3.447
+      },
+      {
+        "text": "red",
+        "start": 4.099,
+        "end": 4.529
+      },
+      {
+        "text": "star.",
+        "start": 5.274,
+        "end": 5.784
+      }
+    ],
+    "end": 6.2644375,
+    "translation": {
+      "ru": "Та, что с красной звездой.",
+      "kz": "Қызыл жұлдызы бар сөмке."
+    }
+  },
+  {
+    "role": "A",
+    "start": 6.7644375,
+    "words": [
+      {
+        "text": "What's",
+        "start": 6.764,
+        "end": 7.344
+      },
+      {
+        "text": "inside",
+        "start": 7.547,
+        "end": 8.027
+      },
+      {
+        "text": "it?",
+        "start": 8.027,
+        "end": 8.337
+      }
+    ],
+    "end": 8.3399375,
+    "translation": {
+      "ru": "Что в ней?",
+      "kz": "Ішінде не бар?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 8.8399375,
+    "words": [
+      {
+        "text": "Two",
+        "start": 8.84,
+        "end": 9.09
+      },
+      {
+        "text": "books",
+        "start": 9.09,
+        "end": 9.45
+      },
+      {
+        "text": "and",
+        "start": 9.45,
+        "end": 9.78
+      },
+      {
+        "text": "a",
+        "start": 10.536,
+        "end": 10.626
+      },
+      {
+        "text": "green",
+        "start": 10.626,
+        "end": 11.176
+      },
+      {
+        "text": "pencil",
+        "start": 11.886,
+        "end": 12.406
+      },
+      {
+        "text": "case.",
+        "start": 13.086,
+        "end": 13.496
+      }
+    ],
+    "end": 14.0698125,
+    "translation": {
+      "ru": "Две книги и зелёный пенал.",
+      "kz": "Екі кітап пен жасыл қаламсауыт."
+    }
+  }
+]

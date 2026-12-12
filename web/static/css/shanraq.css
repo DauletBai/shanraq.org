@@ -4314,3 +4314,63 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 .eng-lines.words-hidden .eng-word,
 .eng-lines.words-hidden .eng-translation { visibility: hidden; }
 .eng-status:empty { display: none; }
+
+.eng-lines.without-translation .eng-translation,
+.chk__badge[data-due][hidden],
+.eng-status:empty,
+.eng-lab p:empty:not(.eng-built) {
+  display: none;
+}
+
+.eng-lab {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border, #888);
+  padding-top: .8rem;
+}
+.eng-lab summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.eng-lab fieldset {
+  margin: 1rem 0 0;
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+}
+.eng-lab legend {
+  font-weight: 600;
+  padding-inline: .35rem;
+}
+.eng-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.eng-lab button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .6rem;
+  font: inherit;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  cursor: pointer;
+}
+.eng-lab button:disabled {
+  cursor: default;
+  opacity: .4;
+}
+.eng-lab button:enabled:is(:hover, :focus-visible, :active),
+.eng-lab button.is-hint {
+  color: #211900;
+  background: #ffdc7c;
+}
+.eng-lab .eng-built {
+  min-height: 2.2em;
+  margin: .9rem 0;
+  border-bottom: 2px dashed currentColor;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

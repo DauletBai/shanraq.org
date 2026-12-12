@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-//go:embed *.mp3 *.json
+//go:embed *.mp3 *.json us/*.mp3 us/*.json
 var tracks embed.FS
 
 // Serve sends a bundled recording or transcript after the caller has checked lesson access.

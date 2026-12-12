@@ -1,0 +1,166 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "What",
+        "start": 0.0,
+        "end": 0.21
+      },
+      {
+        "text": "are",
+        "start": 0.21,
+        "end": 0.36
+      },
+      {
+        "text": "you",
+        "start": 0.36,
+        "end": 0.53
+      },
+      {
+        "text": "going",
+        "start": 0.53,
+        "end": 0.89
+      },
+      {
+        "text": "to",
+        "start": 0.89,
+        "end": 1.05
+      },
+      {
+        "text": "do",
+        "start": 1.05,
+        "end": 1.33
+      },
+      {
+        "text": "on",
+        "start": 1.33,
+        "end": 1.5
+      },
+      {
+        "text": "Saturday?",
+        "start": 1.5,
+        "end": 2.3
+      }
+    ],
+    "end": 2.7983125,
+    "translation": {
+      "ru": "Что ты собираешься делать в субботу?",
+      "kz": "Сенбіде не істемексің?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 3.2983125,
+    "words": [
+      {
+        "text": "I'm",
+        "start": 3.298,
+        "end": 3.458
+      },
+      {
+        "text": "going",
+        "start": 3.458,
+        "end": 3.788
+      },
+      {
+        "text": "to",
+        "start": 3.788,
+        "end": 3.908
+      },
+      {
+        "text": "visit",
+        "start": 3.908,
+        "end": 4.238
+      },
+      {
+        "text": "the",
+        "start": 4.238,
+        "end": 4.328
+      },
+      {
+        "text": "museum.",
+        "start": 4.328,
+        "end": 4.938
+      }
+    ],
+    "end": 4.943125,
+    "translation": {
+      "ru": "Я собираюсь сходить в музей.",
+      "kz": "Мұражайға бармақпын."
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.443125,
+    "words": [
+      {
+        "text": "Who",
+        "start": 5.443,
+        "end": 5.733
+      },
+      {
+        "text": "is",
+        "start": 5.733,
+        "end": 5.823
+      },
+      {
+        "text": "going",
+        "start": 5.913,
+        "end": 6.253
+      },
+      {
+        "text": "with",
+        "start": 6.253,
+        "end": 6.493
+      },
+      {
+        "text": "you?",
+        "start": 6.493,
+        "end": 6.803
+      }
+    ],
+    "end": 7.297625,
+    "translation": {
+      "ru": "Кто пойдёт с тобой?",
+      "kz": "Сенімен бірге кім барады?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.797625,
+    "words": [
+      {
+        "text": "My",
+        "start": 7.798,
+        "end": 7.968
+      },
+      {
+        "text": "cousin",
+        "start": 7.968,
+        "end": 8.338
+      },
+      {
+        "text": "is",
+        "start": 8.338,
+        "end": 8.468
+      },
+      {
+        "text": "coming",
+        "start": 8.468,
+        "end": 8.818
+      },
+      {
+        "text": "too.",
+        "start": 8.818,
+        "end": 9.218
+      }
+    ],
+    "end": 9.2183125,
+    "translation": {
+      "ru": "Мой двоюродный брат тоже пойдёт.",
+      "kz": "Немере ағам да барады."
+    }
+  }
+]

@@ -108,7 +108,15 @@
           <h2>{{ t .Lang "english.listen" }}</h2>
           <audio controls preload="none" aria-label="{{ t .Lang "english.listen" }}" src="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=audio"></audio>
           <div class="eng-options" hidden>
+            <label>
+              {{ t .Lang "english.accent" }}
+              <select data-accent>
+                <option value="gb">{{ t .Lang "english.gb" }}</option>
+                <option value="us">{{ t .Lang "english.us" }}</option>
+              </select>
+            </label>
             <label><input type="checkbox" data-hide> {{ t .Lang "english.hide" }}</label>
+            <label><input type="checkbox" data-captions checked> {{ t .Lang "english.captions" }}</label>
             <label><input type="checkbox" data-role> {{ t .Lang "english.role" }}</label>
             <label>
               {{ t .Lang "english.speed" }}
@@ -124,6 +132,35 @@
           <ol class="eng-lines" aria-label="{{ t .Lang "english.dialogue" }}"></ol>
           <button class="btn btn--primary" data-continue hidden>{{ t .Lang "english.continue" }}</button>
           <p class="eng-status" role="status" data-turn="{{ t .Lang "english.turn" }}" data-error="{{ t .Lang "english.error" }}"></p>
+          <details class="eng-lab" data-recall hidden>
+            <summary>{{ t .Lang "english.recall" }}</summary>
+            <p>{{ t .Lang "english.instruction" }}</p>
+            <div class="eng-controls">
+              <strong data-count></strong>
+              <button type="button" data-sample>{{ t .Lang "english.listenLine" }}</button>
+              <button type="button" data-hint>{{ t .Lang "english.hint" }}</button>
+            </div>
+            <p class="eng-built" lang="en-GB" data-built aria-live="polite"></p>
+            <div class="eng-controls" data-tiles lang="en-GB"></div>
+            <p role="status" data-feedback
+               data-retry="{{ t .Lang "english.retry" }}"
+               data-correct="{{ t .Lang "english.correct" }}"></p>
+            <button type="button" data-advance hidden
+                    data-next="{{ t .Lang "english.next" }}"
+                    data-again="{{ t .Lang "english.again" }}"></button>
+            <p data-review="{{ t .Lang "english.review" }}" hidden></p>
+            <fieldset data-voice hidden>
+              <legend>{{ t .Lang "english.voice" }}</legend>
+              <p>{{ t .Lang "english.local" }}</p>
+              <div class="eng-controls">
+                <button type="button" data-record>{{ t .Lang "english.record" }}</button>
+                <button type="button" data-stop hidden>{{ t .Lang "english.stop" }}</button>
+                <button type="button" data-mine hidden>{{ t .Lang "english.mine" }}</button>
+                <button type="button" data-clear hidden>{{ t .Lang "english.clear" }}</button>
+              </div>
+              <p role="status" data-failure hidden>{{ t .Lang "english.unavailable" }}</p>
+            </fieldset>
+          </details>
         </section>
         <script defer src="{{ asset "/static/js/english-practice.js" }}"></script>
         {{ end }}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+  <rect width="600" height="260" rx="18" fill="#e7f0ed"/>
+  <path d="M300 260V116M28 115H572" stroke="white" stroke-width="58"/>
+  <path d="M300 239V169M287 182L300 168 313 182" fill="none" stroke="#b44227" stroke-width="6"/>
+  <path d="M175 218h18v-14h18v-14h18v-14h18" fill="none" stroke="#365677" stroke-width="6"/>
+  <defs>
+    <g id="door">
+      <rect x="-30" y="17" width="60" height="70" rx="5" fill="#234668"/>
+      <circle cx="21" cy="58" r="3" fill="#ffde7d"/>
+    </g>
+  </defs>
+  <g font-family="sans-serif" font-size="24" text-anchor="middle" fill="white">
+    <use href="#door" x="80"/><text x="80" y="61">A</text>
+    <use href="#door" x="211"/><text x="211" y="61">B</text>
+    <use href="#door" x="389"/><text x="389" y="61">C</text>
+    <use href="#door" x="520"/><text x="520" y="61">D</text>
+  </g>
+</svg>

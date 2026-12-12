@@ -416,7 +416,16 @@ func (m *Module) englishAudio(w http.ResponseWriter, r *http.Request, s *Series,
 		if track == "words" {
 			ext = ".json"
 		}
-		english.Serve(w, r, strings.TrimPrefix(item.Slug, "english-language-")+ext)
+		name := strings.TrimPrefix(item.Slug, "english-language-") + ext
+		switch r.URL.Query().Get("accent") {
+		case "", "gb":
+		case "us":
+			name = "us/" + name
+		default:
+			http.NotFound(w, r)
+			return
+		}
+		english.Serve(w, r, name)
 		return
 	}
 	http.NotFound(w, r)

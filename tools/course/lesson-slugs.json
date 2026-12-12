@@ -1,4 +1,64 @@
 {
+  "english-language/16-bag": [
+    "english-language-16-bag",
+    "ru"
+  ],
+  "english-language/16-bag-en": [
+    "english-language-16-bag",
+    "en"
+  ],
+  "english-language/16-bag-kz": [
+    "english-language-16-bag",
+    "kz"
+  ],
+  "english-language/17-desk": [
+    "english-language-17-desk",
+    "ru"
+  ],
+  "english-language/17-desk-en": [
+    "english-language-17-desk",
+    "en"
+  ],
+  "english-language/17-desk-kz": [
+    "english-language-17-desk",
+    "kz"
+  ],
+  "english-language/18-last": [
+    "english-language-18-last",
+    "ru"
+  ],
+  "english-language/18-last-en": [
+    "english-language-18-last",
+    "en"
+  ],
+  "english-language/18-last-kz": [
+    "english-language-18-last",
+    "kz"
+  ],
+  "english-language/19-office": [
+    "english-language-19-office",
+    "ru"
+  ],
+  "english-language/19-office-en": [
+    "english-language-19-office",
+    "en"
+  ],
+  "english-language/19-office-kz": [
+    "english-language-19-office",
+    "kz"
+  ],
+  "english-language/20-found": [
+    "english-language-20-found",
+    "ru"
+  ],
+  "english-language/20-found-en": [
+    "english-language-20-found",
+    "en"
+  ],
+  "english-language/20-found-kz": [
+    "english-language-20-found",
+    "kz"
+  ],
   "english-language/11-plans": [
     "english-language-11-plans",
     "ru"

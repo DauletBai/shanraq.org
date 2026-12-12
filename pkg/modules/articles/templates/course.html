@@ -35,12 +35,18 @@
   {{/* The whole road, visible from the first step. A reader who can see where
        it ends decides whether to walk it; one shown a single step at a time
        has nothing to decide about. */}}
+  {{ if eq .Series.Slug "english-language" }}
+  <script defer src="{{ asset "/static/js/english-practice.js" }}"></script>
+  {{ end }}
   <ol class="lessons">
     {{ range $i, $it := .Items }}
     <li class="lesson">
       <span class="lesson__no" aria-hidden="true">{{ if $it.No }}{{ $it.No }}{{ else }}·{{ end }}</span>
       <div class="lesson__body">
         <h2 class="lesson__h"><a href="/read/{{ $it.Slug }}?lang={{ $.Lang }}">{{ $it.Title }}</a>
+          {{ if eq $.Series.Slug "english-language" }}
+          <span class="chk__badge" data-due="{{ $it.Slug }}" hidden>{{ t $.Lang "english.due" }}</span>
+          {{ end }}
           {{ if $it.Passed }}<span class="chk__badge">{{ t $.Lang "chk.done_mark" }}</span>{{ end }}
         </h2>
         {{ with $it.Summary }}<p class="lesson__sum">{{ . }}</p>{{ end }}

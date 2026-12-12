@@ -1,0 +1,136 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "words": [
+      {
+        "text": "Two",
+        "start": 0.0,
+        "end": 0.22
+      },
+      {
+        "text": "tickets,",
+        "start": 0.31,
+        "end": 0.92
+      },
+      {
+        "text": "please.",
+        "start": 1.12,
+        "end": 1.56
+      }
+    ],
+    "end": 2.055875,
+    "translation": {
+      "ru": "Два билета, пожалуйста.",
+      "kz": "Екі билет беріңізші."
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.555875,
+    "words": [
+      {
+        "text": "Are",
+        "start": 2.556,
+        "end": 2.686
+      },
+      {
+        "text": "they",
+        "start": 2.686,
+        "end": 2.846
+      },
+      {
+        "text": "both",
+        "start": 2.846,
+        "end": 3.106
+      },
+      {
+        "text": "for",
+        "start": 3.106,
+        "end": 3.266
+      },
+      {
+        "text": "children?",
+        "start": 3.266,
+        "end": 3.926
+      }
+    ],
+    "end": 3.922375,
+    "translation": {
+      "ru": "Оба детские?",
+      "kz": "Екеуі де балаларға ма?"
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.422375,
+    "words": [
+      {
+        "text": "One",
+        "start": 4.422,
+        "end": 4.722
+      },
+      {
+        "text": "child",
+        "start": 4.722,
+        "end": 5.202
+      },
+      {
+        "text": "and",
+        "start": 5.202,
+        "end": 5.342
+      },
+      {
+        "text": "one",
+        "start": 5.342,
+        "end": 5.662
+      },
+      {
+        "text": "adult,",
+        "start": 5.662,
+        "end": 6.072
+      },
+      {
+        "text": "please.",
+        "start": 6.352,
+        "end": 6.842
+      }
+    ],
+    "end": 7.3486875,
+    "translation": {
+      "ru": "Один детский и один взрослый, пожалуйста.",
+      "kz": "Бір балаға және бір ересекке беріңізші."
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.8486875,
+    "words": [
+      {
+        "text": "That's",
+        "start": 7.849,
+        "end": 8.079
+      },
+      {
+        "text": "eight",
+        "start": 8.079,
+        "end": 8.289
+      },
+      {
+        "text": "pounds",
+        "start": 8.289,
+        "end": 8.639
+      },
+      {
+        "text": "altogether.",
+        "start": 8.639,
+        "end": 9.359
+      }
+    ],
+    "end": 9.3565625,
+    "translation": {
+      "ru": "С вас восемь фунтов за оба.",
+      "kz": "Барлығы сегіз фунт."
+    }
+  }
+]
