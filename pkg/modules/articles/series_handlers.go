@@ -15,6 +15,7 @@ import (
 
 	"shanraq.org/pkg/modules/articles/aisource"
 	"shanraq.org/pkg/modules/articles/english"
+	"shanraq.org/pkg/modules/articles/kazakh"
 	"shanraq.org/pkg/modules/auth"
 	"shanraq.org/pkg/site"
 	"shanraq.org/web"
@@ -77,8 +78,8 @@ func (m *Module) handleCourse(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "internal error", http.StatusInternalServerError)
 		return
 	}
-	if slug == "english-language" && r.URL.Query().Has("scene") {
-		m.englishAudio(w, r, s, lang)
+	if (slug == "english-language" || slug == "kazakh-language") && r.URL.Query().Has("scene") {
+		m.languageAudio(w, r, s, lang)
 		return
 	}
 	if number := r.URL.Query().Get("audio"); slug == "ai-engineer" && number != "" {
@@ -391,7 +392,7 @@ func (m *Module) allowLesson(w http.ResponseWriter, r *http.Request, places []*S
 	return ok && m.auth.IsEmailVerified(r.Context(), uid)
 }
 
-func (m *Module) englishAudio(w http.ResponseWriter, r *http.Request, s *Series, lang string) {
+func (m *Module) languageAudio(w http.ResponseWriter, r *http.Request, s *Series, lang string) {
 	w.Header().Set("Cache-Control", "private, no-store")
 	scene := r.URL.Query().Get("scene")
 	track := r.URL.Query().Get("track")
@@ -416,7 +417,19 @@ func (m *Module) englishAudio(w http.ResponseWriter, r *http.Request, s *Series,
 		if track == "words" {
 			ext = ".json"
 		}
-		name := strings.TrimPrefix(item.Slug, "english-language-") + ext
+		name := strings.TrimPrefix(item.Slug, s.Slug+"-") + ext
+		if s.Slug == "kazakh-language" {
+			switch r.URL.Query().Get("voice") {
+			case "", "aigul":
+			case "arman":
+				name = "arman/" + name
+			default:
+				http.NotFound(w, r)
+				return
+			}
+			kazakh.Serve(w, r, name)
+			return
+		}
 		switch r.URL.Query().Get("accent") {
 		case "", "gb":
 		case "us":

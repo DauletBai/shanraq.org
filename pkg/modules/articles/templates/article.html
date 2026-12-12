@@ -102,19 +102,39 @@
 
         {{ if .Translated }}<p class="notice">{{ t .Lang "article.translated" }}</p>{{ end }}
 
-        {{ if .CheckEnglish }}
-        {{ with .EnglishTheory }}<div class="prose">{{ . }}</div>{{ end }}
-        <section class="eng-practice" data-english-practice data-language="{{ .Lang }}" data-words="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=words">
+        {{ if or .CheckEnglish .KazakhPractice }}
+        {{ $subject := "english" }}{{ $spoken := "en-GB" }}
+        {{ if .KazakhPractice }}{{ $subject = "kazakh" }}{{ $spoken = "kk" }}{{ end }}
+        {{ with .LanguageTheory }}<div class="prose">{{ . }}</div>{{ end }}
+        <section class="eng-practice" {{ if .KazakhPractice }}data-kazakh-practice{{ else }}data-english-practice{{ end }} data-language="{{ .Lang }}" data-words="/course/{{ $subject }}-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=words">
+          {{ if .KazakhPractice }}
+          <p>{{ t .Lang "kazakh.intro" }}</p>
+          {{ if eq .Slug "kazakh-language-09-short-vowels-y-i" }}
+          <aside class="eng-meaning">
+            <strong>{{ t .Lang "kazakh.vowelTitle" }}</strong>
+            <p>{{ t .Lang "kazakh.vowelBody" }}</p>
+            <a href="https://emle.kz/kz/rule?id=81">Emle.kz</a>
+          </aside>
+          {{ end }}
+          {{ end }}
           <h2>{{ t .Lang "english.listen" }}</h2>
           <p>{{ t .Lang "english.listenFirst" }}</p>
-          <audio controls preload="none" aria-label="{{ t .Lang "english.listen" }}" src="/course/english-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=audio"></audio>
+          <audio controls preload="none" aria-label="{{ t .Lang "english.listen" }}" src="/course/{{ $subject }}-language?lang={{ .Lang }}&amp;scene={{ .Slug }}&amp;track=audio"></audio>
           <div class="eng-options" hidden>
             <label>
+              {{ if .KazakhPractice }}
+              {{ t .Lang "kazakh.leadVoice" }}
+              <select data-accent>
+                <option value="aigul" lang="kk">Айгүл</option>
+                <option value="arman" lang="kk">Арман</option>
+              </select>
+              {{ else }}
               {{ t .Lang "english.accent" }}
               <select data-accent>
                 <option value="gb">{{ t .Lang "english.gb" }}</option>
                 <option value="us">{{ t .Lang "english.us" }}</option>
               </select>
+              {{ end }}
             </label>
             <label><input type="checkbox" data-hide checked> {{ t .Lang "english.hide" }}</label>
             <label><input type="checkbox" data-captions checked> {{ t .Lang "english.captions" }}</label>
@@ -150,8 +170,8 @@
               <button type="button" data-sample>{{ t .Lang "english.listenLine" }}</button>
               <button type="button" data-hint>{{ t .Lang "english.hint" }}</button>
             </div>
-            <p class="eng-built" lang="en-GB" data-built aria-live="polite"></p>
-            <div class="eng-controls" data-tiles lang="en-GB"></div>
+            <p class="eng-built" lang="{{ $spoken }}" data-built aria-live="polite"></p>
+            <div class="eng-controls" data-tiles lang="{{ $spoken }}"></div>
             <p role="status" data-feedback
                data-retry="{{ t .Lang "english.retry" }}"
                data-correct="{{ t .Lang "english.correct" }}"></p>
@@ -183,10 +203,18 @@
                      data-short-word="{{ t .Lang "english.shortWord" }}"
                      data-long-word="{{ t .Lang "english.longWord" }}"
                      data-listen-word="{{ t .Lang "english.listenWord" }}"
+                     {{ if .KazakhPractice }}
+                     data-back="{{ t .Lang "kazakh.back" }}"
+                     data-front="{{ t .Lang "kazakh.front" }}"
+                     data-nasal="{{ t .Lang "kazakh.nasal" }}"
+                     data-rounded="{{ t .Lang "kazakh.rounded" }}"
+                     data-vowel="{{ t .Lang "kazakh.vowel" }}"
+                     {{ else }}
                      data-th="{{ t .Lang "english.th" }}"
                      data-w="{{ t .Lang "english.w" }}"
                      data-six="{{ t .Lang "english.six" }}"
-                     data-stress="{{ t .Lang "english.stress" }}">
+                     data-stress="{{ t .Lang "english.stress" }}"
+                     {{ end }}>
                 <strong role="status" data-verdict></strong>
                 <p data-timing hidden></p>
                 <p>{{ t .Lang "english.limit" }}</p>
@@ -494,11 +522,13 @@
         {{ if .Number }}<p class="course-box__count">{{ .Number }} / {{ .Total }}</p>{{ end }}
         {{ if eq .Series.Slug "english-language" }}
         <a href="/course/english-language?lang={{ $.Lang }}#english-levels">{{ t $.Lang "english.levels" }}</a>
+        {{ else if eq .Series.Slug "kazakh-language" }}
+        <a href="/course/kazakh-language?lang={{ $.Lang }}#kazakh-levels">{{ t $.Lang "kazakh.levels" }}</a>
         {{ end }}
         <ol class="course-box__list">
           {{ range .Series.Items }}
           <li class="course-box__item{{ if .Intro }} course-box__item--intro{{ end }}{{ if eq .Slug $.Slug }} is-current{{ end }}">
-            {{ if $.CheckEnglish }}{{ template "english_band" .No }}{{ end }}
+            {{ if $.CheckEnglish }}{{ template "english_band" .No }}{{ else if $.KazakhPractice }}{{ template "kazakh_band" .No }}{{ end }}
             {{ if .Published }}<a href="/read/{{ .Slug }}?lang={{ $.Lang }}">{{ .Title }}</a>
             {{ else }}<span class="course-box__soon">{{ .Title }}</span>{{ end }}
           </li>

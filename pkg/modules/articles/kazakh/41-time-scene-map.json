@@ -1,0 +1,132 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.34825,
+    "words": [
+      {
+        "text": "Кеше",
+        "start": 0.12,
+        "end": 0.297
+      },
+      {
+        "text": "не",
+        "start": 0.419,
+        "end": 0.514
+      },
+      {
+        "text": "істедің?",
+        "start": 0.568,
+        "end": 1.098
+      }
+    ],
+    "translation": {
+      "ru": "Что ты делал вчера?",
+      "en": "What did you do yesterday?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.84825,
+    "end": 3.332375,
+    "words": [
+      {
+        "text": "Кеше",
+        "start": 1.968,
+        "end": 2.267
+      },
+      {
+        "text": "сурет",
+        "start": 2.267,
+        "end": 2.661
+      },
+      {
+        "text": "салдым.",
+        "start": 2.661,
+        "end": 3.082
+      }
+    ],
+    "translation": {
+      "ru": "Вчера рисовал.",
+      "en": "I drew a picture yesterday."
+    },
+    "listening": {
+      "kz": {
+        "question": "Кеше не істеді?",
+        "choices": [
+          "Сурет салды",
+          "Хат жазды",
+          "Кітап оқыды"
+        ]
+      },
+      "ru": {
+        "question": "Что было вчера?",
+        "choices": [
+          "Рисование",
+          "Письмо",
+          "Чтение"
+        ]
+      },
+      "en": {
+        "question": "What happened yesterday?",
+        "choices": [
+          "Drawing",
+          "Writing a letter",
+          "Reading"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.832375,
+    "end": 4.96325,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 3.952,
+        "end": 4.102
+      },
+      {
+        "text": "бүгін",
+        "start": 4.115,
+        "end": 4.455
+      },
+      {
+        "text": "ше?",
+        "start": 4.455,
+        "end": 4.713
+      }
+    ],
+    "translation": {
+      "ru": "А сегодня?",
+      "en": "What about today?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 5.46325,
+    "end": 6.974541666666667,
+    "words": [
+      {
+        "text": "Бүгін",
+        "start": 5.583,
+        "end": 5.882
+      },
+      {
+        "text": "хат",
+        "start": 5.909,
+        "end": 6.195
+      },
+      {
+        "text": "жазамын.",
+        "start": 6.208,
+        "end": 6.725
+      }
+    ],
+    "translation": {
+      "ru": "Сегодня напишу письмо.",
+      "en": "Today I will write a letter."
+    }
+  }
+]

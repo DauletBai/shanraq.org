@@ -1,0 +1,111 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.710875,
+    "words": [
+      {
+        "text": "Үйде",
+        "start": 0.102,
+        "end": 0.442
+      },
+      {
+        "text": "неше",
+        "start": 0.455,
+        "end": 0.781
+      },
+      {
+        "text": "бөлме",
+        "start": 0.782,
+        "end": 1.162
+      },
+      {
+        "text": "бар?",
+        "start": 1.189,
+        "end": 1.461
+      }
+    ],
+    "translation": {
+      "ru": "Сколько комнат в доме?",
+      "en": "How many rooms are there at home?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.210875,
+    "end": 3.436875,
+    "words": [
+      {
+        "text": "Үш",
+        "start": 2.331,
+        "end": 2.508
+      },
+      {
+        "text": "бөлме",
+        "start": 2.521,
+        "end": 2.902
+      },
+      {
+        "text": "бар.",
+        "start": 2.929,
+        "end": 3.187
+      }
+    ],
+    "translation": {
+      "ru": "Три комнаты.",
+      "en": "There are three rooms."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.936875,
+    "end": 5.570458333333334,
+    "words": [
+      {
+        "text": "Балалар",
+        "start": 4.057,
+        "end": 4.492
+      },
+      {
+        "text": "қай",
+        "start": 4.505,
+        "end": 4.777
+      },
+      {
+        "text": "бөлмеде?",
+        "start": 4.804,
+        "end": 5.32
+      }
+    ],
+    "translation": {
+      "ru": "В какой комнате дети?",
+      "en": "Which room are the children in?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.070458333333334,
+    "end": 7.649666666666667,
+    "words": [
+      {
+        "text": "Олар",
+        "start": 6.19,
+        "end": 6.517
+      },
+      {
+        "text": "қонақ",
+        "start": 6.53,
+        "end": 6.897
+      },
+      {
+        "text": "бөлмеде.",
+        "start": 6.911,
+        "end": 7.4
+      }
+    ],
+    "translation": {
+      "ru": "Они в гостиной.",
+      "en": "They are in the living room."
+    }
+  }
+]

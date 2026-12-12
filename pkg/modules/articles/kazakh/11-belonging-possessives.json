@@ -1,0 +1,142 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.4005416666666666,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 0.118,
+        "end": 0.227
+      },
+      {
+        "text": "сенің",
+        "start": 0.254,
+        "end": 0.58
+      },
+      {
+        "text": "кітабың",
+        "start": 0.58,
+        "end": 1.015
+      },
+      {
+        "text": "ба?",
+        "start": 1.015,
+        "end": 1.151
+      }
+    ],
+    "translation": {
+      "ru": "Это твоя книга?",
+      "en": "Is this your book?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.9005416666666666,
+    "end": 3.9553333333333334,
+    "words": [
+      {
+        "text": "Жоқ,",
+        "start": 2.021,
+        "end": 2.319
+      },
+      {
+        "text": "бұл",
+        "start": 2.401,
+        "end": 2.659
+      },
+      {
+        "text": "Аружанның",
+        "start": 2.673,
+        "end": 3.284
+      },
+      {
+        "text": "кітабы.",
+        "start": 3.284,
+        "end": 3.705
+      }
+    ],
+    "translation": {
+      "ru": "Нет, это книга Аружан.",
+      "en": "No, it is Aruzhan's book."
+    },
+    "listening": {
+      "kz": {
+        "question": "Бірінші кітап кімдікі?",
+        "choices": [
+          "Аружандікі",
+          "Даниярдікі",
+          "Мұғалімдікі"
+        ]
+      },
+      "ru": {
+        "question": "Чья первая книга?",
+        "choices": [
+          "Аружан",
+          "Данияра",
+          "Учителя"
+        ]
+      },
+      "en": {
+        "question": "Whose book was shown first?",
+        "choices": [
+          "Aruzhan's",
+          "Daniyar's",
+          "The teacher's"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.455333333333333,
+    "end": 5.925875,
+    "words": [
+      {
+        "text": "Сенің",
+        "start": 4.575,
+        "end": 4.901
+      },
+      {
+        "text": "кітабың",
+        "start": 4.915,
+        "end": 5.336
+      },
+      {
+        "text": "қайда?",
+        "start": 5.336,
+        "end": 5.676
+      }
+    ],
+    "translation": {
+      "ru": "А где твоя книга?",
+      "en": "Where is your book?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.425875,
+    "end": 8.045833333333333,
+    "words": [
+      {
+        "text": "Менің",
+        "start": 6.546,
+        "end": 6.831
+      },
+      {
+        "text": "кітабым",
+        "start": 6.831,
+        "end": 7.252
+      },
+      {
+        "text": "сөмкеде.",
+        "start": 7.252,
+        "end": 7.796
+      }
+    ],
+    "translation": {
+      "ru": "Моя книга в сумке.",
+      "en": "My book is in the bag."
+    }
+  }
+]

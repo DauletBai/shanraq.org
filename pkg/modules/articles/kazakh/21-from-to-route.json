@@ -1,0 +1,112 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.130875,
+    "words": [
+      {
+        "text": "Қайдан",
+        "start": 0.12,
+        "end": 0.365
+      },
+      {
+        "text": "келесің?",
+        "start": 0.432,
+        "end": 0.881
+      }
+    ],
+    "translation": {
+      "ru": "Откуда идёшь?",
+      "en": "Where are you coming from?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.630875,
+    "end": 2.8840416666666666,
+    "words": [
+      {
+        "text": "Мектептен",
+        "start": 1.751,
+        "end": 2.24
+      },
+      {
+        "text": "келемін.",
+        "start": 2.254,
+        "end": 2.634
+      }
+    ],
+    "translation": {
+      "ru": "Из школы.",
+      "en": "From school."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.3840416666666666,
+    "end": 4.542083333333333,
+    "words": [
+      {
+        "text": "Қайда",
+        "start": 3.504,
+        "end": 3.694
+      },
+      {
+        "text": "барасың?",
+        "start": 3.749,
+        "end": 4.292
+      }
+    ],
+    "translation": {
+      "ru": "Куда направляешься?",
+      "en": "Where are you going?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 5.042083333333333,
+    "end": 6.172958333333334,
+    "words": [
+      {
+        "text": "Үйге",
+        "start": 5.162,
+        "end": 5.447
+      },
+      {
+        "text": "барамын.",
+        "start": 5.461,
+        "end": 5.923
+      }
+    ],
+    "translation": {
+      "ru": "Иду домой.",
+      "en": "I am going home."
+    },
+    "listening": {
+      "kz": {
+        "question": "Жол қайда аяқталады?",
+        "choices": [
+          "Үйде",
+          "Мектепте",
+          "Саябақта"
+        ]
+      },
+      "ru": {
+        "question": "Где заканчивается путь?",
+        "choices": [
+          "Дома",
+          "В школе",
+          "В парке"
+        ]
+      },
+      "en": {
+        "question": "Where does the journey end?",
+        "choices": [
+          "Home",
+          "School",
+          "Park"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 0.9918333333333333,
+    "words": [
+      {
+        "text": "Мынау",
+        "start": 0.103,
+        "end": 0.389
+      },
+      {
+        "text": "кім?",
+        "start": 0.429,
+        "end": 0.742
+      }
+    ],
+    "translation": {
+      "ru": "Кто это?",
+      "en": "Who is this?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.4918333333333333,
+    "end": 2.745,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 1.612,
+        "end": 1.788
+      },
+      {
+        "text": "менің",
+        "start": 1.816,
+        "end": 2.142
+      },
+      {
+        "text": "әкем.",
+        "start": 2.142,
+        "end": 2.495
+      }
+    ],
+    "translation": {
+      "ru": "Это мой папа.",
+      "en": "This is my dad."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.245,
+    "end": 4.443833333333333,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 3.365,
+        "end": 3.542
+      },
+      {
+        "text": "мынау",
+        "start": 3.555,
+        "end": 3.909
+      },
+      {
+        "text": "ше?",
+        "start": 3.909,
+        "end": 4.194
+      }
+    ],
+    "translation": {
+      "ru": "А это кто?",
+      "en": "And this person?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 4.943833333333333,
+    "end": 6.101875,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 5.064,
+        "end": 5.2
+      },
+      {
+        "text": "менің",
+        "start": 5.227,
+        "end": 5.567
+      },
+      {
+        "text": "інім.",
+        "start": 5.567,
+        "end": 5.852
+      }
+    ],
+    "translation": {
+      "ru": "Это мой младший брат.",
+      "en": "This is my younger brother."
+    }
+  }
+]

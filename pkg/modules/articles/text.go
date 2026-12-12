@@ -297,3 +297,18 @@ func splitEnglishLesson(rendered template.HTML) (template.HTML, template.HTML) {
 	}
 	return template.HTML(before), template.HTML(after) //nolint:gosec // both parts come from the safe Markdown renderer
 }
+
+// Insert the dialogue before the original listening section. Keep the
+// existing recording links, heading anchors and exercise text unchanged.
+func splitKazakhLesson(rendered template.HTML) (template.HTML, template.HTML) {
+	body := string(rendered)
+	link := strings.Index(body, `href="/static/course/kazakh-language/audio/kz-`)
+	if link < 0 {
+		return "", rendered
+	}
+	heading := strings.LastIndex(body[:link], "<h2")
+	if heading < 0 {
+		return "", rendered
+	}
+	return template.HTML(body[:heading]), template.HTML(body[heading:]) //nolint:gosec // both parts come from the safe Markdown renderer
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.1362916666666667,
+    "words": [
+      {
+        "text": "Неге",
+        "start": 0.12,
+        "end": 0.202
+      },
+      {
+        "text": "екінші",
+        "start": 0.432,
+        "end": 0.908
+      },
+      {
+        "text": "жолды",
+        "start": 0.908,
+        "end": 1.193
+      },
+      {
+        "text": "ұсындыңыз?",
+        "start": 1.234,
+        "end": 1.886
+      }
+    ],
+    "translation": {
+      "ru": "Почему вы предложили второй путь?",
+      "en": "Why did you suggest the second route?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.6362916666666667,
+    "end": 4.541625,
+    "words": [
+      {
+        "text": "Ол",
+        "start": 2.756,
+        "end": 2.919
+      },
+      {
+        "text": "қауіпсіздеу",
+        "start": 2.919,
+        "end": 3.585
+      },
+      {
+        "text": "деп",
+        "start": 3.585,
+        "end": 3.735
+      },
+      {
+        "text": "ойлаймын.",
+        "start": 3.735,
+        "end": 4.292
+      }
+    ],
+    "translation": {
+      "ru": "Мне кажется, он безопаснее.",
+      "en": "I think it is safer."
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.041625,
+    "end": 6.960583333333333,
+    "words": [
+      {
+        "text": "Оған",
+        "start": 5.162,
+        "end": 5.556
+      },
+      {
+        "text": "қандай",
+        "start": 5.556,
+        "end": 6.018
+      },
+      {
+        "text": "дәлел",
+        "start": 6.072,
+        "end": 6.452
+      },
+      {
+        "text": "бар?",
+        "start": 6.466,
+        "end": 6.711
+      }
+    ],
+    "translation": {
+      "ru": "Какие есть основания?",
+      "en": "What supports that view?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.460583333333333,
+    "end": 9.936583333333333,
+    "words": [
+      {
+        "text": "Сол",
+        "start": 7.581,
+        "end": 7.784
+      },
+      {
+        "text": "жолда",
+        "start": 7.798,
+        "end": 8.138
+      },
+      {
+        "text": "бағдаршамы",
+        "start": 8.138,
+        "end": 8.79
+      },
+      {
+        "text": "бар",
+        "start": 8.79,
+        "end": 9.007
+      },
+      {
+        "text": "өткел",
+        "start": 9.021,
+        "end": 9.415
+      },
+      {
+        "text": "бар.",
+        "start": 9.428,
+        "end": 9.687
+      }
+    ],
+    "translation": {
+      "ru": "На том пути есть переход со светофором.",
+      "en": "That route has a crossing with traffic lights."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қандай дәлел келтірді?",
+        "choices": [
+          "Бағдаршам бар",
+          "Жол қысқа",
+          "Адам аз"
+        ]
+      },
+      "ru": {
+        "question": "Какой довод привели?",
+        "choices": [
+          "Есть светофор",
+          "Путь короче",
+          "Мало людей"
+        ]
+      },
+      "en": {
+        "question": "What evidence was given?",
+        "choices": [
+          "Traffic lights",
+          "Shorter route",
+          "Fewer people"
+        ]
+      }
+    }
+  }
+]

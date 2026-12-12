@@ -1,0 +1,106 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.226,
+    "words": [
+      {
+        "text": "Кеше",
+        "start": 0.12,
+        "end": 0.351
+      },
+      {
+        "text": "не",
+        "start": 0.419,
+        "end": 0.541
+      },
+      {
+        "text": "істедің?",
+        "start": 0.541,
+        "end": 0.976
+      }
+    ],
+    "translation": {
+      "ru": "Что ты делал вчера?",
+      "en": "What did you do yesterday?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.726,
+    "end": 3.210125,
+    "words": [
+      {
+        "text": "Кеше",
+        "start": 1.846,
+        "end": 2.159
+      },
+      {
+        "text": "сурет",
+        "start": 2.159,
+        "end": 2.552
+      },
+      {
+        "text": "салдым.",
+        "start": 2.552,
+        "end": 2.96
+      }
+    ],
+    "translation": {
+      "ru": "Вчера рисовал.",
+      "en": "I drew a picture yesterday."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.710125,
+    "end": 4.813875,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 3.83,
+        "end": 4.02
+      },
+      {
+        "text": "бүгін",
+        "start": 4.02,
+        "end": 4.319
+      },
+      {
+        "text": "ше?",
+        "start": 4.319,
+        "end": 4.564
+      }
+    ],
+    "translation": {
+      "ru": "А сегодня?",
+      "en": "What about today?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 5.313875,
+    "end": 6.784416666666667,
+    "words": [
+      {
+        "text": "Бүгін",
+        "start": 5.434,
+        "end": 5.678
+      },
+      {
+        "text": "хат",
+        "start": 5.733,
+        "end": 5.991
+      },
+      {
+        "text": "жазамын.",
+        "start": 6.005,
+        "end": 6.534
+      }
+    ],
+    "translation": {
+      "ru": "Сегодня напишу письмо.",
+      "en": "Today I will write a letter."
+    }
+  }
+]

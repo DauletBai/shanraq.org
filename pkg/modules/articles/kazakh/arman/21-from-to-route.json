@@ -1,0 +1,86 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.2081666666666666,
+    "words": [
+      {
+        "text": "Қайдан",
+        "start": 0.102,
+        "end": 0.483
+      },
+      {
+        "text": "келесің?",
+        "start": 0.483,
+        "end": 0.958
+      }
+    ],
+    "translation": {
+      "ru": "Откуда идёшь?",
+      "en": "Where are you coming from?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.7081666666666666,
+    "end": 3.0156666666666667,
+    "words": [
+      {
+        "text": "Мектептен",
+        "start": 1.828,
+        "end": 2.263
+      },
+      {
+        "text": "келемін.",
+        "start": 2.317,
+        "end": 2.766
+      }
+    ],
+    "translation": {
+      "ru": "Из школы.",
+      "en": "From school."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.5156666666666667,
+    "end": 4.578625,
+    "words": [
+      {
+        "text": "Қайда",
+        "start": 3.636,
+        "end": 3.88
+      },
+      {
+        "text": "барасың?",
+        "start": 3.907,
+        "end": 4.329
+      }
+    ],
+    "translation": {
+      "ru": "Куда направляешься?",
+      "en": "Where are you going?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 5.078625,
+    "end": 6.2095,
+    "words": [
+      {
+        "text": "Үйге",
+        "start": 5.199,
+        "end": 5.375
+      },
+      {
+        "text": "барамын.",
+        "start": 5.47,
+        "end": 5.959
+      }
+    ],
+    "translation": {
+      "ru": "Иду домой.",
+      "en": "I am going home."
+    }
+  }
+]

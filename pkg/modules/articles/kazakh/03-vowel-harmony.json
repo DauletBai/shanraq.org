@@ -1,0 +1,132 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 0.7755416666666667,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 0.118,
+        "end": 0.213
+      },
+      {
+        "text": "үй",
+        "start": 0.295,
+        "end": 0.39
+      },
+      {
+        "text": "ме?",
+        "start": 0.403,
+        "end": 0.526
+      }
+    ],
+    "translation": {
+      "ru": "Это дом?",
+      "en": "Is this a house?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.2755416666666666,
+    "end": 2.542291666666667,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 1.396,
+        "end": 1.626
+      },
+      {
+        "text": "бұл",
+        "start": 1.898,
+        "end": 2.129
+      },
+      {
+        "text": "үй.",
+        "start": 2.224,
+        "end": 2.292
+      }
+    ],
+    "translation": {
+      "ru": "Да, это дом.",
+      "en": "Yes, it is."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.042291666666667,
+    "end": 4.309041666666666,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 3.162,
+        "end": 3.38
+      },
+      {
+        "text": "аналар",
+        "start": 3.393,
+        "end": 3.842
+      },
+      {
+        "text": "ше?",
+        "start": 3.842,
+        "end": 4.059
+      }
+    ],
+    "translation": {
+      "ru": "А те что?",
+      "en": "What about those?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 4.809041666666666,
+    "end": 6.0757916666666665,
+    "words": [
+      {
+        "text": "Олар",
+        "start": 4.929,
+        "end": 5.228
+      },
+      {
+        "text": "да",
+        "start": 5.228,
+        "end": 5.364
+      },
+      {
+        "text": "үйлер.",
+        "start": 5.364,
+        "end": 5.826
+      }
+    ],
+    "translation": {
+      "ru": "Это тоже дома.",
+      "en": "Those are houses too."
+    },
+    "listening": {
+      "kz": {
+        "question": "Алыста не тұр?",
+        "choices": [
+          "Үйлер",
+          "Ағаштар",
+          "Балалар"
+        ]
+      },
+      "ru": {
+        "question": "Что находится вдали?",
+        "choices": [
+          "Дома",
+          "Деревья",
+          "Дети"
+        ]
+      },
+      "en": {
+        "question": "What is in the distance?",
+        "choices": [
+          "Houses",
+          "Trees",
+          "Children"
+        ]
+      }
+    }
+  }
+]

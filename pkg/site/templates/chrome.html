@@ -1058,6 +1058,10 @@
     // path is accepted, so an article cannot turn an arbitrary URL into audio.
     (function () {
       var currentAudio = null, currentLink = null;
+      document.addEventListener('kazakh-dialogue', function () {
+        if (currentAudio) currentAudio.pause();
+        reset();
+      });
       function reset() {
         if (currentLink) {
           currentLink.classList.remove('kz-audio--playing');
@@ -1073,6 +1077,8 @@
         try { url = new URL(link.href, window.location.origin); } catch (_) { return; }
         if (url.origin !== window.location.origin || !/^\/static\/course\/kazakh-language\/audio\/kz-\d{3}\.wav$/.test(url.pathname)) return;
         ev.preventDefault();
+        var panel = document.querySelector('[data-kazakh-practice]');
+        if (panel) panel.dispatchEvent(new Event('kazakh-example'));
         if (currentAudio && currentLink === link) {
           currentAudio.pause();
           currentAudio.currentTime = 0;
@@ -1083,6 +1089,8 @@
         reset();
         currentLink = link;
         currentAudio = new Audio(url.href);
+        var speed = panel && panel.querySelector('[data-speed]');
+        if (speed) currentAudio.playbackRate = Number(speed.value);
         currentAudio.preload = 'auto';
         link.classList.add('kz-audio--playing');
         link.setAttribute('aria-pressed', 'true');

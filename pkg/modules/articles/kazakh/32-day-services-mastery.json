@@ -1,0 +1,147 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.3054583333333334,
+    "words": [
+      {
+        "text": "Тапсырыс",
+        "start": 0.104,
+        "end": 0.593
+      },
+      {
+        "text": "дайын",
+        "start": 0.593,
+        "end": 0.92
+      },
+      {
+        "text": "ба?",
+        "start": 0.92,
+        "end": 1.055
+      }
+    ],
+    "translation": {
+      "ru": "Заказ готов?",
+      "en": "Is the order ready?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.8054583333333334,
+    "end": 3.8195,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 1.925,
+        "end": 2.197
+      },
+      {
+        "text": "мынау",
+        "start": 2.401,
+        "end": 2.7
+      },
+      {
+        "text": "сіздің",
+        "start": 2.7,
+        "end": 3.04
+      },
+      {
+        "text": "наныңыз.",
+        "start": 3.04,
+        "end": 3.569
+      }
+    ],
+    "translation": {
+      "ru": "Да, вот ваш хлеб.",
+      "en": "Yes, here is your bread."
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.3195,
+    "end": 5.953083333333334,
+    "words": [
+      {
+        "text": "Мен",
+        "start": 4.439,
+        "end": 4.684
+      },
+      {
+        "text": "сүт",
+        "start": 4.684,
+        "end": 4.942
+      },
+      {
+        "text": "те",
+        "start": 4.956,
+        "end": 5.064
+      },
+      {
+        "text": "алған",
+        "start": 5.092,
+        "end": 5.418
+      },
+      {
+        "text": "едім.",
+        "start": 5.418,
+        "end": 5.703
+      }
+    ],
+    "translation": {
+      "ru": "Я ещё покупал молоко.",
+      "en": "I also bought milk."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қандай өнім жетіспейді?",
+        "choices": [
+          "Сүт",
+          "Нан",
+          "Шай"
+        ]
+      },
+      "ru": {
+        "question": "Чего не хватает?",
+        "choices": [
+          "Молока",
+          "Хлеба",
+          "Чая"
+        ]
+      },
+      "en": {
+        "question": "Which item is missing?",
+        "choices": [
+          "Milk",
+          "Bread",
+          "Tea"
+        ]
+      }
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.453083333333334,
+    "end": 8.616541666666667,
+    "words": [
+      {
+        "text": "Кешіріңіз,",
+        "start": 6.573,
+        "end": 7.225
+      },
+      {
+        "text": "қазір",
+        "start": 7.402,
+        "end": 7.837
+      },
+      {
+        "text": "әкелемін.",
+        "start": 7.85,
+        "end": 8.367
+      }
+    ],
+    "translation": {
+      "ru": "Извините, сейчас принесу.",
+      "en": "Sorry, I will bring it now."
+    }
+  }
+]

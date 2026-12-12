@@ -1,0 +1,142 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.5907916666666666,
+    "words": [
+      {
+        "text": "Мынау",
+        "start": 0.104,
+        "end": 0.417
+      },
+      {
+        "text": "кімнің",
+        "start": 0.417,
+        "end": 0.756
+      },
+      {
+        "text": "сөмкесі?",
+        "start": 0.757,
+        "end": 1.341
+      }
+    ],
+    "translation": {
+      "ru": "Чья это сумка?",
+      "en": "Whose bag is this?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.0907916666666666,
+    "end": 4.118416666666667,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 2.211,
+        "end": 2.36
+      },
+      {
+        "text": "менің",
+        "start": 2.387,
+        "end": 2.686
+      },
+      {
+        "text": "әпкемнің",
+        "start": 2.686,
+        "end": 3.162
+      },
+      {
+        "text": "сөмкесі.",
+        "start": 3.162,
+        "end": 3.868
+      }
+    ],
+    "translation": {
+      "ru": "Это сумка моей старшей сестры.",
+      "en": "It is my older sister's bag."
+    },
+    "listening": {
+      "kz": {
+        "question": "Сөмке кімдікі?",
+        "choices": [
+          "Әпкесінікі",
+          "Досынікі",
+          "Анасынікі"
+        ]
+      },
+      "ru": {
+        "question": "Чья сумка?",
+        "choices": [
+          "Старшей сестры",
+          "Друга",
+          "Мамы"
+        ]
+      },
+      "en": {
+        "question": "Whose bag is it?",
+        "choices": [
+          "The older sister's",
+          "A friend's",
+          "Mum's"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.618416666666667,
+    "end": 6.37425,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 4.738,
+        "end": 4.942
+      },
+      {
+        "text": "ішіндегі",
+        "start": 4.956,
+        "end": 5.458
+      },
+      {
+        "text": "дәптер",
+        "start": 5.458,
+        "end": 5.907
+      },
+      {
+        "text": "ше?",
+        "start": 5.907,
+        "end": 6.124
+      }
+    ],
+    "translation": {
+      "ru": "А тетрадь внутри?",
+      "en": "What about the notebook inside?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.87425,
+    "end": 8.290416666666667,
+    "words": [
+      {
+        "text": "Ол",
+        "start": 6.994,
+        "end": 7.171
+      },
+      {
+        "text": "менің",
+        "start": 7.171,
+        "end": 7.497
+      },
+      {
+        "text": "дәптерім.",
+        "start": 7.497,
+        "end": 8.04
+      }
+    ],
+    "translation": {
+      "ru": "Это моя тетрадь.",
+      "en": "That notebook is mine."
+    }
+  }
+]

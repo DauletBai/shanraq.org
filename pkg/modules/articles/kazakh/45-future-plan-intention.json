@@ -1,0 +1,122 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.851,
+    "words": [
+      {
+        "text": "Демалыста",
+        "start": 0.12,
+        "end": 0.582
+      },
+      {
+        "text": "не",
+        "start": 0.691,
+        "end": 0.84
+      },
+      {
+        "text": "істемексің?",
+        "start": 0.935,
+        "end": 1.601
+      }
+    ],
+    "translation": {
+      "ru": "Что планируешь на выходные?",
+      "en": "What are your weekend plans?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.351,
+    "end": 3.6856666666666666,
+    "words": [
+      {
+        "text": "Ауылға",
+        "start": 2.471,
+        "end": 2.811
+      },
+      {
+        "text": "бармақпын.",
+        "start": 2.865,
+        "end": 3.436
+      }
+    ],
+    "translation": {
+      "ru": "Хочу поехать в село.",
+      "en": "I plan to visit the village."
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.185666666666667,
+    "end": 5.452416666666666,
+    "words": [
+      {
+        "text": "Қашан",
+        "start": 4.306,
+        "end": 4.591
+      },
+      {
+        "text": "қайтасың?",
+        "start": 4.659,
+        "end": 5.202
+      }
+    ],
+    "translation": {
+      "ru": "Когда вернёшься?",
+      "en": "When will you return?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 5.952416666666666,
+    "end": 7.5045,
+    "words": [
+      {
+        "text": "Жексенбі",
+        "start": 6.072,
+        "end": 6.548
+      },
+      {
+        "text": "күні",
+        "start": 6.575,
+        "end": 6.806
+      },
+      {
+        "text": "кешке.",
+        "start": 6.806,
+        "end": 7.254
+      }
+    ],
+    "translation": {
+      "ru": "В воскресенье вечером.",
+      "en": "On Sunday evening."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қай кезде оралады?",
+        "choices": [
+          "Жексенбі кешке",
+          "Сенбі кешке",
+          "Дүйсенбі таңертең"
+        ]
+      },
+      "ru": {
+        "question": "Когда вернётся?",
+        "choices": [
+          "В воскресенье вечером",
+          "В субботу вечером",
+          "В понедельник утром"
+        ]
+      },
+      "en": {
+        "question": "When is the return?",
+        "choices": [
+          "Sunday evening",
+          "Saturday evening",
+          "Monday morning"
+        ]
+      }
+    }
+  }
+]

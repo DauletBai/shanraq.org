@@ -1,0 +1,167 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.2837083333333332,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 0.104,
+        "end": 0.295
+      },
+      {
+        "text": "бағытты",
+        "start": 0.295,
+        "end": 0.729
+      },
+      {
+        "text": "өзіңіз",
+        "start": 0.757,
+        "end": 1.191
+      },
+      {
+        "text": "тексердіңіз",
+        "start": 1.205,
+        "end": 1.884
+      },
+      {
+        "text": "бе?",
+        "start": 1.911,
+        "end": 2.034
+      }
+    ],
+    "translation": {
+      "ru": "Вы сами проверили этот маршрут?",
+      "en": "Did you check this route yourself?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.7837083333333332,
+    "end": 5.300416666666667,
+    "words": [
+      {
+        "text": "Аялдамадан",
+        "start": 2.904,
+        "end": 3.583
+      },
+      {
+        "text": "көпірге",
+        "start": 3.597,
+        "end": 4.072
+      },
+      {
+        "text": "дейін",
+        "start": 4.072,
+        "end": 4.357
+      },
+      {
+        "text": "жүріп",
+        "start": 4.357,
+        "end": 4.67
+      },
+      {
+        "text": "өттім.",
+        "start": 4.684,
+        "end": 5.05
+      }
+    ],
+    "translation": {
+      "ru": "Я прошёл от остановки до моста.",
+      "en": "I walked from the stop to the bridge."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қай жерге дейін тексерілді?",
+        "choices": [
+          "Көпірге дейін",
+          "Мектепке дейін",
+          "Үйге дейін"
+        ]
+      },
+      "ru": {
+        "question": "До какого места путь уже проверен?",
+        "choices": [
+          "До моста",
+          "До школы",
+          "До дома"
+        ]
+      },
+      "en": {
+        "question": "How far has the route been checked?",
+        "choices": [
+          "To the bridge",
+          "To school",
+          "To the house"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.800416666666667,
+    "end": 7.773666666666666,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 5.92,
+        "end": 6.097
+      },
+      {
+        "text": "көпірден",
+        "start": 6.097,
+        "end": 6.627
+      },
+      {
+        "text": "кейінгі",
+        "start": 6.627,
+        "end": 7.035
+      },
+      {
+        "text": "жол",
+        "start": 7.035,
+        "end": 7.293
+      },
+      {
+        "text": "ше?",
+        "start": 7.306,
+        "end": 7.524
+      }
+    ],
+    "translation": {
+      "ru": "А путь после моста?",
+      "en": "And the part beyond the bridge?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 8.273666666666667,
+    "end": 10.355625,
+    "words": [
+      {
+        "text": "Ол",
+        "start": 8.394,
+        "end": 8.543
+      },
+      {
+        "text": "бөлікті",
+        "start": 8.543,
+        "end": 8.978
+      },
+      {
+        "text": "ертең",
+        "start": 8.978,
+        "end": 9.44
+      },
+      {
+        "text": "тексеремін.",
+        "start": 9.44,
+        "end": 10.106
+      }
+    ],
+    "translation": {
+      "ru": "Эту часть я проверю завтра.",
+      "en": "I will check that part tomorrow."
+    }
+  }
+]

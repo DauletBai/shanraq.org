@@ -1,0 +1,106 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 0.9521666666666667,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 0.104,
+        "end": 0.322
+      },
+      {
+        "text": "үй",
+        "start": 0.39,
+        "end": 0.526
+      },
+      {
+        "text": "ме?",
+        "start": 0.553,
+        "end": 0.702
+      }
+    ],
+    "translation": {
+      "ru": "Это дом?",
+      "en": "Is this a house?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.4521666666666666,
+    "end": 2.583,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 1.572,
+        "end": 1.776
+      },
+      {
+        "text": "бұл",
+        "start": 1.912,
+        "end": 2.088
+      },
+      {
+        "text": "үй.",
+        "start": 2.184,
+        "end": 2.333
+      }
+    ],
+    "translation": {
+      "ru": "Да, это дом.",
+      "en": "Yes, it is."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.083,
+    "end": 4.336125,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 3.203,
+        "end": 3.38
+      },
+      {
+        "text": "аналар",
+        "start": 3.434,
+        "end": 3.855
+      },
+      {
+        "text": "ше?",
+        "start": 3.855,
+        "end": 4.086
+      }
+    ],
+    "translation": {
+      "ru": "А те что?",
+      "en": "What about those?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 4.836125,
+    "end": 6.13,
+    "words": [
+      {
+        "text": "Олар",
+        "start": 4.956,
+        "end": 5.282
+      },
+      {
+        "text": "да",
+        "start": 5.323,
+        "end": 5.445
+      },
+      {
+        "text": "үйлер.",
+        "start": 5.527,
+        "end": 5.88
+      }
+    ],
+    "translation": {
+      "ru": "Это тоже дома.",
+      "en": "Those are houses too."
+    }
+  }
+]

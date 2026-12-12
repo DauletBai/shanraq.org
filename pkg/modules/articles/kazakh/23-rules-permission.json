@@ -1,0 +1,132 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.2293333333333334,
+    "words": [
+      {
+        "text": "Мұнда",
+        "start": 0.104,
+        "end": 0.43
+      },
+      {
+        "text": "суретке",
+        "start": 0.43,
+        "end": 0.906
+      },
+      {
+        "text": "түсіруге",
+        "start": 0.92,
+        "end": 1.463
+      },
+      {
+        "text": "бола",
+        "start": 1.517,
+        "end": 1.83
+      },
+      {
+        "text": "ма?",
+        "start": 1.843,
+        "end": 1.979
+      }
+    ],
+    "translation": {
+      "ru": "Здесь можно фотографировать?",
+      "en": "Can I take photos here?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.7293333333333334,
+    "end": 4.064041666666666,
+    "words": [
+      {
+        "text": "Залда",
+        "start": 2.849,
+        "end": 3.203
+      },
+      {
+        "text": "болмайды.",
+        "start": 3.216,
+        "end": 3.814
+      }
+    ],
+    "translation": {
+      "ru": "В зале нельзя.",
+      "en": "Not in the hall."
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.564041666666666,
+    "end": 5.844375,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 4.684,
+        "end": 4.874
+      },
+      {
+        "text": "аулада",
+        "start": 4.915,
+        "end": 5.336
+      },
+      {
+        "text": "ше?",
+        "start": 5.35,
+        "end": 5.594
+      }
+    ],
+    "translation": {
+      "ru": "А во дворе?",
+      "en": "What about the yard?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.344375,
+    "end": 7.611125,
+    "words": [
+      {
+        "text": "Аулада",
+        "start": 6.464,
+        "end": 6.913
+      },
+      {
+        "text": "болады.",
+        "start": 6.926,
+        "end": 7.361
+      }
+    ],
+    "translation": {
+      "ru": "Во дворе можно.",
+      "en": "You can in the yard."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қай жерде рұқсат бар?",
+        "choices": [
+          "Аулада",
+          "Залда",
+          "Екі жерде де"
+        ]
+      },
+      "ru": {
+        "question": "Где разрешено снимать?",
+        "choices": [
+          "Во дворе",
+          "В зале",
+          "В обоих местах"
+        ]
+      },
+      "en": {
+        "question": "Where are photos allowed?",
+        "choices": [
+          "In the yard",
+          "In the hall",
+          "Both places"
+        ]
+      }
+    }
+  }
+]

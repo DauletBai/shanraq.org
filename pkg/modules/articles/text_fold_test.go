@@ -172,3 +172,24 @@ func TestEnglishTheoryPrecedesListening(t *testing.T) {
 		t.Fatalf("incorrect listening break: %s / %s", theory, practice)
 	}
 }
+
+func TestKazakhTheoryPrecedesDialogue(t *testing.T) {
+	const base = "../../../course/lessons/kazakh-language/"
+	files, err := filepath.Glob(base + "*.md")
+	if err != nil || len(files) != 240 {
+		t.Fatalf("expected 80 lessons in three languages, got %d: %v", len(files), err)
+	}
+	const audio = "/static/course/kazakh-language/audio/kz-"
+	for _, path := range files {
+		source, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := renderLessonTOC(string(source))
+		theory, practice := splitKazakhLesson(body)
+		if theory == "" || theory+practice != body || strings.Contains(string(theory), audio) ||
+			!strings.Contains(string(practice), audio) {
+			t.Errorf("misplaced dialogue or missing content in %s", path)
+		}
+	}
+}

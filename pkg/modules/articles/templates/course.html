@@ -35,13 +35,15 @@
   {{/* The whole road, visible from the first step. A reader who can see where
        it ends decides whether to walk it; one shown a single step at a time
        has nothing to decide about. */}}
-  {{ if eq .Series.Slug "english-language" }}
-  <section class="eng-levels" data-levels aria-labelledby="english-levels">
-    <h2 id="english-levels">{{ t .Lang "english.levels" }}</h2>
-    <p>{{ t .Lang "english.path" }} · <strong>A1 → A2</strong></p>
+  {{ $kazakh := eq .Series.Slug "kazakh-language" }}
+  {{ if or $kazakh (eq .Series.Slug "english-language") }}
+  {{ $subject := "english" }}{{ if $kazakh }}{{ $subject = "kazakh" }}{{ end }}
+  <section class="eng-levels" data-levels="{{ $subject }}" aria-labelledby="{{ $subject }}-levels">
+    <h2 id="{{ $subject }}-levels">{{ t .Lang (printf "%s.levels" $subject) }}</h2>
+    <p>{{ t .Lang "english.path" }} · <strong>A1 → A2{{ if $kazakh }} → B1{{ end }}</strong></p>
     <div class="eng-scale" aria-hidden="true">
       <span class="eng-active">A1</span><span class="eng-active">A2</span>
-      <span>B1</span><span>B2</span><span>C1</span><span>C2</span>
+      <span{{ if $kazakh }} class="eng-active"{{ end }}>B1</span><span>B2</span><span>C1</span><span>C2</span>
     </div>
     <p aria-live="polite">
       {{ t .Lang "english.listenSkill" }} · <strong data-skill="listening">{{ t .Lang "english.unset" }}</strong>
@@ -49,7 +51,7 @@
     </p>
     <details>
       <summary>{{ t .Lang "english.self" }}</summary>
-      <p>{{ t .Lang "english.help" }}</p>
+      <p>{{ t .Lang (printf "%s.help" $subject) }}</p>
       <div class="eng-skills">
         <fieldset>
           <legend>{{ t .Lang "english.listenSkill" }}</legend>
@@ -127,8 +129,8 @@
       <span class="lesson__no" aria-hidden="true">{{ if $it.No }}{{ $it.No }}{{ else }}·{{ end }}</span>
       <div class="lesson__body">
         <h2 class="lesson__h"><a href="/read/{{ $it.Slug }}?lang={{ $.Lang }}">{{ $it.Title }}</a>
-          {{ if eq $.Series.Slug "english-language" }}
-          {{ template "english_band" $it.No }}
+          {{ if or $kazakh (eq $.Series.Slug "english-language") }}
+          {{ if $kazakh }}{{ template "kazakh_band" $it.No }}{{ else }}{{ template "english_band" $it.No }}{{ end }}
           <span class="chk__badge" data-due="{{ $it.Slug }}" hidden>{{ t $.Lang "english.due" }}</span>
           {{ end }}
           {{ if $it.Passed }}<span class="chk__badge">{{ t $.Lang "chk.done_mark" }}</span>{{ end }}
@@ -147,5 +149,11 @@
 {{ define "english_band" }}
   {{ if and (gt . 0) (le . 25) }}
     <span class="eng-band">{{ if le . 10 }}A1{{ else }}A2{{ end }}</span>
+  {{ end }}
+{{ end }}
+
+{{ define "kazakh_band" }}
+  {{ if and (gt . 0) (le . 80) }}
+    <span class="eng-band">{{ if le . 32 }}A1{{ else if le . 56 }}A2{{ else }}B1{{ end }}</span>
   {{ end }}
 {{ end }}

@@ -1,0 +1,126 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.0119583333333333,
+    "words": [
+      {
+        "text": "Кеше",
+        "start": 0.104,
+        "end": 0.39
+      },
+      {
+        "text": "бағытты",
+        "start": 0.403,
+        "end": 0.838
+      },
+      {
+        "text": "тексердіңдер",
+        "start": 0.838,
+        "end": 1.612
+      },
+      {
+        "text": "ме?",
+        "start": 1.613,
+        "end": 1.762
+      }
+    ],
+    "translation": {
+      "ru": "Вчера проверили маршрут?",
+      "en": "Did you check the route yesterday?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.5119583333333333,
+    "end": 5.205291666666667,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 2.632,
+        "end": 2.972
+      },
+      {
+        "text": "қазір",
+        "start": 3.067,
+        "end": 3.474
+      },
+      {
+        "text": "картаны",
+        "start": 3.474,
+        "end": 4.004
+      },
+      {
+        "text": "түзетіп",
+        "start": 4.004,
+        "end": 4.425
+      },
+      {
+        "text": "жатырмыз.",
+        "start": 4.425,
+        "end": 4.955
+      }
+    ],
+    "translation": {
+      "ru": "Да, сейчас исправляем карту.",
+      "en": "Yes, we are correcting the map now."
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.705291666666667,
+    "end": 7.3525,
+    "words": [
+      {
+        "text": "Ертең",
+        "start": 5.825,
+        "end": 6.26
+      },
+      {
+        "text": "не",
+        "start": 6.26,
+        "end": 6.396
+      },
+      {
+        "text": "істейсіңдер?",
+        "start": 6.396,
+        "end": 7.102
+      }
+    ],
+    "translation": {
+      "ru": "Что будете делать завтра?",
+      "en": "What will you do tomorrow?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.8525,
+    "end": 10.151875,
+    "words": [
+      {
+        "text": "Ертең",
+        "start": 7.973,
+        "end": 8.462
+      },
+      {
+        "text": "оны",
+        "start": 8.462,
+        "end": 8.72
+      },
+      {
+        "text": "сыныпқа",
+        "start": 8.72,
+        "end": 9.168
+      },
+      {
+        "text": "көрсетеміз.",
+        "start": 9.182,
+        "end": 9.902
+      }
+    ],
+    "translation": {
+      "ru": "Завтра покажем её классу.",
+      "en": "We will show it to the class tomorrow."
+    }
+  }
+]

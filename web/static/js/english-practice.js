@@ -1,5 +1,7 @@
 // Use media time so that seeking and changing playback speed keep the words in sync.
-async function attachEnglishPractice(panel) {
+async function attachLanguagePractice(panel) {
+  const kazakh = panel.hasAttribute('data-kazakh-practice');
+  const target = kazakh ? 'kz' : 'en';
   const audio = panel.querySelector('audio');
   const list = panel.querySelector('.eng-lines');
   const options = panel.querySelector('.eng-options');
@@ -33,7 +35,7 @@ async function attachEnglishPractice(panel) {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
-    button.lang = 'en-GB';
+    button.lang = kazakh ? 'kk' : 'en-GB';
     const speaker = document.createElement('b');
     speaker.textContent = row.role;
     button.append(speaker);
@@ -44,7 +46,9 @@ async function attachEnglishPractice(panel) {
       button.append(' ', span);
       return span;
     });
-    const languages = panel.dataset.language === 'en' ? ['ru', 'kz'] : [panel.dataset.language];
+    const languages = panel.dataset.language === target
+      ? Object.keys(row.translation || {})
+      : [panel.dataset.language];
     for (const language of languages) {
       const translation = row.translation?.[language];
       if (!translation) continue;
@@ -142,12 +146,14 @@ async function attachEnglishPractice(panel) {
   const accent = options.querySelector('[data-accent]');
   const audioURL = new URL(audio.src);
   const wordsURL = new URL(panel.dataset.words, location.href);
-  let selected = 'gb';
+  const parameter = kazakh ? 'voice' : 'accent';
+  const preference = kazakh ? 'kazakh-voice' : 'english-accent';
+  let selected = accent.value;
 
   async function setAccent(value) {
     if (accent.disabled || value === selected) return;
     accent.disabled = true;
-    wordsURL.searchParams.set('accent', value);
+    wordsURL.searchParams.set(parameter, value);
     try {
       const response = await fetch(wordsURL);
       if (!response.ok) throw new Error('Missing accent');
@@ -158,7 +164,7 @@ async function attachEnglishPractice(panel) {
       audio.pause();
       stopWaiting();
       rows.splice(0, rows.length, ...aligned);
-      audioURL.searchParams.set('accent', value);
+      audioURL.searchParams.set(parameter, value);
       audio.src = audioURL.href;
       audio.defaultPlaybackRate = speed;
       audio.playbackRate = speed;
@@ -180,32 +186,37 @@ async function attachEnglishPractice(panel) {
   accent.addEventListener('change', async () => {
     await setAccent(accent.value);
     try {
-      localStorage.setItem('english-accent', selected);
+      localStorage.setItem(preference, selected);
     } catch {
       // Switching still works for this lesson.
     }
   });
   try {
-    if (localStorage.getItem('english-accent') === 'us') {
-      accent.value = 'us';
-      await setAccent('us');
+    const saved = localStorage.getItem(preference);
+    if (saved && Array.from(accent.options).some(option => option.value === saved)) {
+      accent.value = saved;
+      await setAccent(saved);
     }
   } catch {
-    // British audio is the default for a new browser.
+    // The first voice is available even when storage is disabled.
   }
 }
 
-document.querySelectorAll('[data-english-practice]').forEach(panel => {
-  attachEnglishPractice(panel).catch(() => {
+document.querySelectorAll('[data-english-practice], [data-kazakh-practice]').forEach(panel => {
+  attachLanguagePractice(panel).catch(() => {
     const status = panel.querySelector('.eng-status');
     status.textContent = status.dataset.error;
   });
 });
 
 // Keep only the next review date and step in this browser.
+function reviewKey(slug) {
+  return (slug.startsWith('kazakh-language-') ? 'kazakh-review:' : 'english-review:') + slug;
+}
+
 function reviewState(slug) {
   try {
-    return JSON.parse(localStorage.getItem('english-review:' + slug)) || {};
+    return JSON.parse(localStorage.getItem(reviewKey(slug))) || {};
   } catch {
     return {};
   }
@@ -216,10 +227,11 @@ function scheduleReview(slug, assisted, label) {
   const date = new Date();
   if (!assisted && previous.due > date.getTime()) return;
   const step = assisted ? 0 : Math.min(previous.step ?? 0, 2);
-  date.setDate(date.getDate() + [1, 3, 7][step]);
+  const intervals = slug.startsWith('kazakh-language-') ? [1, 7, 30] : [1, 3, 7];
+  date.setDate(date.getDate() + intervals[step]);
   date.setHours(0, 0, 0, 0);
   try {
-    localStorage.setItem('english-review:' + slug, JSON.stringify({
+    localStorage.setItem(reviewKey(slug), JSON.stringify({
       due: date.getTime(),
       step: assisted ? 0 : step + 1
     }));
@@ -281,6 +293,17 @@ function attachRecall(panel, rows, audio, stopWaiting) {
   clip.src = audio.src;
   let index = 0;
   const voice = attachVoice(lab, clip, () => rows[index]);
+  if (panel.hasAttribute('data-kazakh-practice')) {
+    // Keep the original word recordings and the dialogue from overlapping.
+    panel.addEventListener('kazakh-example', () => {
+      audio.pause();
+      clip.pause();
+      voice?.stopPlayback();
+    });
+    for (const event of ['play', 'click']) {
+      panel.addEventListener(event, () => document.dispatchEvent(new Event('kazakh-dialogue')), true);
+    }
+  }
   let position = 0;
   let assisted = false;
   let frame = 0;
@@ -468,6 +491,14 @@ function attachVoice(lab, clip, getRow) {
   }
 
   function tip(text, part) {
+    if (labels.vowel) {
+      const word = text.toLowerCase();
+      if (word.includes('ы')) return labels.vowel;
+      if (word.includes('ң')) return labels.nasal;
+      if (word.includes('ә')) return labels.front;
+      if (/[өү]/.test(word)) return labels.rounded;
+      if (word.includes('қ')) return labels.back;
+    }
     const key = text.toLowerCase().replace(/[^a-z]/g, '');
     if (/^(three|think|thank|thanks|thirty|thirteen|thursday)$/.test(key)) return labels.th;
     if (/^w(e|hat|ater|here|hen|hich|ould|ith|ant|as|ere|ill)/.test(key)) return labels.w;
@@ -646,7 +677,7 @@ function attachVoice(lab, clip, getRow) {
 
 // The two skills are self-reported, never inferred from quiz or audio scores.
 function attachLevels(panel) {
-  const key = 'english-self-assessment-v1';
+  const key = panel.dataset.levels + '-self-assessment-v1';
   const answers = Array.from(panel.querySelectorAll('input[type="radio"]'));
   const outputs = Array.from(panel.querySelectorAll('[data-skill]'));
   const unset = outputs[0].textContent;

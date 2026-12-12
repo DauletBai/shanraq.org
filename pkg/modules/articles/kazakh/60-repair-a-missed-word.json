@@ -1,0 +1,142 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.0527083333333334,
+    "words": [
+      {
+        "text": "Бұрыштағы",
+        "start": 0.104,
+        "end": 0.648
+      },
+      {
+        "text": "дүңгіршекке",
+        "start": 0.661,
+        "end": 1.3
+      },
+      {
+        "text": "келіңіз.",
+        "start": 1.3,
+        "end": 1.803
+      }
+    ],
+    "translation": {
+      "ru": "Подойдите к киоску на углу.",
+      "en": "Come to the kiosk on the corner."
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.5527083333333334,
+    "end": 5.760208333333333,
+    "words": [
+      {
+        "text": "Соңғы",
+        "start": 2.673,
+        "end": 3.053
+      },
+      {
+        "text": "сөзді",
+        "start": 3.053,
+        "end": 3.406
+      },
+      {
+        "text": "естімедім.",
+        "start": 3.434,
+        "end": 4.086
+      },
+      {
+        "text": "Қайда?",
+        "start": 5.143,
+        "end": 5.51
+      }
+    ],
+    "translation": {
+      "ru": "Я не расслышал последнее слово. Куда?",
+      "en": "I missed the last word. Where?"
+    }
+  },
+  {
+    "role": "A",
+    "start": 6.260208333333333,
+    "end": 8.66825,
+    "words": [
+      {
+        "text": "Дүңгіршекке.",
+        "start": 6.38,
+        "end": 7.127
+      },
+      {
+        "text": "Газет",
+        "start": 7.223,
+        "end": 7.603
+      },
+      {
+        "text": "сататын",
+        "start": 7.603,
+        "end": 8.038
+      },
+      {
+        "text": "жерге.",
+        "start": 8.038,
+        "end": 8.418
+      }
+    ],
+    "translation": {
+      "ru": "К киоску. Туда, где продают газеты.",
+      "en": "To the kiosk. The place that sells newspapers."
+    },
+    "listening": {
+      "kz": {
+        "question": "Бағдар ретінде нені атады?",
+        "choices": [
+          "Газет сататын орынды",
+          "Мектепті",
+          "Аялдаманы"
+        ]
+      },
+      "ru": {
+        "question": "Какой ориентир назвали?",
+        "choices": [
+          "Газетный киоск",
+          "Школу",
+          "Остановку"
+        ]
+      },
+      "en": {
+        "question": "What is the landmark?",
+        "choices": [
+          "A newsstand",
+          "A school",
+          "A bus stop"
+        ]
+      }
+    }
+  },
+  {
+    "role": "B",
+    "start": 9.16825,
+    "end": 10.883333333333333,
+    "words": [
+      {
+        "text": "Енді",
+        "start": 9.288,
+        "end": 9.478
+      },
+      {
+        "text": "түсіндім,",
+        "start": 9.533,
+        "end": 9.981
+      },
+      {
+        "text": "рақмет.",
+        "start": 10.103,
+        "end": 10.633
+      }
+    ],
+    "translation": {
+      "ru": "Теперь понятно, спасибо.",
+      "en": "Now I understand, thanks."
+    }
+  }
+]

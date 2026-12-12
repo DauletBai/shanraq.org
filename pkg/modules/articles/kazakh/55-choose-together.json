@@ -1,0 +1,157 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 3.279875,
+    "words": [
+      {
+        "text": "Екі",
+        "start": 0.118,
+        "end": 0.417
+      },
+      {
+        "text": "жол",
+        "start": 0.43,
+        "end": 0.675
+      },
+      {
+        "text": "бар.",
+        "start": 0.675,
+        "end": 0.933
+      },
+      {
+        "text": "Қайсысын",
+        "start": 1.943,
+        "end": 2.31
+      },
+      {
+        "text": "таңдаймыз?",
+        "start": 2.391,
+        "end": 3.03
+      }
+    ],
+    "translation": {
+      "ru": "Есть два пути. Какой выберем?",
+      "en": "There are two routes. Which shall we take?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 3.779875,
+    "end": 5.630875,
+    "words": [
+      {
+        "text": "Қысқа",
+        "start": 3.9,
+        "end": 4.172
+      },
+      {
+        "text": "жолда",
+        "start": 4.185,
+        "end": 4.498
+      },
+      {
+        "text": "баспалдақ",
+        "start": 4.498,
+        "end": 5.109
+      },
+      {
+        "text": "көп.",
+        "start": 5.109,
+        "end": 5.381
+      }
+    ],
+    "translation": {
+      "ru": "На коротком пути много ступенек.",
+      "en": "The short route has many steps."
+    }
+  },
+  {
+    "role": "A",
+    "start": 6.130875,
+    "end": 7.873166666666667,
+    "words": [
+      {
+        "text": "Арбамен",
+        "start": 6.251,
+        "end": 6.686
+      },
+      {
+        "text": "келе",
+        "start": 6.781,
+        "end": 6.957
+      },
+      {
+        "text": "жатырмыз",
+        "start": 6.957,
+        "end": 7.487
+      },
+      {
+        "text": "ғой.",
+        "start": 7.487,
+        "end": 7.623
+      }
+    ],
+    "translation": {
+      "ru": "Мы ведь с коляской.",
+      "en": "We have a pushchair with us."
+    }
+  },
+  {
+    "role": "B",
+    "start": 8.373166666666666,
+    "end": 10.387166666666667,
+    "words": [
+      {
+        "text": "Онда",
+        "start": 8.493,
+        "end": 8.792
+      },
+      {
+        "text": "тегіс",
+        "start": 8.833,
+        "end": 9.24
+      },
+      {
+        "text": "жолмен",
+        "start": 9.24,
+        "end": 9.634
+      },
+      {
+        "text": "жүрейік.",
+        "start": 9.634,
+        "end": 10.137
+      }
+    ],
+    "translation": {
+      "ru": "Тогда пойдём по ровной дороге.",
+      "en": "Then let us take the level route."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қандай жолға келісті?",
+        "choices": [
+          "Тегіс жолға",
+          "Баспалдаққа",
+          "Ең қысқа жолға"
+        ]
+      },
+      "ru": {
+        "question": "Какой путь согласовали?",
+        "choices": [
+          "Ровный",
+          "По лестнице",
+          "Самый короткий"
+        ]
+      },
+      "en": {
+        "question": "Which route did they agree on?",
+        "choices": [
+          "Level path",
+          "Stairs",
+          "Shortest path"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,147 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.025541666666667,
+    "words": [
+      {
+        "text": "Хабарламаға",
+        "start": 0.104,
+        "end": 0.865
+      },
+      {
+        "text": "нені",
+        "start": 0.892,
+        "end": 1.232
+      },
+      {
+        "text": "жазамыз?",
+        "start": 1.232,
+        "end": 1.776
+      }
+    ],
+    "translation": {
+      "ru": "Что напишем в сообщении?",
+      "en": "What goes in the notice?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.525541666666667,
+    "end": 5.042291666666666,
+    "words": [
+      {
+        "text": "Кездесу",
+        "start": 2.646,
+        "end": 3.175
+      },
+      {
+        "text": "орны",
+        "start": 3.189,
+        "end": 3.529
+      },
+      {
+        "text": "мен",
+        "start": 3.529,
+        "end": 3.746
+      },
+      {
+        "text": "уақытын",
+        "start": 3.746,
+        "end": 4.222
+      },
+      {
+        "text": "жазайық.",
+        "start": 4.235,
+        "end": 4.792
+      }
+    ],
+    "translation": {
+      "ru": "Укажем место и время встречи.",
+      "en": "Let us include the meeting place and time."
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.542291666666666,
+    "end": 7.705791666666666,
+    "words": [
+      {
+        "text": "Дереккөзді",
+        "start": 5.662,
+        "end": 6.355
+      },
+      {
+        "text": "қайда",
+        "start": 6.355,
+        "end": 6.722
+      },
+      {
+        "text": "көрсетеміз?",
+        "start": 6.722,
+        "end": 7.456
+      }
+    ],
+    "translation": {
+      "ru": "Где укажем источник?",
+      "en": "Where do we show the source?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 8.205791666666666,
+    "end": 10.5595,
+    "words": [
+      {
+        "text": "Соңына",
+        "start": 8.326,
+        "end": 8.706
+      },
+      {
+        "text": "ресми",
+        "start": 8.774,
+        "end": 9.168
+      },
+      {
+        "text": "сілтемені",
+        "start": 9.168,
+        "end": 9.739
+      },
+      {
+        "text": "қосайық.",
+        "start": 9.739,
+        "end": 10.309
+      }
+    ],
+    "translation": {
+      "ru": "Добавим в конце официальную ссылку.",
+      "en": "Let us add the official link at the end."
+    },
+    "listening": {
+      "kz": {
+        "question": "Соңына не қосады?",
+        "choices": [
+          "Сілтеме",
+          "Сурет",
+          "Баға"
+        ]
+      },
+      "ru": {
+        "question": "Что добавят в конце?",
+        "choices": [
+          "Ссылку",
+          "Фотографию",
+          "Цену"
+        ]
+      },
+      "en": {
+        "question": "What goes at the end?",
+        "choices": [
+          "A link",
+          "A photo",
+          "A price"
+        ]
+      }
+    }
+  }
+]

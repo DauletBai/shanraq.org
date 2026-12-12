@@ -1,0 +1,152 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.9847916666666667,
+    "words": [
+      {
+        "text": "Кеше",
+        "start": 0.104,
+        "end": 0.403
+      },
+      {
+        "text": "бағытты",
+        "start": 0.403,
+        "end": 0.824
+      },
+      {
+        "text": "тексердіңдер",
+        "start": 0.824,
+        "end": 1.612
+      },
+      {
+        "text": "ме?",
+        "start": 1.626,
+        "end": 1.735
+      }
+    ],
+    "translation": {
+      "ru": "Вчера проверили маршрут?",
+      "en": "Did you check the route yesterday?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.4847916666666667,
+    "end": 5.205291666666667,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 2.605,
+        "end": 2.849
+      },
+      {
+        "text": "қазір",
+        "start": 3.053,
+        "end": 3.502
+      },
+      {
+        "text": "картаны",
+        "start": 3.515,
+        "end": 4.004
+      },
+      {
+        "text": "түзетіп",
+        "start": 4.018,
+        "end": 4.439
+      },
+      {
+        "text": "жатырмыз.",
+        "start": 4.439,
+        "end": 4.955
+      }
+    ],
+    "translation": {
+      "ru": "Да, сейчас исправляем карту.",
+      "en": "Yes, we are correcting the map now."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қазір қай жұмыс жүріп жатыр?",
+        "choices": [
+          "Картаны түзету",
+          "Жолды тексеру",
+          "Сыныпқа көрсету"
+        ]
+      },
+      "ru": {
+        "question": "Чем заняты сейчас?",
+        "choices": [
+          "Исправляют карту",
+          "Проверяют путь",
+          "Показывают классу"
+        ]
+      },
+      "en": {
+        "question": "Which task is in progress?",
+        "choices": [
+          "Editing the map",
+          "Checking the route",
+          "Presenting to the class"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.705291666666667,
+    "end": 7.461166666666666,
+    "words": [
+      {
+        "text": "Ертең",
+        "start": 5.825,
+        "end": 6.246
+      },
+      {
+        "text": "не",
+        "start": 6.274,
+        "end": 6.437
+      },
+      {
+        "text": "істейсіңдер?",
+        "start": 6.45,
+        "end": 7.211
+      }
+    ],
+    "translation": {
+      "ru": "Что будете делать завтра?",
+      "en": "What will you do tomorrow?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.961166666666666,
+    "end": 10.124625,
+    "words": [
+      {
+        "text": "Ертең",
+        "start": 8.081,
+        "end": 8.475
+      },
+      {
+        "text": "оны",
+        "start": 8.502,
+        "end": 8.747
+      },
+      {
+        "text": "сыныпқа",
+        "start": 8.747,
+        "end": 9.182
+      },
+      {
+        "text": "көрсетеміз.",
+        "start": 9.182,
+        "end": 9.875
+      }
+    ],
+    "translation": {
+      "ru": "Завтра покажем её классу.",
+      "en": "We will show it to the class tomorrow."
+    }
+  }
+]

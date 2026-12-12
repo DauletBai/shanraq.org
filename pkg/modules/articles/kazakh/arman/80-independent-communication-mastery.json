@@ -1,0 +1,161 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.120625,
+    "words": [
+      {
+        "text": "Картада",
+        "start": 0.104,
+        "end": 0.553
+      },
+      {
+        "text": "кіреберіс",
+        "start": 0.553,
+        "end": 1.083
+      },
+      {
+        "text": "сол",
+        "start": 1.083,
+        "end": 1.3
+      },
+      {
+        "text": "жақта",
+        "start": 1.314,
+        "end": 1.653
+      },
+      {
+        "text": "ғой.",
+        "start": 1.68,
+        "end": 1.871
+      }
+    ],
+    "translation": {
+      "ru": "На карте вход слева, верно?",
+      "en": "The map shows the entrance on the left, right?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.620625,
+    "end": 6.074875,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 2.741,
+        "end": 2.836
+      },
+      {
+        "text": "бірақ",
+        "start": 3.284,
+        "end": 3.502
+      },
+      {
+        "text": "жаңа",
+        "start": 3.583,
+        "end": 3.896
+      },
+      {
+        "text": "хабарда",
+        "start": 3.923,
+        "end": 4.412
+      },
+      {
+        "text": "оң",
+        "start": 4.548,
+        "end": 4.874
+      },
+      {
+        "text": "жақ",
+        "start": 4.874,
+        "end": 5.132
+      },
+      {
+        "text": "деп",
+        "start": 5.146,
+        "end": 5.268
+      },
+      {
+        "text": "жазылған.",
+        "start": 5.268,
+        "end": 5.825
+      }
+    ],
+    "translation": {
+      "ru": "Да, но в новом объявлении указано справа.",
+      "en": "Yes, but the new notice says on the right."
+    }
+  },
+  {
+    "role": "A",
+    "start": 6.574875,
+    "end": 8.656875,
+    "words": [
+      {
+        "text": "Өзгеріс",
+        "start": 6.695,
+        "end": 7.17
+      },
+      {
+        "text": "қашан",
+        "start": 7.211,
+        "end": 7.619
+      },
+      {
+        "text": "күшіне",
+        "start": 7.619,
+        "end": 7.972
+      },
+      {
+        "text": "енеді?",
+        "start": 7.972,
+        "end": 8.407
+      }
+    ],
+    "translation": {
+      "ru": "Когда изменение вступит в силу?",
+      "en": "When does the change take effect?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 9.156875,
+    "end": 13.427416666666666,
+    "words": [
+      {
+        "text": "Күні",
+        "start": 9.277,
+        "end": 9.508
+      },
+      {
+        "text": "белгісіз.",
+        "start": 9.521,
+        "end": 10.119
+      },
+      {
+        "text": "Нақтылап",
+        "start": 11.207,
+        "end": 11.615
+      },
+      {
+        "text": "барып",
+        "start": 11.669,
+        "end": 11.914
+      },
+      {
+        "text": "картаны",
+        "start": 11.968,
+        "end": 12.43
+      },
+      {
+        "text": "жаңартамыз.",
+        "start": 12.43,
+        "end": 13.177
+      }
+    ],
+    "translation": {
+      "ru": "Дата неизвестна. Сначала уточним, потом обновим карту.",
+      "en": "The date is unknown. We will check before updating the map."
+    }
+  }
+]

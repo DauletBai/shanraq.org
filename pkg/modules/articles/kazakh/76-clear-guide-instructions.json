@@ -1,0 +1,162 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.2972916666666667,
+    "words": [
+      {
+        "text": "Бірінші",
+        "start": 0.104,
+        "end": 0.512
+      },
+      {
+        "text": "қадамды",
+        "start": 0.512,
+        "end": 0.987
+      },
+      {
+        "text": "қалай",
+        "start": 0.988,
+        "end": 1.341
+      },
+      {
+        "text": "түсіндіреміз?",
+        "start": 1.341,
+        "end": 2.047
+      }
+    ],
+    "translation": {
+      "ru": "Как объяснить первый шаг?",
+      "en": "How do we explain the first step?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.7972916666666667,
+    "end": 5.409125,
+    "words": [
+      {
+        "text": "Аялдаманың",
+        "start": 2.917,
+        "end": 3.529
+      },
+      {
+        "text": "атауын",
+        "start": 3.556,
+        "end": 3.963
+      },
+      {
+        "text": "тексеріңіз",
+        "start": 3.963,
+        "end": 4.548
+      },
+      {
+        "text": "деп",
+        "start": 4.548,
+        "end": 4.67
+      },
+      {
+        "text": "жазайық.",
+        "start": 4.67,
+        "end": 5.159
+      }
+    ],
+    "translation": {
+      "ru": "Напишем, что нужно проверить название остановки.",
+      "en": "Let us say to check the name of the stop."
+    },
+    "listening": {
+      "kz": {
+        "question": "Алдымен нені тексереді?",
+        "choices": [
+          "Аялдама атауын",
+          "Билет бағасын",
+          "Үй нөмірін"
+        ]
+      },
+      "ru": {
+        "question": "Что проверить вначале?",
+        "choices": [
+          "Название остановки",
+          "Цену билета",
+          "Номер дома"
+        ]
+      },
+      "en": {
+        "question": "What should you check first?",
+        "choices": [
+          "Stop name",
+          "Ticket price",
+          "House number"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.909125,
+    "end": 7.447625,
+    "words": [
+      {
+        "text": "Содан",
+        "start": 6.029,
+        "end": 6.247
+      },
+      {
+        "text": "кейін",
+        "start": 6.328,
+        "end": 6.627
+      },
+      {
+        "text": "не",
+        "start": 6.627,
+        "end": 6.763
+      },
+      {
+        "text": "істейді?",
+        "start": 6.804,
+        "end": 7.198
+      }
+    ],
+    "translation": {
+      "ru": "Что делают потом?",
+      "en": "What do they do next?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.947625,
+    "end": 9.852916666666667,
+    "words": [
+      {
+        "text": "Мектеп",
+        "start": 8.068,
+        "end": 8.285
+      },
+      {
+        "text": "жаққа",
+        "start": 8.339,
+        "end": 8.679
+      },
+      {
+        "text": "қарай",
+        "start": 8.693,
+        "end": 8.978
+      },
+      {
+        "text": "тура",
+        "start": 9.005,
+        "end": 9.263
+      },
+      {
+        "text": "жүреді.",
+        "start": 9.263,
+        "end": 9.603
+      }
+    ],
+    "translation": {
+      "ru": "Идут прямо в сторону школы.",
+      "en": "Walk straight towards the school."
+    }
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.90325,
+    "words": [
+      {
+        "text": "Маған",
+        "start": 0.104,
+        "end": 0.471
+      },
+      {
+        "text": "көмектесе",
+        "start": 0.471,
+        "end": 1.042
+      },
+      {
+        "text": "аласыз",
+        "start": 1.055,
+        "end": 1.49
+      },
+      {
+        "text": "ба?",
+        "start": 1.517,
+        "end": 1.653
+      }
+    ],
+    "translation": {
+      "ru": "Можете мне помочь?",
+      "en": "Could you help me?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.40325,
+    "end": 3.901,
+    "words": [
+      {
+        "text": "Әрине,",
+        "start": 2.523,
+        "end": 2.89
+      },
+      {
+        "text": "не",
+        "start": 3.026,
+        "end": 3.243
+      },
+      {
+        "text": "болды?",
+        "start": 3.257,
+        "end": 3.651
+      }
+    ],
+    "translation": {
+      "ru": "Конечно, в чём дело?",
+      "en": "Of course, what happened?"
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.401,
+    "end": 6.455791666666666,
+    "words": [
+      {
+        "text": "Мына",
+        "start": 4.521,
+        "end": 4.806
+      },
+      {
+        "text": "сөмкені",
+        "start": 4.806,
+        "end": 5.295
+      },
+      {
+        "text": "көтерісіңізші.",
+        "start": 5.295,
+        "end": 6.206
+      }
+    ],
+    "translation": {
+      "ru": "Помогите поднять эту сумку.",
+      "en": "Please help me lift this bag."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қандай көмек керек?",
+        "choices": [
+          "Сөмкені көтеру",
+          "Есікті ашу",
+          "Жолды көрсету"
+        ]
+      },
+      "ru": {
+        "question": "О чём просят?",
+        "choices": [
+          "Поднять сумку",
+          "Открыть дверь",
+          "Показать дорогу"
+        ]
+      },
+      "en": {
+        "question": "What help is needed?",
+        "choices": [
+          "Lift a bag",
+          "Open a door",
+          "Give directions"
+        ]
+      }
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.955791666666666,
+    "end": 8.779583333333333,
+    "words": [
+      {
+        "text": "Жақсы,",
+        "start": 7.076,
+        "end": 7.565
+      },
+      {
+        "text": "бірге",
+        "start": 7.619,
+        "end": 7.918
+      },
+      {
+        "text": "көтерейік.",
+        "start": 7.918,
+        "end": 8.53
+      }
+    ],
+    "translation": {
+      "ru": "Хорошо, давайте поднимем вместе.",
+      "en": "Sure, let us lift it together."
+    }
+  }
+]

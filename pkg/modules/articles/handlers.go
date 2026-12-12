@@ -602,21 +602,22 @@ func (m *Module) handleHome(w http.ResponseWriter, r *http.Request) {
 // ArticlePage is the template context for a single article.
 type ArticlePage struct {
 	Base
-	ArticleID     string
-	Slug          string
-	Title         string
-	Summary       string
-	AuthorName    string
-	AuthorID      string // for the byline link to /author/{id}
-	ServedLang    string
-	RequestedLang string
-	Body          interface{}
-	EnglishTheory template.HTML
-	Published     *time.Time
-	Updated       *time.Time // last edit, for dateModified in the article JSON-LD
-	Views         int64
-	AIAuthor      bool
-	Translated    bool
+	ArticleID      string
+	Slug           string
+	Title          string
+	Summary        string
+	AuthorName     string
+	AuthorID       string // for the byline link to /author/{id}
+	ServedLang     string
+	RequestedLang  string
+	Body           interface{}
+	LanguageTheory template.HTML
+	KazakhPractice bool
+	Published      *time.Time
+	Updated        *time.Time // last edit, for dateModified in the article JSON-LD
+	Views          int64
+	AIAuthor       bool
+	Translated     bool
 
 	// OrgName, OrgKind and OrgOfficial describe the organisation this was
 	// published on behalf of, when the account has a verified one. Empty
@@ -846,9 +847,13 @@ func (m *Module) handleArticle(w http.ResponseWriter, r *http.Request) {
 			page.CheckInformatics = true
 		case CodeKazakh:
 			page.CheckKazakh = true
+			if place.Series.Slug == "kazakh-language" {
+				page.KazakhPractice = true
+				page.LanguageTheory, page.Body = splitKazakhLesson(rendered)
+			}
 		case CodeEnglish:
 			page.CheckEnglish = true
-			page.EnglishTheory, page.Body = splitEnglishLesson(rendered)
+			page.LanguageTheory, page.Body = splitEnglishLesson(rendered)
 		}
 	}
 	if lessonExercise(tr.BodyMD) != "" && !rustSelfCheck {

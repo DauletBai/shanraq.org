@@ -1,0 +1,96 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.2635833333333333,
+    "words": [
+      {
+        "text": "Сіз",
+        "start": 0.103,
+        "end": 0.348
+      },
+      {
+        "text": "қайдансыз?",
+        "start": 0.348,
+        "end": 1.014
+      }
+    ],
+    "translation": {
+      "ru": "Откуда вы?",
+      "en": "Where are you from?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.7635833333333333,
+    "end": 3.153958333333333,
+    "words": [
+      {
+        "text": "Мен",
+        "start": 1.884,
+        "end": 2.128
+      },
+      {
+        "text": "Қостанайданмын.",
+        "start": 2.128,
+        "end": 3.093
+      }
+    ],
+    "translation": {
+      "ru": "Я из Костаная.",
+      "en": "I am from Kostanay."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.653958333333333,
+    "end": 5.058875,
+    "words": [
+      {
+        "text": "Сіз",
+        "start": 3.654,
+        "end": 3.939
+      },
+      {
+        "text": "мұғалімсіз",
+        "start": 3.939,
+        "end": 4.632
+      },
+      {
+        "text": "бе?",
+        "start": 4.632,
+        "end": 4.809
+      }
+    ],
+    "translation": {
+      "ru": "Вы учитель?",
+      "en": "Are you a teacher?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 5.558875,
+    "end": 7.043,
+    "words": [
+      {
+        "text": "Жоқ,",
+        "start": 5.679,
+        "end": 5.842
+      },
+      {
+        "text": "мен",
+        "start": 6.005,
+        "end": 6.209
+      },
+      {
+        "text": "оқушымын.",
+        "start": 6.209,
+        "end": 6.793
+      }
+    ],
+    "translation": {
+      "ru": "Нет, я учусь в школе.",
+      "en": "No, I am a school student."
+    }
+  }
+]

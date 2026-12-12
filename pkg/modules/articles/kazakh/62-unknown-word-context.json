@@ -1,0 +1,162 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.443375,
+    "words": [
+      {
+        "text": "Жолда",
+        "start": 0.12,
+        "end": 0.392
+      },
+      {
+        "text": "өткел",
+        "start": 0.46,
+        "end": 0.827
+      },
+      {
+        "text": "бар",
+        "start": 0.84,
+        "end": 1.071
+      },
+      {
+        "text": "ма?",
+        "start": 1.098,
+        "end": 1.193
+      }
+    ],
+    "translation": {
+      "ru": "На пути есть переход?",
+      "en": "Is there a crossing on the way?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.943375,
+    "end": 3.223708333333333,
+    "words": [
+      {
+        "text": "Өткел",
+        "start": 2.063,
+        "end": 2.335
+      },
+      {
+        "text": "деген",
+        "start": 2.417,
+        "end": 2.756
+      },
+      {
+        "text": "не?",
+        "start": 2.756,
+        "end": 2.974
+      }
+    ],
+    "translation": {
+      "ru": "Что значит «өткел»?",
+      "en": "What does “өткел” mean?"
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.723708333333333,
+    "end": 6.634458333333333,
+    "words": [
+      {
+        "text": "Адамдар",
+        "start": 3.844,
+        "end": 4.211
+      },
+      {
+        "text": "жолдың",
+        "start": 4.265,
+        "end": 4.632
+      },
+      {
+        "text": "арғы",
+        "start": 4.632,
+        "end": 4.958
+      },
+      {
+        "text": "бетіне",
+        "start": 4.958,
+        "end": 5.365
+      },
+      {
+        "text": "сол",
+        "start": 5.393,
+        "end": 5.624
+      },
+      {
+        "text": "жерден",
+        "start": 5.624,
+        "end": 6.058
+      },
+      {
+        "text": "өтеді.",
+        "start": 6.058,
+        "end": 6.384
+      }
+    ],
+    "translation": {
+      "ru": "Там люди переходят на другую сторону дороги.",
+      "en": "People use it to get to the other side of the road."
+    },
+    "listening": {
+      "kz": {
+        "question": "Өткел не үшін керек?",
+        "choices": [
+          "Жолдан өтуге",
+          "Көлік күтуге",
+          "Демалуға"
+        ]
+      },
+      "ru": {
+        "question": "Для чего нужен переход?",
+        "choices": [
+          "Перейти дорогу",
+          "Ждать транспорт",
+          "Отдохнуть"
+        ]
+      },
+      "en": {
+        "question": "What is a crossing for?",
+        "choices": [
+          "Crossing a road",
+          "Waiting for transport",
+          "Resting"
+        ]
+      }
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.134458333333333,
+    "end": 9.5425,
+    "words": [
+      {
+        "text": "Түсіндім,",
+        "start": 7.254,
+        "end": 7.73
+      },
+      {
+        "text": "оны",
+        "start": 7.839,
+        "end": 8.138
+      },
+      {
+        "text": "картаға",
+        "start": 8.138,
+        "end": 8.627
+      },
+      {
+        "text": "белгілейік.",
+        "start": 8.64,
+        "end": 9.292
+      }
+    ],
+    "translation": {
+      "ru": "Понятно, отметим его на карте.",
+      "en": "I see, let us mark it on the map."
+    }
+  }
+]

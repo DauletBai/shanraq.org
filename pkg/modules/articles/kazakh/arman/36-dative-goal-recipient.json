@@ -1,0 +1,101 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.467375,
+    "words": [
+      {
+        "text": "Қайда",
+        "start": 0.103,
+        "end": 0.416
+      },
+      {
+        "text": "бара",
+        "start": 0.416,
+        "end": 0.674
+      },
+      {
+        "text": "жатырсың?",
+        "start": 0.674,
+        "end": 1.217
+      }
+    ],
+    "translation": {
+      "ru": "Куда ты идёшь?",
+      "en": "Where are you going?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.967375,
+    "end": 3.5737916666666667,
+    "words": [
+      {
+        "text": "Поштаға",
+        "start": 2.087,
+        "end": 2.577
+      },
+      {
+        "text": "бара",
+        "start": 2.577,
+        "end": 2.767
+      },
+      {
+        "text": "жатырмын.",
+        "start": 2.794,
+        "end": 3.324
+      }
+    ],
+    "translation": {
+      "ru": "На почту.",
+      "en": "I am going to the post office."
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.073791666666667,
+    "end": 5.666625,
+    "words": [
+      {
+        "text": "Кімге",
+        "start": 4.194,
+        "end": 4.547
+      },
+      {
+        "text": "хат",
+        "start": 4.574,
+        "end": 4.873
+      },
+      {
+        "text": "жібересің?",
+        "start": 4.873,
+        "end": 5.417
+      }
+    ],
+    "translation": {
+      "ru": "Кому отправишь письмо?",
+      "en": "Who will you send a letter to?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.166625,
+    "end": 7.474125,
+    "words": [
+      {
+        "text": "Әжеме",
+        "start": 6.287,
+        "end": 6.531
+      },
+      {
+        "text": "жіберемін.",
+        "start": 6.626,
+        "end": 7.224
+      }
+    ],
+    "translation": {
+      "ru": "Отправлю бабушке.",
+      "en": "I will send it to Grandma."
+    }
+  }
+]

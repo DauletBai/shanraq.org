@@ -1,0 +1,142 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.9868333333333332,
+    "words": [
+      {
+        "text": "Жолды",
+        "start": 0.12,
+        "end": 0.419
+      },
+      {
+        "text": "қай",
+        "start": 0.473,
+        "end": 0.718
+      },
+      {
+        "text": "жерден",
+        "start": 0.718,
+        "end": 1.139
+      },
+      {
+        "text": "бастаймыз?",
+        "start": 1.139,
+        "end": 1.737
+      }
+    ],
+    "translation": {
+      "ru": "Откуда начнём путь?",
+      "en": "Where do we start?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.4868333333333332,
+    "end": 3.9030416666666667,
+    "words": [
+      {
+        "text": "Алаңнан",
+        "start": 2.607,
+        "end": 2.987
+      },
+      {
+        "text": "бастаймыз.",
+        "start": 3.014,
+        "end": 3.653
+      }
+    ],
+    "translation": {
+      "ru": "Начнём с площади.",
+      "en": "We start at the square."
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.403041666666667,
+    "end": 6.566541666666667,
+    "words": [
+      {
+        "text": "Өзенге",
+        "start": 4.523,
+        "end": 4.863
+      },
+      {
+        "text": "дейін",
+        "start": 4.917,
+        "end": 5.202
+      },
+      {
+        "text": "жаяу",
+        "start": 5.325,
+        "end": 5.651
+      },
+      {
+        "text": "барамыз",
+        "start": 5.664,
+        "end": 6.181
+      },
+      {
+        "text": "ба?",
+        "start": 6.181,
+        "end": 6.317
+      }
+    ],
+    "translation": {
+      "ru": "До реки дойдём пешком?",
+      "en": "Do we walk all the way to the river?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.066541666666667,
+    "end": 8.890333333333333,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 7.187,
+        "end": 7.404
+      },
+      {
+        "text": "көпірде",
+        "start": 7.485,
+        "end": 7.961
+      },
+      {
+        "text": "кездесеміз.",
+        "start": 7.975,
+        "end": 8.64
+      }
+    ],
+    "translation": {
+      "ru": "Да, встретимся на мосту.",
+      "en": "Yes, we will meet on the bridge."
+    },
+    "listening": {
+      "kz": {
+        "question": "Кездесу орны қайда?",
+        "choices": [
+          "Көпірде",
+          "Алаңда",
+          "Мектепте"
+        ]
+      },
+      "ru": {
+        "question": "Где состоится встреча?",
+        "choices": [
+          "На мосту",
+          "На площади",
+          "В школе"
+        ]
+      },
+      "en": {
+        "question": "Where will they meet?",
+        "choices": [
+          "On the bridge",
+          "In the square",
+          "At school"
+        ]
+      }
+    }
+  }
+]

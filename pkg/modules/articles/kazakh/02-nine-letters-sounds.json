@@ -1,0 +1,127 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 0.925,
+    "words": [
+      {
+        "text": "Мынау",
+        "start": 0.104,
+        "end": 0.349
+      },
+      {
+        "text": "кім?",
+        "start": 0.471,
+        "end": 0.675
+      }
+    ],
+    "translation": {
+      "ru": "Кто это?",
+      "en": "Who is this?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 1.425,
+    "end": 2.678166666666667,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 1.545,
+        "end": 1.708
+      },
+      {
+        "text": "менің",
+        "start": 1.735,
+        "end": 2.034
+      },
+      {
+        "text": "әкем.",
+        "start": 2.034,
+        "end": 2.428
+      }
+    ],
+    "translation": {
+      "ru": "Это мой папа.",
+      "en": "This is my dad."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.178166666666667,
+    "end": 4.295416666666667,
+    "words": [
+      {
+        "text": "Ал",
+        "start": 3.298,
+        "end": 3.475
+      },
+      {
+        "text": "мынау",
+        "start": 3.475,
+        "end": 3.814
+      },
+      {
+        "text": "ше?",
+        "start": 3.828,
+        "end": 4.045
+      }
+    ],
+    "translation": {
+      "ru": "А это кто?",
+      "en": "And this person?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 4.795416666666667,
+    "end": 5.980666666666667,
+    "words": [
+      {
+        "text": "Бұл",
+        "start": 4.915,
+        "end": 5.106
+      },
+      {
+        "text": "менің",
+        "start": 5.119,
+        "end": 5.445
+      },
+      {
+        "text": "інім.",
+        "start": 5.445,
+        "end": 5.731
+      }
+    ],
+    "translation": {
+      "ru": "Это мой младший брат.",
+      "en": "This is my younger brother."
+    },
+    "listening": {
+      "kz": {
+        "question": "Соңында кімді атады?",
+        "choices": [
+          "Інісін",
+          "Әкесін",
+          "Әжесін"
+        ]
+      },
+      "ru": {
+        "question": "Кого назвали последним?",
+        "choices": [
+          "Младшего брата",
+          "Папу",
+          "Бабушку"
+        ]
+      },
+      "en": {
+        "question": "Who was named last?",
+        "choices": [
+          "Younger brother",
+          "Dad",
+          "Grandma"
+        ]
+      }
+    }
+  }
+]

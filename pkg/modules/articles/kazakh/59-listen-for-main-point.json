@@ -1,0 +1,142 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.21575,
+    "words": [
+      {
+        "text": "Бүгін",
+        "start": 0.104,
+        "end": 0.417
+      },
+      {
+        "text": "кітапхана",
+        "start": 0.417,
+        "end": 0.987
+      },
+      {
+        "text": "ерте",
+        "start": 1.069,
+        "end": 1.463
+      },
+      {
+        "text": "жабылады.",
+        "start": 1.463,
+        "end": 1.966
+      }
+    ],
+    "translation": {
+      "ru": "Сегодня библиотека закрывается рано.",
+      "en": "The library closes early today."
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.71575,
+    "end": 3.9825416666666666,
+    "words": [
+      {
+        "text": "Оқу",
+        "start": 2.836,
+        "end": 3.121
+      },
+      {
+        "text": "залы",
+        "start": 3.175,
+        "end": 3.488
+      },
+      {
+        "text": "ше?",
+        "start": 3.488,
+        "end": 3.733
+      }
+    ],
+    "translation": {
+      "ru": "А читальный зал?",
+      "en": "What about the reading room?"
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.482541666666667,
+    "end": 6.211291666666667,
+    "words": [
+      {
+        "text": "Ол",
+        "start": 4.603,
+        "end": 4.847
+      },
+      {
+        "text": "төртке",
+        "start": 4.861,
+        "end": 5.295
+      },
+      {
+        "text": "дейін",
+        "start": 5.295,
+        "end": 5.567
+      },
+      {
+        "text": "ашық.",
+        "start": 5.567,
+        "end": 5.961
+      }
+    ],
+    "translation": {
+      "ru": "Он открыт до четырёх.",
+      "en": "It is open until four."
+    },
+    "listening": {
+      "kz": {
+        "question": "Оқу залы нешеде жабылады?",
+        "choices": [
+          "16:00",
+          "15:00",
+          "17:00"
+        ]
+      },
+      "ru": {
+        "question": "Когда закрывается читальный зал?",
+        "choices": [
+          "16:00",
+          "15:00",
+          "17:00"
+        ]
+      },
+      "en": {
+        "question": "When does the reading room close?",
+        "choices": [
+          "16:00",
+          "15:00",
+          "17:00"
+        ]
+      }
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.711291666666667,
+    "end": 8.141125,
+    "words": [
+      {
+        "text": "Онда",
+        "start": 6.831,
+        "end": 7.13
+      },
+      {
+        "text": "үште",
+        "start": 7.171,
+        "end": 7.483
+      },
+      {
+        "text": "келейік.",
+        "start": 7.497,
+        "end": 7.891
+      }
+    ],
+    "translation": {
+      "ru": "Тогда придём в три.",
+      "en": "Then let us come at three."
+    }
+  }
+]

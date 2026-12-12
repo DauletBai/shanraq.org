@@ -1,0 +1,127 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.66075,
+    "words": [
+      {
+        "text": "Қалаға",
+        "start": 0.12,
+        "end": 0.392
+      },
+      {
+        "text": "кіммен",
+        "start": 0.514,
+        "end": 0.84
+      },
+      {
+        "text": "барасың?",
+        "start": 0.84,
+        "end": 1.411
+      }
+    ],
+    "translation": {
+      "ru": "С кем поедешь в город?",
+      "en": "Who are you going to town with?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.16075,
+    "end": 3.4546666666666668,
+    "words": [
+      {
+        "text": "Ағаммен",
+        "start": 2.281,
+        "end": 2.729
+      },
+      {
+        "text": "барамын.",
+        "start": 2.797,
+        "end": 3.205
+      }
+    ],
+    "translation": {
+      "ru": "Со старшим братом.",
+      "en": "With my older brother."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.9546666666666668,
+    "end": 5.561083333333333,
+    "words": [
+      {
+        "text": "Көлікпен",
+        "start": 4.075,
+        "end": 4.523
+      },
+      {
+        "text": "барасыңдар",
+        "start": 4.523,
+        "end": 5.162
+      },
+      {
+        "text": "ма?",
+        "start": 5.189,
+        "end": 5.311
+      }
+    ],
+    "translation": {
+      "ru": "Вы поедете на машине?",
+      "en": "Are you going by car?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.061083333333333,
+    "end": 7.912041666666667,
+    "words": [
+      {
+        "text": "Жоқ,",
+        "start": 6.181,
+        "end": 6.466
+      },
+      {
+        "text": "пойызбен",
+        "start": 6.561,
+        "end": 7.132
+      },
+      {
+        "text": "барамыз.",
+        "start": 7.132,
+        "end": 7.662
+      }
+    ],
+    "translation": {
+      "ru": "Нет, поедем на поезде.",
+      "en": "No, we are going by train."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қалай барады?",
+        "choices": [
+          "Пойызбен",
+          "Автобуспен",
+          "Көлікпен"
+        ]
+      },
+      "ru": {
+        "question": "На чём поедут?",
+        "choices": [
+          "На поезде",
+          "На автобусе",
+          "На машине"
+        ]
+      },
+      "en": {
+        "question": "How will they travel?",
+        "choices": [
+          "By train",
+          "By bus",
+          "By car"
+        ]
+      }
+    }
+  }
+]

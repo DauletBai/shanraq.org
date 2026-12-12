@@ -1,0 +1,121 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.6179166666666667,
+    "words": [
+      {
+        "text": "Құжатты",
+        "start": 0.104,
+        "end": 0.553
+      },
+      {
+        "text": "тексердіңіз",
+        "start": 0.553,
+        "end": 1.205
+      },
+      {
+        "text": "бе?",
+        "start": 1.218,
+        "end": 1.368
+      }
+    ],
+    "translation": {
+      "ru": "Вы проверили документ?",
+      "en": "Did you check the document?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.1179166666666664,
+    "end": 4.566708333333334,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 2.238,
+        "end": 2.55
+      },
+      {
+        "text": "тегімде",
+        "start": 2.741,
+        "end": 3.311
+      },
+      {
+        "text": "бір",
+        "start": 3.42,
+        "end": 3.583
+      },
+      {
+        "text": "әріп",
+        "start": 3.637,
+        "end": 3.95
+      },
+      {
+        "text": "қате.",
+        "start": 3.963,
+        "end": 4.317
+      }
+    ],
+    "translation": {
+      "ru": "Да, в моей фамилии ошибка в одной букве.",
+      "en": "Yes, one letter in my surname is wrong."
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.066708333333334,
+    "end": 6.76825,
+    "words": [
+      {
+        "text": "Туған",
+        "start": 5.187,
+        "end": 5.581
+      },
+      {
+        "text": "күніңіз",
+        "start": 5.581,
+        "end": 6.029
+      },
+      {
+        "text": "дұрыс",
+        "start": 6.043,
+        "end": 6.342
+      },
+      {
+        "text": "па?",
+        "start": 6.369,
+        "end": 6.518
+      }
+    ],
+    "translation": {
+      "ru": "Дата рождения верная?",
+      "en": "Is your date of birth correct?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.26825,
+    "end": 9.350166666666667,
+    "words": [
+      {
+        "text": "Иә,",
+        "start": 7.388,
+        "end": 7.728
+      },
+      {
+        "text": "оны",
+        "start": 7.905,
+        "end": 8.231
+      },
+      {
+        "text": "өзгертпеңіз.",
+        "start": 8.244,
+        "end": 9.1
+      }
+    ],
+    "translation": {
+      "ru": "Да, её не меняйте.",
+      "en": "Yes, please leave it as it is."
+    }
+  }
+]

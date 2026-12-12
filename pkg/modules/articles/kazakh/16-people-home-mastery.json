@@ -1,0 +1,137 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.647125,
+    "words": [
+      {
+        "text": "Үйде",
+        "start": 0.12,
+        "end": 0.351
+      },
+      {
+        "text": "неше",
+        "start": 0.432,
+        "end": 0.772
+      },
+      {
+        "text": "бөлме",
+        "start": 0.772,
+        "end": 1.139
+      },
+      {
+        "text": "бар?",
+        "start": 1.166,
+        "end": 1.397
+      }
+    ],
+    "translation": {
+      "ru": "Сколько комнат в доме?",
+      "en": "How many rooms are there at home?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.147125,
+    "end": 3.359541666666667,
+    "words": [
+      {
+        "text": "Үш",
+        "start": 2.267,
+        "end": 2.444
+      },
+      {
+        "text": "бөлме",
+        "start": 2.457,
+        "end": 2.824
+      },
+      {
+        "text": "бар.",
+        "start": 2.851,
+        "end": 3.11
+      }
+    ],
+    "translation": {
+      "ru": "Три комнаты.",
+      "en": "There are three rooms."
+    }
+  },
+  {
+    "role": "A",
+    "start": 3.859541666666667,
+    "end": 5.221416666666666,
+    "words": [
+      {
+        "text": "Балалар",
+        "start": 3.98,
+        "end": 4.251
+      },
+      {
+        "text": "қай",
+        "start": 4.401,
+        "end": 4.55
+      },
+      {
+        "text": "бөлмеде?",
+        "start": 4.577,
+        "end": 4.971
+      }
+    ],
+    "translation": {
+      "ru": "В какой комнате дети?",
+      "en": "Which room are the children in?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 5.721416666666666,
+    "end": 7.246291666666667,
+    "words": [
+      {
+        "text": "Олар",
+        "start": 5.841,
+        "end": 6.14
+      },
+      {
+        "text": "қонақ",
+        "start": 6.14,
+        "end": 6.507
+      },
+      {
+        "text": "бөлмеде.",
+        "start": 6.507,
+        "end": 6.996
+      }
+    ],
+    "translation": {
+      "ru": "Они в гостиной.",
+      "en": "They are in the living room."
+    },
+    "listening": {
+      "kz": {
+        "question": "Балаларды қайдан табамыз?",
+        "choices": [
+          "Қонақ бөлмеден",
+          "Асүйден",
+          "Ауладан"
+        ]
+      },
+      "ru": {
+        "question": "Где искать детей?",
+        "choices": [
+          "В гостиной",
+          "На кухне",
+          "Во дворе"
+        ]
+      },
+      "en": {
+        "question": "Where should we look for the children?",
+        "choices": [
+          "Living room",
+          "Kitchen",
+          "Yard"
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,157 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.1478333333333333,
+    "words": [
+      {
+        "text": "Сен",
+        "start": 0.104,
+        "end": 0.39
+      },
+      {
+        "text": "кеше",
+        "start": 0.39,
+        "end": 0.689
+      },
+      {
+        "text": "жаттығуға",
+        "start": 0.689,
+        "end": 1.327
+      },
+      {
+        "text": "бардың",
+        "start": 1.341,
+        "end": 1.776
+      },
+      {
+        "text": "ба?",
+        "start": 1.776,
+        "end": 1.898
+      }
+    ],
+    "translation": {
+      "ru": "Ты вчера ходил на тренировку?",
+      "en": "Did you go to practice yesterday?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.6478333333333333,
+    "end": 4.553166666666667,
+    "words": [
+      {
+        "text": "Жоқ,",
+        "start": 2.768,
+        "end": 3.012
+      },
+      {
+        "text": "кеше",
+        "start": 3.08,
+        "end": 3.515
+      },
+      {
+        "text": "барған",
+        "start": 3.515,
+        "end": 3.909
+      },
+      {
+        "text": "жоқпын.",
+        "start": 3.909,
+        "end": 4.303
+      }
+    ],
+    "translation": {
+      "ru": "Нет, вчера не ходил.",
+      "en": "No, I did not go yesterday."
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.053166666666667,
+    "end": 6.686791666666666,
+    "words": [
+      {
+        "text": "Бүгін",
+        "start": 5.173,
+        "end": 5.486
+      },
+      {
+        "text": "де",
+        "start": 5.499,
+        "end": 5.622
+      },
+      {
+        "text": "бармайсың",
+        "start": 5.635,
+        "end": 6.287
+      },
+      {
+        "text": "ба?",
+        "start": 6.287,
+        "end": 6.437
+      }
+    ],
+    "translation": {
+      "ru": "Сегодня тоже не пойдёшь?",
+      "en": "Are you skipping today too?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 7.186791666666666,
+    "end": 9.227958333333333,
+    "words": [
+      {
+        "text": "Бүгін",
+        "start": 7.307,
+        "end": 7.592
+      },
+      {
+        "text": "міндетті",
+        "start": 7.619,
+        "end": 8.108
+      },
+      {
+        "text": "түрде",
+        "start": 8.108,
+        "end": 8.448
+      },
+      {
+        "text": "барамын.",
+        "start": 8.462,
+        "end": 8.978
+      }
+    ],
+    "translation": {
+      "ru": "Сегодня обязательно пойду.",
+      "en": "I will definitely go today."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қашан барады?",
+        "choices": [
+          "Бүгін",
+          "Кеше",
+          "Ертең"
+        ]
+      },
+      "ru": {
+        "question": "Когда пойдёт?",
+        "choices": [
+          "Сегодня",
+          "Вчера",
+          "Завтра"
+        ]
+      },
+      "en": {
+        "question": "When will the speaker go?",
+        "choices": [
+          "Today",
+          "Yesterday",
+          "Tomorrow"
+        ]
+      }
+    }
+  }
+]

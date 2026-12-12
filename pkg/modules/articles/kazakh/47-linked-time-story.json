@@ -1,0 +1,137 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 1.685875,
+    "words": [
+      {
+        "text": "Алдымен",
+        "start": 0.118,
+        "end": 0.526
+      },
+      {
+        "text": "қайда",
+        "start": 0.539,
+        "end": 0.865
+      },
+      {
+        "text": "бардыңдар?",
+        "start": 0.865,
+        "end": 1.436
+      }
+    ],
+    "translation": {
+      "ru": "Куда вы пошли сначала?",
+      "en": "Where did you go first?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.185875,
+    "end": 3.9145833333333333,
+    "words": [
+      {
+        "text": "Алдымен",
+        "start": 2.306,
+        "end": 2.741
+      },
+      {
+        "text": "базарға",
+        "start": 2.741,
+        "end": 3.216
+      },
+      {
+        "text": "бардық.",
+        "start": 3.216,
+        "end": 3.665
+      }
+    ],
+    "translation": {
+      "ru": "Сначала пошли на рынок.",
+      "en": "We went to the market first."
+    }
+  },
+  {
+    "role": "A",
+    "start": 4.414583333333334,
+    "end": 5.871583333333334,
+    "words": [
+      {
+        "text": "Базардан",
+        "start": 4.535,
+        "end": 5.092
+      },
+      {
+        "text": "кейін",
+        "start": 5.092,
+        "end": 5.363
+      },
+      {
+        "text": "ше?",
+        "start": 5.377,
+        "end": 5.622
+      }
+    ],
+    "translation": {
+      "ru": "А после рынка?",
+      "en": "And after the market?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 6.371583333333334,
+    "end": 8.317708333333334,
+    "words": [
+      {
+        "text": "Содан",
+        "start": 6.492,
+        "end": 6.831
+      },
+      {
+        "text": "соң",
+        "start": 6.831,
+        "end": 7.049
+      },
+      {
+        "text": "әжемізге",
+        "start": 7.062,
+        "end": 7.633
+      },
+      {
+        "text": "бардық.",
+        "start": 7.647,
+        "end": 8.068
+      }
+    ],
+    "translation": {
+      "ru": "Затем навестили бабушку.",
+      "en": "Then we visited our grandmother."
+    },
+    "listening": {
+      "kz": {
+        "question": "Базардан кейін кімді көрді?",
+        "choices": [
+          "Әжесін",
+          "Ағасын",
+          "Досын"
+        ]
+      },
+      "ru": {
+        "question": "Кого навестили после рынка?",
+        "choices": [
+          "Бабушку",
+          "Брата",
+          "Друга"
+        ]
+      },
+      "en": {
+        "question": "Who did they visit after the market?",
+        "choices": [
+          "Grandma",
+          "A brother",
+          "A friend"
+        ]
+      }
+    }
+  }
+]

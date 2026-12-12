@@ -1,0 +1,167 @@
+[
+  {
+    "role": "A",
+    "start": 0.0,
+    "end": 2.3244583333333333,
+    "words": [
+      {
+        "text": "Мереке",
+        "start": 0.104,
+        "end": 0.553
+      },
+      {
+        "text": "күні",
+        "start": 0.566,
+        "end": 0.811
+      },
+      {
+        "text": "орталық",
+        "start": 0.824,
+        "end": 1.327
+      },
+      {
+        "text": "ашық",
+        "start": 1.368,
+        "end": 1.694
+      },
+      {
+        "text": "бола",
+        "start": 1.694,
+        "end": 1.925
+      },
+      {
+        "text": "ма?",
+        "start": 1.939,
+        "end": 2.074
+      }
+    ],
+    "translation": {
+      "ru": "Центр откроется в праздник?",
+      "en": "Will the centre be open on the holiday?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 2.8244583333333333,
+    "end": 5.151,
+    "words": [
+      {
+        "text": "Менде",
+        "start": 2.944,
+        "end": 3.271
+      },
+      {
+        "text": "тек",
+        "start": 3.284,
+        "end": 3.542
+      },
+      {
+        "text": "әдеттегі",
+        "start": 3.61,
+        "end": 4.181
+      },
+      {
+        "text": "кесте",
+        "start": 4.194,
+        "end": 4.616
+      },
+      {
+        "text": "бар.",
+        "start": 4.643,
+        "end": 4.901
+      }
+    ],
+    "translation": {
+      "ru": "У меня только обычное расписание.",
+      "en": "I only have the regular schedule."
+    },
+    "listening": {
+      "kz": {
+        "question": "Қай кесте қолда бар?",
+        "choices": [
+          "Әдеттегі",
+          "Мерекелік",
+          "Екеуі де"
+        ]
+      },
+      "ru": {
+        "question": "Какое расписание уже есть?",
+        "choices": [
+          "Обычное",
+          "Праздничное",
+          "Оба"
+        ]
+      },
+      "en": {
+        "question": "Which schedule is already available?",
+        "choices": [
+          "Regular",
+          "Holiday",
+          "Both"
+        ]
+      }
+    }
+  },
+  {
+    "role": "A",
+    "start": 5.651,
+    "end": 7.963958333333333,
+    "words": [
+      {
+        "text": "Мерекелік",
+        "start": 5.771,
+        "end": 6.328
+      },
+      {
+        "text": "кестені",
+        "start": 6.328,
+        "end": 6.858
+      },
+      {
+        "text": "қайдан",
+        "start": 6.858,
+        "end": 7.279
+      },
+      {
+        "text": "білеміз?",
+        "start": 7.293,
+        "end": 7.714
+      }
+    ],
+    "translation": {
+      "ru": "Где узнать праздничное расписание?",
+      "en": "Where can we find the holiday hours?"
+    }
+  },
+  {
+    "role": "B",
+    "start": 8.463958333333334,
+    "end": 10.953541666666666,
+    "words": [
+      {
+        "text": "Орталықтың",
+        "start": 8.584,
+        "end": 9.236
+      },
+      {
+        "text": "ресми",
+        "start": 9.25,
+        "end": 9.657
+      },
+      {
+        "text": "бетінен",
+        "start": 9.671,
+        "end": 10.092
+      },
+      {
+        "text": "тексерейік.",
+        "start": 10.092,
+        "end": 10.704
+      }
+    ],
+    "translation": {
+      "ru": "Проверим на официальной странице центра.",
+      "en": "Let us check the centre's official page."
+    }
+  }
+]
