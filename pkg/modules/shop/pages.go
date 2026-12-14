@@ -169,27 +169,30 @@ func validEmail(s string) bool {
 		strings.Contains(s[at:], ".")
 }
 
-// productLD describes the product to a search engine: what it is, what it looks
-// like, who publishes it — and what it costs, but only while it can actually be
-// bought. A price in structured data is a promise that the page can take money
-// for it; until an acquirer is connected, the honest markup is a product with
-// no offers rather than an offer nobody can accept.
+// Google requires an offer, review or aggregate rating for a Product snippet.
+// The shop has no reviews, so use the same eligibility check as the buy button.
+// https://developers.google.com/search/docs/appearance/structured-data/product-snippet
 func productLD(nonce, origin string, p Product, lang string) template.HTML {
+	url := absolute(origin, "/shop/"+p.Slug+"?lang="+lang)
 	ld := map[string]any{
 		"@context":    "https://schema.org",
-		"@type":       "Product",
 		"name":        p.TitleIn(lang),
 		"description": p.SummaryIn(lang),
-		"url":         absolute(origin, "/shop/"+p.Slug+"?lang="+lang),
-		"brand":       map[string]any{"@type": "Organization", "name": "Shanraq.org"},
-		"category":    p.Kind,
+		"url":         url,
 	}
 	if p.CoverURL != "" {
 		ld["image"] = absolute(origin, p.CoverURL)
 	}
 	if !p.OnSale() {
+		ld["@type"] = "WebPage"
+		if p.Kind == "book" {
+			ld["@type"] = "Book"
+		}
 		return site.JSONLD(nonce, ld)
 	}
+	ld["@type"] = "Product"
+	ld["brand"] = map[string]any{"@type": "Organization", "name": "Shanraq.org"}
+	ld["category"] = p.Kind
 	offers := make([]map[string]any, 0, len(p.Plans))
 	for _, pl := range p.Plans {
 		if !pl.Buyable() {
@@ -201,7 +204,7 @@ func productLD(nonce, origin string, p Product, lang string) template.HTML {
 			"price":         pl.Price,
 			"priceCurrency": currencyOr(p.Currency),
 			"availability":  "https://schema.org/InStock",
-			"url":           absolute(origin, "/shop/"+p.Slug+"?lang="+lang),
+			"url":           url,
 		})
 	}
 	ld["offers"] = offers

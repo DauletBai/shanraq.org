@@ -2,6 +2,7 @@ package shop
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -159,39 +160,63 @@ func TestAdminNeedsLeadership(t *testing.T) {
 	}
 }
 
-// Structured data is a claim a search engine will act on, so it may never
-// offer a price the page cannot take money for.
 func TestProductLD(t *testing.T) {
-	p := Product{
-		Slug: "go-book", Kind: "book", Status: StatusAnnounced, CoverURL: "/static/shop/c.jpg",
-		Title:   map[string]string{site.LangRU: "Книга"},
-		Summary: map[string]string{site.LangRU: "Кратко"},
-		Plans:   []Plan{{Code: "book", Price: 9900, Title: map[string]string{site.LangRU: "Книга"}}},
-	}
-	announced := string(productLD("n0nce", "https://shanraq.org", p, site.LangRU))
-	if !strings.Contains(announced, `"@type":"Product"`) || !strings.Contains(announced, "Книга") {
-		t.Errorf("product markup missing: %s", announced)
-	}
-	if strings.Contains(announced, "offers") || strings.Contains(announced, "9900") {
-		t.Errorf("a product that is not on sale must not publish an offer: %s", announced)
-	}
-	if !strings.Contains(announced, "https://shanraq.org/static/shop/c.jpg") {
-		t.Errorf("image must be absolute: %s", announced)
-	}
-
-	p.Status = StatusSelling
-	selling := string(productLD("n0nce", "https://shanraq.org", p, site.LangRU))
-	if !strings.Contains(selling, `"price":9900`) || !strings.Contains(selling, `"priceCurrency":"KZT"`) {
-		t.Errorf("a product on sale must publish its price: %s", selling)
-	}
-	if !strings.Contains(selling, "https://schema.org/InStock") {
-		t.Errorf("availability missing: %s", selling)
-	}
-
-	// The block is a script tag carrying this page's nonce, or the policy stops
-	// the crawler's browser from reading it.
-	if !strings.Contains(selling, `nonce="n0nce"`) || !strings.Contains(selling, "application/ld+json") {
-		t.Errorf("the block must be a nonced ld+json script: %s", selling)
+	const origin = "https://shanraq.org"
+	for _, tc := range []struct {
+		name, kind, status string
+		price              int64
+		wantType           string
+	}{
+		{"announced", "book", StatusAnnounced, 9900, "Book"},
+		{"paused", "book", StatusPaused, 9900, "Book"},
+		{"draft", "book", StatusDraft, 9900, "Book"},
+		{"unpriced", "book", StatusSelling, 0, "Book"},
+		{"other announcement", "bundle", StatusAnnounced, 9900, "WebPage"},
+		{"on sale", "book", StatusSelling, 9900, "Product"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			p := Product{
+				Slug: "go-book", Kind: tc.kind, Status: tc.status, CoverURL: "/static/shop/c.jpg",
+				Title:   map[string]string{"ru": "Книга", "kz": "Кітап", "en": "Book"},
+				Summary: map[string]string{"ru": "Кратко", "kz": "Қысқаша", "en": "Summary"},
+				Plans:   []Plan{{Code: "extra"}, {Code: "book", Price: tc.price}},
+			}
+			for _, lang := range site.Langs {
+				script := string(productLD("n0nce", origin, p, lang))
+				start, data, ok := strings.Cut(script, ">")
+				if !ok || !strings.Contains(start, `nonce="n0nce"`) ||
+					!strings.Contains(start, "application/ld+json") {
+					t.Fatalf("missing JSON-LD script or nonce: %s", script)
+				}
+				var ld map[string]any
+				if err := json.Unmarshal([]byte(strings.TrimSuffix(data, "</script>")), &ld); err != nil {
+					t.Fatal(err)
+				}
+				if ld["@type"] != tc.wantType || ld["name"] != p.Title[lang] ||
+					ld["description"] != p.Summary[lang] || ld["url"] != origin+"/shop/go-book?lang="+lang ||
+					ld["image"] != origin+p.CoverURL {
+					t.Fatalf("wrong %s markup: %s", lang, script)
+				}
+				if tc.wantType != "Product" {
+					for _, key := range []string{"offers", "review", "aggregateRating", "price", "brand", "category"} {
+						if _, found := ld[key]; found {
+							t.Errorf("unexpected %s in %s", key, script)
+						}
+					}
+					continue
+				}
+				offers, ok := ld["offers"].([]any)
+				if !ok || len(offers) != 1 {
+					t.Fatalf("expected only the priced plan: %s", script)
+				}
+				offer, ok := offers[0].(map[string]any)
+				if !ok || offer["@type"] != "Offer" || offer["price"] != float64(tc.price) ||
+					offer["priceCurrency"] != "KZT" || offer["availability"] != "https://schema.org/InStock" ||
+					offer["url"] != ld["url"] {
+					t.Errorf("invalid offer: %s", script)
+				}
+			}
+		})
 	}
 }
 
