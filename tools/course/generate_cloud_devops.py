@@ -185,7 +185,7 @@ AI can draft YAML or suggest a command. It does not take responsibility for down
 
 ## Why this matters in Kazakhstan
 
-Kazakhstan is turning strategic interest into physical infrastructure. In 2025 it launched the national Alem.Cloud cluster on NVIDIA H200 accelerators; the Ministry of Artificial Intelligence and Digital Development reported performance of about two exaflops at FP8. [Source: the Ministry's 2025 results](https://www.gov.kz/memleket/entities/maidd/press/news/details/1136177?lang=en).
+Kazakhstan is turning strategic interest into physical infrastructure. In 2025 it launched the national Alem.Cloud cluster on NVIDIA H200 accelerators; the Ministry of Artificial Intelligence and Digital Development reported performance of about two exaflops at FP8. [The Ministry's 2025 report (in Russian)](https://www.gov.kz/org/maidd/press/news/details/1136177?lang=ru).
 
 In 2026 the Government described digital infrastructure as a priority and announced agreements around the Data Center Valley in Ekibastuz. Its first 50 MW facility is under construction with commissioning announced for June 2027; the wider campus is being considered with capacity up to 1 GW. These are plans and construction milestones, so this course does not describe future capacity as already operating. [Source: Government project update](https://primeminister.kz/ru/news/olzhas-bektenov-provel-soveshchanie-o-hode-realizacii-proekta-dolina-codov-v-pavlodarskoy-oblasti-31770), [KAZAKH INVEST on the proposed 1 GW scale](https://invest.gov.kz/ru/amp/news/40804/).
 
