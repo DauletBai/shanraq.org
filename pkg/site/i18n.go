@@ -576,7 +576,18 @@ var messages = map[string]map[string]string{
 	// Our own product rather than the slot. It runs on the same unsold-inventory
 	// path as the rest, so it costs nothing and never displaces a paying order.
 	// Books use their covers as house advertising in unsold sidebar inventory.
-	"house.tartar_title": {"kz": "«Тартар и Я» — жаңа кітап", "ru": "«Тартар и Я» — новая книга", "en": "Tartar and I — a new book"},
+	"house.framework_title": {
+		"kz": "Shanraq · Go веб-фреймворкі",
+		"ru": "Shanraq · Веб-фреймворк на Go",
+		"en": "Shanraq · A Go web framework",
+	},
+	"house.framework_desc": {
+		"kz": "Go стандартты кітапханасымен API және веб-қосымшалар жасаңыз.",
+		"ru": "Создавайте API и веб-приложения со стандартной библиотекой Go.",
+		"en": "Build APIs and web apps with the Go standard library.",
+	},
+	"house.framework_cta": {"kz": "Shanraq.com сайтына өту", "ru": "Перейти на Shanraq.com", "en": "Explore Shanraq.com"},
+	"house.tartar_title":  {"kz": "«Тартар и Я» — жаңа кітап", "ru": "«Тартар и Я» — новая книга", "en": "Tartar and I — a new book"},
 	"house.tartar_desc": {
 		"kz": "Тіл жады мен Еуразия туралы авторлық эссе. Орысша үзінді тегін.",
 		"ru": "Авторское эссе о памяти языка и Евразии. Ознакомительный фрагмент бесплатный.",

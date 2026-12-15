@@ -1,7 +1,9 @@
 package articles
 
 import (
+	"image/png"
 	"net/http"
+	"os"
 	"strings"
 	"testing"
 )
@@ -40,6 +42,53 @@ func TestHomeSidebarCarriesTheAdSlotNotACopyOfTheHero(t *testing.T) {
 	// crawlers about a relationship that does not exist.
 	if strings.Contains(body, `href="/advertise" rel="nofollow sponsored`) {
 		t.Error("a house slide is marked as a sponsored outbound link")
+	}
+}
+
+func TestFrameworkSidebarUsesPortraitScreenshot(t *testing.T) {
+	slide := sidebarHouseAds(surfaceHome, LangEN)[0]
+	f, err := os.Open("../../../web" + slide.Image)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	size, err := png.DecodeConfig(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if size.Height <= size.Width {
+		t.Errorf("expected a portrait screenshot, got %dx%d", size.Width, size.Height)
+	}
+}
+
+func TestFrameworkLeadsOnlyHomeSidebar(t *testing.T) {
+	app := newTestApp(t)
+	for _, lang := range []string{LangRU, LangKZ, LangEN} {
+		body := app.do(http.MethodGet, "/?lang="+lang, nil).Body.String()
+		_, rest, found := strings.Cut(body, `data-ad-id="`)
+		if !found || !strings.HasPrefix(rest, `house-framework"`) || strings.Count(body, `data-ad-id="house-framework"`) != 1 {
+			t.Fatalf("%s: expected the framework to lead the home carousel once", lang)
+		}
+		slide, _, _ := strings.Cut(rest, "</a>")
+		ad := sidebarHouseAds(surfaceHome, lang)[0]
+		if !strings.Contains(body, `href="https://shanraq.com/" data-ad-id="house-framework"`) ||
+			!strings.Contains(slide, `src="/static/ads/shanraq-framework-home.png"`) ||
+			!strings.Contains(body, `data-ad-id="house-tartar"`) || !strings.Contains(body, `data-ad-id="house-book"`) {
+			t.Errorf("%s: incomplete home campaign", lang)
+		}
+		for _, text := range []string{ad.Title, ad.Price} {
+			if text == "" || strings.HasPrefix(text, "house.") || !strings.Contains(slide, text) {
+				t.Errorf("%s: missing framework copy %q", lang, text)
+			}
+		}
+	}
+	for _, path := range []string{"/?cat=sport", "/read/example", "/listings", "/shop"} {
+		req, _ := http.NewRequest(http.MethodGet, path, nil)
+		for _, ad := range sidebarHouseAds(adSurfaceFor(req), LangEN) {
+			if ad.AnalyticsID == "house-framework" {
+				t.Errorf("framework ad on %s", path)
+			}
+		}
 	}
 }
 

@@ -25,7 +25,7 @@ import (
 // crawlers and datacenter addresses, so any number quoted here would flatter.
 func houseAds(lang string) []Ad {
 	slides := []struct{ key, cta string }{
-		// The new manuscript opens the carousel with its free excerpt.
+		// Keep the two book previews together.
 		{"tartar", tartarSampleURL},
 		// The Go book remains available on the next slide.
 		{"book", "/shop/go-book"},
@@ -141,6 +141,17 @@ func adSurfaceFor(r *http.Request) string {
 	return ""
 }
 
+// The framework campaign only leads the unsold home sidebar.
+func sidebarHouseAds(surface, lang string) []Ad {
+	slides := houseAds(lang)
+	if surface != surfaceHome {
+		return slides
+	}
+	framework := houseSlide(lang, "framework", "https://shanraq.com/")
+	framework.Image = "/static/ads/shanraq-framework-home.png"
+	return append([]Ad{framework}, slides...)
+}
+
 // sidebarAds serves the paid placements booked for this page's zone, falling
 // back to the house slides when none are running. It used to return nil on an
 // unsold surface, which is why the slot never appeared at all and the sidebar
@@ -150,16 +161,18 @@ func adSurfaceFor(r *http.Request) string {
 // our own product rather than nothing; see ownAds.
 func (m *Module) sidebarAds(r *http.Request, lang string) []Ad {
 	surface := adSurfaceFor(r)
-	if surface == "" || m.ads == nil {
+	if surface == "" || (m.ads == nil && surface != surfaceHome) {
 		return ownAds(r, lang)
+	}
+	if m.ads == nil {
+		return sidebarHouseAds(surface, lang)
 	}
 	orders, err := m.ads.ActiveBySurface(r.Context(), surface, lang, m.adPageGeo(r), 12)
 	if err != nil {
 		m.rt.Logger.Warn("sidebar ads", zap.Error(err))
-		return houseAds(lang)
 	}
-	if len(orders) == 0 {
-		return houseAds(lang) // unsold: the slot advertises itself
+	if err != nil || len(orders) == 0 {
+		return sidebarHouseAds(surface, lang)
 	}
 	out := make([]Ad, 0, len(orders))
 	for _, o := range orders {

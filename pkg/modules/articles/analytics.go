@@ -1768,7 +1768,7 @@ func bookSection(p string) string {
 	return ""
 }
 
-var houseAdIDs = map[string]bool{"house-tartar": true, "house-book": true, "house-adam": true, "house-free": true, "house-beside": true, "house-notrack": true, "house-price": true, "house-realty": true}
+var houseAdIDs = map[string]bool{"house-framework": true, "house-tartar": true, "house-book": true, "house-adam": true, "house-free": true, "house-beside": true, "house-notrack": true, "house-price": true, "house-realty": true}
 
 func (m *Module) handleCommercial(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
@@ -1950,7 +1950,7 @@ func (m *Module) commercialReport(ctx context.Context) CommercialReport {
 			if parts[0] == "home" {
 				surface = "Главная"
 			}
-			title := map[string]string{"house-tartar": "Тартар и Я", "house-book": "Книга по Go", "house-adam": "Adam", "house-free": "Размещение рекламы", "house-beside": "Формат рекламы", "house-notrack": "Приватность", "house-price": "Прайс", "house-realty": "Недвижимость"}[parts[1]]
+			title := map[string]string{"house-framework": "Shanraq.com", "house-tartar": "Тартар и Я", "house-book": "Книга по Go", "house-adam": "Adam", "house-free": "Размещение рекламы", "house-beside": "Формат рекламы", "house-notrack": "Приватность", "house-price": "Прайс", "house-realty": "Недвижимость"}[parts[1]]
 			if strings.HasPrefix(parts[1], "order-") {
 				if id, err := uuid.Parse(strings.TrimPrefix(parts[1], "order-")); err == nil {
 					_ = m.rt.DB.QueryRow(ctx, `SELECT title FROM ad_orders WHERE id=$1`, id).Scan(&title)
