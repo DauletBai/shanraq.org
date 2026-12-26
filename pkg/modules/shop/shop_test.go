@@ -235,6 +235,11 @@ func TestBookSampleLinksWhileAnnounced(t *testing.T) {
 		if !strings.Contains(output.String(), "/course/go?lang="+lang) || !strings.Contains(output.String(), site.T(lang, "shop.start_growth")) {
 			t.Errorf("%s: missing translated free-course recommendation", lang)
 		}
+		if strings.Count(output.String(), `href="https://www.dmkpress.com/catalog/computer/programming/978-5-93700-544-1/"`) != 1 ||
+			!strings.Contains(output.String(), site.T(lang, "shop.dmk_order")) ||
+			strings.Contains(output.String(), `id="shop-notify"`) {
+			t.Errorf("%s: expected publisher order link without a waitlist", lang)
+		}
 		for _, name := range []string{"read/toc.html", "go-book-preview.pdf", "go-book-preview.epub", "go-book-preview-html.zip", "go-book-preview-code.zip"} {
 			if !strings.Contains(output.String(), "/static/shop/go-book-sample/0.21.0-sample/"+name) {
 				t.Errorf("%s: missing sample link %s", lang, name)

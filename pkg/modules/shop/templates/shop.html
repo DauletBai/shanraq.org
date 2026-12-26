@@ -29,7 +29,11 @@
           {{ end }}
           <h3 class="post__title"><a href="/shop/{{ .Slug }}?lang={{ $.Lang }}">{{ .Title }}</a></h3>
           {{ if .Summary }}<p class="post__excerpt">{{ .Summary }}</p>{{ end }}
-          <p class="post__price">{{ if .From }}{{ t $.Lang "shop.from" }} {{ money .From }} ₸{{ else }}{{ t $.Lang "shop.price_soon" }}{{ end }}</p>
+          {{ if and (eq .Slug "go-book") (not .OnSale) }}
+            <p class="post__price">{{ t $.Lang "shop.dmk_formats" }}</p>
+          {{ else }}
+            <p class="post__price">{{ if .From }}{{ t $.Lang "shop.from" }} {{ money .From }} ₸{{ else }}{{ t $.Lang "shop.price_soon" }}{{ end }}</p>
+          {{ end }}
         </article>
         {{ end }}
       </div>
@@ -61,6 +65,17 @@
       {{ end }}
       {{ if .Summary }}<p class="place-lead">{{ .Summary }}</p>{{ end }}
 
+      {{ if eq .P.Slug "go-book" }}
+        <section class="cab-card shop-card" aria-labelledby="publisher">
+          <h2 id="publisher">{{ t .Lang "shop.dmk_formats" }}</h2>
+          <p>{{ t .Lang "shop.dmk_note" }}</p>
+          <p class="shop-offer__acts">
+            <a class="btn btn--primary" href="https://www.dmkpress.com/catalog/computer/programming/978-5-93700-544-1/">{{ t .Lang "shop.dmk_order" }} ↗</a>
+            <span class="hint">ISBN 978-5-93700-544-1</span>
+          </p>
+        </section>
+      {{ end }}
+
       {{ if .Notice }}
         {{ if .Bad }}<p class="alert alert--error">{{ .Notice }}</p>{{ else }}{{ template "saved" .Notice }}{{ end }}
       {{ end }}
@@ -85,12 +100,14 @@
       </section>
       {{ end }}
 
-      {{/* What is on offer, in one panel: the right the buyer gets, the price
-           (or the honest absence of one), and the free fragment. */}}
       <section class="cab-card shop-card shop-offer" aria-labelledby="shop-rights">
-        <h2 id="shop-rights">{{ t .Lang "shop.rights_title" }}</h2>
-        <p>{{ t .Lang "shop.rights_text" }}</p>
-        <p class="hint shop-offer__terms"><a href="/offer?lang={{ .Lang }}">{{ t .Lang "shop.offer_link" }}</a></p>
+        {{ if eq .P.Slug "go-book" }}
+          <h2 id="shop-rights">{{ t .Lang "shop.sample_title" }}</h2>
+        {{ else }}
+          <h2 id="shop-rights">{{ t .Lang "shop.rights_title" }}</h2>
+          <p>{{ t .Lang "shop.rights_text" }}</p>
+          <p class="hint shop-offer__terms"><a href="/offer?lang={{ .Lang }}">{{ t .Lang "shop.offer_link" }}</a></p>
+        {{ end }}
         {{ if eq .P.Slug "go-book" }}
         <p class="shop-offer__acts">
           <a class="btn btn--outline" href="/static/shop/go-book-sample/0.21.0-sample/read/toc.html" data-track="shop_preview_online">{{ t .Lang "shop.sample_online" }}</a>
@@ -110,7 +127,7 @@
       {{/* The packages. Two for the book: the book alone, and the book with the
            code it builds. A package with no price says so plainly rather than
            showing a button that cannot take money. */}}
-      {{ if .Packages }}
+      {{ if and .Packages (or (ne .P.Slug "go-book") .P.OnSale) }}
       <section class="shop-plans" aria-labelledby="shop-plans-h">
         <h2 class="shop-plans__h" id="shop-plans-h">{{ t .Lang "shop.plans_title" }}</h2>
         <div class="shop-plans__grid">
@@ -130,9 +147,7 @@
       </section>
       {{ end }}
 
-      {{/* Nothing can be bought until an acquirer is connected, so the page
-           offers the one thing it can honestly offer: a letter when it is. */}}
-      {{ if not .P.OnSale }}
+      {{ if and (ne .P.Slug "go-book") (not .P.OnSale) }}
       <section class="cab-card shop-card" aria-labelledby="shop-notify">
         <h2 id="shop-notify">{{ t .Lang "shop.notify_title" }}</h2>
         <p class="hint">{{ t .Lang "shop.notify_text" }}</p>
