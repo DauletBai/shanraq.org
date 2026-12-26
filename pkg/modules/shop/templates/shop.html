@@ -29,7 +29,7 @@
           {{ end }}
           <h3 class="post__title"><a href="/shop/{{ .Slug }}?lang={{ $.Lang }}">{{ .Title }}</a></h3>
           {{ if .Summary }}<p class="post__excerpt">{{ .Summary }}</p>{{ end }}
-          {{ if and (eq .Slug "go-book") (not .OnSale) }}
+          {{ if eq .Slug "go-book" }}
             <p class="post__price">{{ t $.Lang "shop.dmk_formats" }}</p>
           {{ else }}
             <p class="post__price">{{ if .From }}{{ t $.Lang "shop.from" }} {{ money .From }} ₸{{ else }}{{ t $.Lang "shop.price_soon" }}{{ end }}</p>
@@ -68,6 +68,7 @@
       {{ if eq .P.Slug "go-book" }}
         <section class="cab-card shop-card" aria-labelledby="publisher">
           <h2 id="publisher">{{ t .Lang "shop.dmk_formats" }}</h2>
+          <p><strong>{{ t .Lang "shop.dmk_summary" }}</strong></p>
           <p>{{ t .Lang "shop.dmk_note" }}</p>
           <p class="shop-offer__acts">
             <a class="btn btn--primary" href="https://www.dmkpress.com/catalog/computer/programming/978-5-93700-544-1/">{{ t .Lang "shop.dmk_order" }} ↗</a>
@@ -124,10 +125,8 @@
         {{ end }}
       </section>
 
-      {{/* The packages. Two for the book: the book alone, and the book with the
-           code it builds. A package with no price says so plainly rather than
-           showing a button that cannot take money. */}}
-      {{ if and .Packages (or (ne .P.Slug "go-book") .P.OnSale) }}
+      {{/* The publisher handles all orders for the Go book. */}}
+      {{ if and .Packages (ne .P.Slug "go-book") }}
       <section class="shop-plans" aria-labelledby="shop-plans-h">
         <h2 class="shop-plans__h" id="shop-plans-h">{{ t .Lang "shop.plans_title" }}</h2>
         <div class="shop-plans__grid">

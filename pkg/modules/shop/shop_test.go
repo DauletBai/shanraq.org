@@ -176,7 +176,7 @@ func TestProductLD(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			p := Product{
-				Slug: "go-book", Kind: tc.kind, Status: tc.status, CoverURL: "/static/shop/c.jpg",
+				Slug: "other", Kind: tc.kind, Status: tc.status, CoverURL: "/static/shop/c.jpg",
 				Title:   map[string]string{"ru": "Книга", "kz": "Кітап", "en": "Book"},
 				Summary: map[string]string{"ru": "Кратко", "kz": "Қысқаша", "en": "Summary"},
 				Plans:   []Plan{{Code: "extra"}, {Code: "book", Price: tc.price}},
@@ -193,7 +193,7 @@ func TestProductLD(t *testing.T) {
 					t.Fatal(err)
 				}
 				if ld["@type"] != tc.wantType || ld["name"] != p.Title[lang] ||
-					ld["description"] != p.Summary[lang] || ld["url"] != origin+"/shop/go-book?lang="+lang ||
+					ld["description"] != p.Summary[lang] || ld["url"] != origin+"/shop/other?lang="+lang ||
 					ld["image"] != origin+p.CoverURL {
 					t.Fatalf("wrong %s markup: %s", lang, script)
 				}
@@ -221,10 +221,15 @@ func TestProductLD(t *testing.T) {
 }
 
 // The sample is accessible independently of the product's sale state.
-func TestBookSampleLinksWhileAnnounced(t *testing.T) {
+func TestBookPublisherAndSampleLinks(t *testing.T) {
 	r := renderer(t)
 	for _, lang := range site.Langs {
-		page := productPage{Base: site.Base{Lang: lang}, P: Product{Slug: "go-book", Status: StatusAnnounced}}
+		p := Product{Slug: "go-book", Kind: "book", Status: StatusSelling, Plans: []Plan{{Price: 9900}}}
+		ld := string(productLD("n", "https://shanraq.org", p, lang))
+		if !strings.Contains(ld, "978-5-93700-544-1") || strings.Contains(ld, "InStock") || strings.Contains(ld, "offers") {
+			t.Error("expected publisher metadata without local prices")
+		}
+		page := productPage{Base: site.Base{Lang: lang}, P: p, Packages: []packageView{{Price: 9900, Buyable: true}}}
 		var output bytes.Buffer
 		if err := r.Execute(&output, "shop_product", page); err != nil {
 			t.Fatal(err)
@@ -237,8 +242,13 @@ func TestBookSampleLinksWhileAnnounced(t *testing.T) {
 		}
 		if strings.Count(output.String(), `href="https://www.dmkpress.com/catalog/computer/programming/978-5-93700-544-1/"`) != 1 ||
 			!strings.Contains(output.String(), site.T(lang, "shop.dmk_order")) ||
-			strings.Contains(output.String(), `id="shop-notify"`) {
+			strings.Contains(output.String(), `id="shop-notify"`) || strings.Contains(output.String(), `id="shop-plans-h"`) || !strings.Contains(output.String(), site.T(lang, "shop.dmk_summary")) {
 			t.Errorf("%s: expected publisher order link without a waitlist", lang)
+		}
+		for _, stale := range []string{"предзаказ", "pre-order", "алдын ала тапсырыс", "февраль 2027", "february 2027", "2027 жылғы ақпан", site.T(lang, "shop.notify_title")} {
+			if stale != "" && strings.Contains(strings.ToLower(output.String()), strings.ToLower(stale)) {
+				t.Errorf("%s: outdated sale information: %s", lang, stale)
+			}
 		}
 		for _, name := range []string{"read/toc.html", "go-book-preview.pdf", "go-book-preview.epub", "go-book-preview-html.zip", "go-book-preview-code.zip"} {
 			if !strings.Contains(output.String(), "/static/shop/go-book-sample/0.21.0-sample/"+name) {

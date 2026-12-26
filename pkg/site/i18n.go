@@ -2758,14 +2758,14 @@ var messages = map[string]map[string]string{
 	// ---- the shop: the site's own digital editions ----
 	"shop.title": {"kz": "Дүкен", "ru": "Магазин", "en": "Shop"},
 	"shop.lead": {
-		"kz": "Shanraq.org редакциясы жазатын сандық басылымдар.",
-		"ru": "Цифровые издания, которые пишет редакция Shanraq.org.",
-		"en": "Digital editions written by the Shanraq.org newsroom.",
+		"kz": "Кітаптар, тегін үзінділер және тәжірибелік материалдар.",
+		"ru": "Книги, бесплатные фрагменты и материалы для практики.",
+		"en": "Books, free samples and practice materials.",
 	},
 	"shop.seo_desc": {
-		"kz": "Shanraq.org сандық басылымдары: өзіміз жазатын кітаптар мен оқу материалдары.",
-		"ru": "Цифровые издания Shanraq.org: книги и учебные материалы, которые мы пишем сами.",
-		"en": "Shanraq.org digital editions: books and teaching material we write ourselves.",
+		"kz": "Shanraq.org кітаптары мен оқу материалдары. Тегін үзінділерді оқып, кітапты баспа сайтынан сатып алыңыз.",
+		"ru": "Книги и учебные материалы Shanraq.org. Читайте бесплатные фрагменты и покупайте книги на сайте издательства.",
+		"en": "Explore Shanraq.org books and learning materials. Read free samples and buy books directly from the publisher.",
 	},
 	"shop.empty": {
 		"kz": "Әзірге басылым жоқ.",
@@ -2779,11 +2779,16 @@ var messages = map[string]map[string]string{
 	"shop.edition":          {"kz": "Басылым", "ru": "Редакция", "en": "Edition"},
 	"shop.sample_title":     {"kz": "Тегін үзінді", "ru": "Бесплатный фрагмент", "en": "Free sample"},
 	"shop.dmk_formats":      {"kz": "Баспа нұсқасы және PDF", "ru": "Печатная книга и PDF", "en": "Print and PDF editions"},
-	"shop.dmk_order":        {"kz": "ДМК Пресстен тапсырыс беру", "ru": "Заказать в ДМК Пресс", "en": "Order at DMK Press"},
+	"shop.dmk_order":        {"kz": "Кітапты сатып алу", "ru": "Купить в ДМК Пресс", "en": "Buy at DMK Press"},
+	"shop.dmk_summary": {
+		"kz": "Дәулет Баймурзиннің орыс тіліндегі кітабын «ДМК Пресс» баспасының сайтынан сатып алуға болады.",
+		"ru": "Книгу Даулета Баймурзина можно купить на сайте издательства «ДМК Пресс».",
+		"en": "Buy Daulet Baimurzin’s book in Russian directly from DMK Press.",
+	},
 	"shop.dmk_note": {
-		"kz": "Кітап орыс тілінде. Баспа сайтында қажетті нұсқаны таңдап, бағасы мен қолжетімділігін тексеріңіз.",
-		"ru": "Книга на русском языке. Выберите формат на сайте издателя, там же указаны актуальная цена и доступность.",
-		"en": "The book is in Russian. Choose a format and check the current price and availability on the publisher’s website.",
+		"kz": "Баспа сайтында қажетті нұсқаны таңдап, бағасын қарап, тапсырыс беріңіз.",
+		"ru": "Выберите формат на сайте издательства. Там же указаны актуальная цена и условия заказа.",
+		"en": "Choose your format on the publisher’s website to see current pricing and order details.",
 	},
 	"shop.language_note": {
 		"kz": "Кітап орыс тілінде жазылған. HTML нұсқасының мәтінін Google Аудармашы арқылы өзіңізге ыңғайлы қолдау көрсетілетін тілге аударып оқуға болады. Google Chrome браузерінде бетті аудару функциясын қолданыңыз; қажет болса, жеке мәтін үзінділерін Google Аудармашыға көшіріңіз.",

@@ -93,31 +93,38 @@ func (m *Module) handleProduct(w http.ResponseWriter, r *http.Request) {
 		Summary: p.SummaryIn(lang),
 		Body:    site.RenderMarkdown(p.BodyIn(lang)),
 	}
-	for _, pl := range p.Plans {
-		page.Packages = append(page.Packages, packageView{
-			Code:  pl.Code,
-			Title: pl.TitleIn(lang),
-			// The list is Markdown so the owner writes it in the panel the way
-			// the rest of the site is written, without markup in a form field.
-			Includes: site.RenderMarkdown(pl.IncludesIn(lang)),
-			Price:    pl.Price,
-			Buyable:  pl.Buyable(),
-		})
+	if p.Slug != "go-book" {
+		for _, pl := range p.Plans {
+			page.Packages = append(page.Packages, packageView{
+				Code:  pl.Code,
+				Title: pl.TitleIn(lang),
+				// The list is Markdown so the owner writes it in the panel the way
+				// the rest of the site is written, without markup in a form field.
+				Includes: site.RenderMarkdown(pl.IncludesIn(lang)),
+				Price:    pl.Price,
+				Buyable:  pl.Buyable(),
+			})
+		}
 	}
 	if s := strings.TrimSpace(page.Summary); s != "" {
 		page.Desc = s
+		if p.Slug == "go-book" {
+			page.Desc += " " + site.T(lang, "shop.dmk_summary")
+		}
 	}
 	if p.CoverURL != "" {
 		page.OGImage = absolute(page.SiteURL, p.CoverURL)
 	}
 	page.JSONLD = productLD(page.Nonce, page.SiteURL, p, lang)
-	switch r.URL.Query().Get("notified") {
-	case "1":
-		page.Notice = site.T(lang, "shop.notify_ok")
-	case "again":
-		page.Notice = site.T(lang, "shop.notify_again")
-	case "bad":
-		page.Notice, page.Bad = site.T(lang, "shop.notify_bad"), true
+	if p.Slug != "go-book" {
+		switch r.URL.Query().Get("notified") {
+		case "1":
+			page.Notice = site.T(lang, "shop.notify_ok")
+		case "again":
+			page.Notice = site.T(lang, "shop.notify_again")
+		case "bad":
+			page.Notice, page.Bad = site.T(lang, "shop.notify_bad"), true
+		}
 	}
 	m.render(w, "shop_product", page)
 }
@@ -135,6 +142,10 @@ func (m *Module) handleNotify(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	back := "/shop/" + slug + "?lang=" + lang
+	if slug == "go-book" {
+		http.Redirect(w, r, back, http.StatusSeeOther)
+		return
+	}
 	if err := r.ParseForm(); err != nil {
 		http.Redirect(w, r, back+"&notified=bad", http.StatusSeeOther)
 		return
@@ -182,6 +193,15 @@ func productLD(nonce, origin string, p Product, lang string) template.HTML {
 	}
 	if p.CoverURL != "" {
 		ld["image"] = absolute(origin, p.CoverURL)
+	}
+	if p.Slug == "go-book" && p.Kind == "book" {
+		ld["@type"] = "Book"
+		ld["isbn"] = "978-5-93700-544-1"
+		ld["inLanguage"] = "ru"
+		ld["author"] = map[string]string{"@type": "Person", "name": "Даулет Баймурзин"}
+		ld["publisher"] = map[string]string{"@type": "Organization", "name": "ДМК Пресс"}
+		ld["sameAs"] = "https://www.dmkpress.com/catalog/computer/programming/978-5-93700-544-1/"
+		return site.JSONLD(nonce, ld)
 	}
 	if !p.OnSale() {
 		ld["@type"] = "WebPage"
